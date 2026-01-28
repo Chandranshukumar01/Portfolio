@@ -1,0 +1,356 @@
+/* ========================================
+   PREMIUM DESIGN SYSTEM - OKLCH COLORS
+   Modern perceptually uniform color space
+   ======================================== */
+
+:root {
+  /* ===== OKLCH Color Palette (Smoother gradients, vibrant colors) ===== */
+
+  /* Primary - Teal */
+  --color-teal-50: oklch(97% 0.02 180);
+  --color-teal-100: oklch(93% 0.04 180);
+  --color-teal-200: oklch(86% 0.08 180);
+  --color-teal-300: oklch(77% 0.12 180);
+  --color-teal-400: oklch(68% 0.14 175);
+  --color-teal-500: oklch(58% 0.15 175);
+  /* Darkened to 48% for WCAG 4.5:1 contrast on white (was 52%) */
+  --color-teal-600: oklch(48% 0.14 175);
+  --color-teal-700: oklch(44% 0.12 175);
+  --color-teal-800: oklch(36% 0.10 175);
+  --color-teal-900: oklch(28% 0.08 175);
+
+  /* Secondary - Indigo */
+  --color-indigo-50: oklch(97% 0.02 280);
+  --color-indigo-100: oklch(93% 0.04 280);
+  --color-indigo-200: oklch(86% 0.08 280);
+  --color-indigo-300: oklch(77% 0.12 280);
+  --color-indigo-400: oklch(66% 0.16 280);
+  --color-indigo-500: oklch(55% 0.18 280);
+  /* Darkened to 44% for WCAG 4.5:1 contrast on white (was 46%) */
+  --color-indigo-600: oklch(44% 0.16 280);
+  --color-indigo-700: oklch(38% 0.14 280);
+  --color-indigo-800: oklch(30% 0.12 280);
+  --color-indigo-900: oklch(22% 0.10 280);
+
+  /* Accent - Amber */
+  --color-amber-50: oklch(98% 0.02 85);
+  --color-amber-100: oklch(95% 0.05 85);
+  --color-amber-200: oklch(90% 0.10 85);
+  --color-amber-300: oklch(84% 0.14 80);
+  --color-amber-400: oklch(78% 0.16 75);
+  --color-amber-500: oklch(72% 0.18 70);
+  /* Darkened to 58% for WCAG 4.5:1 contrast on white (was 62%) */
+  --color-amber-600: oklch(58% 0.16 65);
+  --color-amber-700: oklch(52% 0.14 60);
+  --color-amber-800: oklch(42% 0.12 55);
+  --color-amber-900: oklch(32% 0.10 50);
+
+  /* Neutral - Slate */
+  --color-slate-50: oklch(98% 0.005 260);
+  --color-slate-100: oklch(95% 0.008 260);
+  --color-slate-200: oklch(90% 0.010 260);
+  --color-slate-300: oklch(82% 0.012 260);
+  --color-slate-400: oklch(64% 0.015 260);
+  --color-slate-500: oklch(50% 0.015 260);
+  --color-slate-600: oklch(40% 0.015 260);
+  --color-slate-700: oklch(32% 0.015 260);
+  --color-slate-800: oklch(24% 0.015 260);
+  --color-slate-900: oklch(16% 0.015 260);
+  --color-slate-950: oklch(10% 0.015 260);
+
+  /* ===== Premium Gradients ===== */
+
+  /* Hero gradient - Teal to Indigo (no muddy middle!) */
+  --gradient-hero: linear-gradient(135deg,
+      oklch(60% 0.15 175) 0%,
+      oklch(55% 0.17 220) 50%,
+      oklch(55% 0.18 280) 100%);
+
+  /* Card gradient */
+  --gradient-card: linear-gradient(180deg,
+      oklch(98% 0.005 260) 0%,
+      oklch(96% 0.008 260) 100%);
+
+  /* Aurora effect background */
+  --gradient-aurora:
+    radial-gradient(ellipse at 20% 30%, oklch(70% 0.12 180 / 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, oklch(60% 0.15 280 / 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, oklch(65% 0.12 85 / 0.2) 0%, transparent 60%);
+
+  /* Neon glow */
+  --glow-teal: 0 0 20px oklch(65% 0.15 175 / 0.5);
+  --glow-indigo: 0 0 20px oklch(55% 0.18 280 / 0.5);
+  --glow-amber: 0 0 20px oklch(72% 0.18 70 / 0.5);
+}
+
+/* Dark mode OKLCH overrides */
+.dark {
+  --gradient-card: linear-gradient(180deg,
+      oklch(20% 0.015 260) 0%,
+      oklch(16% 0.015 260) 100%);
+
+  --gradient-aurora:
+    radial-gradient(ellipse at 20% 30%, oklch(50% 0.12 180 / 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, oklch(45% 0.15 280 / 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, oklch(55% 0.12 85 / 0.1) 0%, transparent 60%);
+}
+
+/* ===== Scroll-Driven Animations (CSS Native) ===== */
+
+@supports (animation-timeline: view()) {
+
+  /* Reveal on scroll */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: scrollReveal linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
+  @keyframes scrollReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scale on scroll */
+  .scroll-scale {
+    transform: scale(0.9);
+    animation: scrollScale linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+
+  @keyframes scrollScale {
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* Parallax effect */
+  .scroll-parallax {
+    animation: scrollParallax linear;
+    animation-timeline: scroll();
+    animation-range: 0% 100%;
+  }
+
+  @keyframes scrollParallax {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-100px);
+    }
+  }
+
+  /* Fade slide from left */
+  .scroll-slide-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: scrollSlideLeft linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
+  @keyframes scrollSlideLeft {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Fade slide from right */
+  .scroll-slide-right {
+    opacity: 0;
+    transform: translateX(50px);
+    animation: scrollSlideRight linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
+  @keyframes scrollSlideRight {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+/* Fallback for browsers without scroll-driven animations */
+@supports not (animation-timeline: view()) {
+
+  .scroll-reveal,
+  .scroll-scale,
+  .scroll-slide-left,
+  .scroll-slide-right {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Grain Texture Overlay ===== */
+
+.grain-overlay::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 9998;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ===== View Transitions API Support ===== */
+
+/* Cross-fade transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hero element morph */
+::view-transition-old(hero),
+::view-transition-new(hero) {
+  animation-duration: 0.5s;
+}
+
+/* Enable view transition for specific elements */
+[data-view-transition] {
+  view-transition-name: var(--view-transition-name, auto);
+}
+
+/* ===== Premium Effects ===== */
+
+/* ===== LCP Optimization Utilities ===== */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 800px;
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+/* Glassmorphism 2.0 */
+.glass {
+  background: oklch(100% 0 0 / 0.1);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid oklch(100% 0 0 / 0.2);
+  box-shadow:
+    0 4px 30px oklch(0% 0 0 / 0.1),
+    inset 0 1px 1px oklch(100% 0 0 / 0.1);
+}
+
+.dark .glass {
+  background: oklch(20% 0.01 260 / 0.4);
+  border: 1px solid oklch(100% 0 0 / 0.1);
+}
+
+/* Aurora background effect */
+.aurora-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.aurora-bg::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: var(--gradient-aurora);
+  animation: auroraMove 20s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes auroraMove {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(5%, 5%) rotate(5deg);
+  }
+
+  50% {
+    transform: translate(-5%, 10%) rotate(-5deg);
+  }
+
+  75% {
+    transform: translate(10%, -5%) rotate(3deg);
+  }
+}
+
+/* Blob morphing */
+.blob {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  animation: blobMorph 8s ease-in-out infinite;
+}
+
+@keyframes blobMorph {
+
+  0%,
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+}
+
+/* Marquee text */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== Reduced Motion ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    view-transition-name: none !important;
+  }
+
+  .scroll-reveal,
+  .scroll-scale,
+  .scroll-slide-left,
+  .scroll-slide-right {
+    opacity: 1;
+    transform: none;
+  }
+
+  .aurora-bg::before,
+  .blob,
+  .marquee-content {
+    animation: none;
+  }
+}

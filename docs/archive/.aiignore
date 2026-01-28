@@ -1,0 +1,11 @@
+# AI Assistant: Do NOT Read This Folder
+
+This folder contains **archived/historical documentation** that is NOT needed for current work.
+
+**Do not read files in this folder unless:**
+- User explicitly asks about historical information
+- User specifically requests a file from archive
+
+**Reason**: These are completed/historical docs. Reading them wastes API usage.
+
+**Active documentation is in the parent `docs/` folder.**

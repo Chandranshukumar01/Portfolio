@@ -1,0 +1,39 @@
+﻿# Cursor AI - Ignore patterns to reduce API usage
+# Files/folders listed here won't be automatically read by AI assistants
+
+# Archived documentation (historical, not needed for current work)
+docs/archive/
+
+# Screenshots (images don't need to be read)
+docs/screenshots/
+
+# Build outputs
+build/
+dist/
+node_modules/
+
+# Logs and cache
+*.log
+.cache/
+.DS_Store
+
+# Environment files (may contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp

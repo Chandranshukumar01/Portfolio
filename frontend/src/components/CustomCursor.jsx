@@ -1,0 +1,115 @@
+import React, { useEffect, useRef, useCallback, memo } from 'react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
+
+/**
+ * CustomCursor - Premium custom cursor with smooth following and hover effects
+ * Hides on touch devices and respects reduced motion preferences
+ * Performance optimized with useCallback and memo
+ */
+const CustomCursor = memo(() => {
+    const cursorRef = useRef(null);
+    const cursorDotRef = useRef(null);
+
+    // Mouse position with spring physics
+    const cursorX = useMotionValue(-100);
+    const cursorY = useMotionValue(-100);
+    const dotX = useMotionValue(-100);
+    const dotY = useMotionValue(-100);
+
+    // Spring configuration for smooth movement
+    const springConfig = { damping: 25, stiffness: 300 };
+    const cursorXSpring = useSpring(cursorX, springConfig);
+    const cursorYSpring = useSpring(cursorY, springConfig);
+
+    // Check for touch device and reduced motion
+    const isTouchDevice = typeof window !== 'undefined' &&
+        ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    const prefersReducedMotion = typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent === 'ReactSnap';
+
+    // Memoized event handlers for better performance
+    const moveCursor = useCallback((e) => {
+        cursorX.set(e.clientX - 16);
+        cursorY.set(e.clientY - 16);
+        dotX.set(e.clientX - 4);
+        dotY.set(e.clientY - 4);
+    }, [cursorX, cursorY, dotX, dotY]);
+
+    const handleMouseEnter = useCallback(() => {
+        if (cursorRef.current) {
+            cursorRef.current.style.transform = 'scale(1.5)';
+            cursorRef.current.style.borderColor = 'rgba(20, 184, 166, 0.8)';
+        }
+    }, []);
+
+    const handleMouseLeave = useCallback(() => {
+        if (cursorRef.current) {
+            cursorRef.current.style.transform = 'scale(1)';
+            cursorRef.current.style.borderColor = 'rgba(20, 184, 166, 0.5)';
+        }
+    }, []);
+
+    useEffect(() => {
+        // Don't show custom cursor on touch devices or if reduced motion preferred
+        if (isTouchDevice || prefersReducedMotion) return;
+
+        // Add event listeners
+        window.addEventListener('mousemove', moveCursor, { passive: true });
+
+        // Add hover effects to interactive elements
+        const interactiveElements = document.querySelectorAll(
+            'a, button, [role="button"], input, textarea, select, [data-cursor-hover]'
+        );
+
+        interactiveElements.forEach((el) => {
+            el.addEventListener('mouseenter', handleMouseEnter);
+            el.addEventListener('mouseleave', handleMouseLeave);
+        });
+
+        // Hide default cursor
+        document.body.style.cursor = 'none';
+
+        return () => {
+            window.removeEventListener('mousemove', moveCursor);
+            interactiveElements.forEach((el) => {
+                el.removeEventListener('mouseenter', handleMouseEnter);
+                el.removeEventListener('mouseleave', handleMouseLeave);
+            });
+            document.body.style.cursor = 'auto';
+        };
+    }, [isTouchDevice, prefersReducedMotion, moveCursor, handleMouseEnter, handleMouseLeave]);
+
+    // Don't render on touch devices or if reduced motion preferred
+    if (isTouchDevice || prefersReducedMotion || isReactSnap) return null;
+
+    return (
+        <>
+            {/* Outer ring - follows with spring physics */}
+            <motion.div
+                ref={cursorRef}
+                className="fixed top-0 left-0 w-8 h-8 rounded-full border-2 border-teal-500/50 pointer-events-none z-[9999] mix-blend-difference"
+                style={{
+                    x: cursorXSpring,
+                    y: cursorYSpring,
+                    transition: 'transform 0.15s ease, border-color 0.15s ease',
+                }}
+            />
+
+            {/* Inner dot - follows precisely */}
+            <motion.div
+                ref={cursorDotRef}
+                className="fixed top-0 left-0 w-2 h-2 rounded-full bg-teal-400 pointer-events-none z-[9999]"
+                style={{
+                    x: dotX,
+                    y: dotY,
+                }}
+            />
+        </>
+    );
+});
+
+CustomCursor.displayName = 'CustomCursor';
+
+export default CustomCursor;
+
