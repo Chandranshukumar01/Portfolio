@@ -13,9 +13,12 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(ScrollTrigger);
 
 // Check for reduced motion
-const prefersReducedMotion = () => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const useReducedMotion = () => {
+    const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
+    useEffect(() => {
+        setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
+    return prefersReducedMotion;
 };
 
 /**
@@ -25,7 +28,7 @@ const prefersReducedMotion = () => {
 const CaseStudy = () => {
     const { projectId } = useParams();
     const containerRef = useRef(null);
-    const reducedMotion = prefersReducedMotion();
+    const reducedMotion = useReducedMotion();
 
     // Find the project
     const project = projects.find(p => p.id === parseInt(projectId));

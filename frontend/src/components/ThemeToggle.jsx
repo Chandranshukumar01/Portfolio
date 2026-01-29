@@ -39,6 +39,7 @@ const ThemeToggle = ({ className = '' }) => {
                 exit="exit"
                 variants={iconVariants}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
+                suppressHydrationWarning
             >
                 {theme === 'light' ? (
                     <Sun className="w-5 h-5" />

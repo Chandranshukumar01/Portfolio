@@ -15,8 +15,8 @@ const GateTest = () => {
                 <span data-testid="gate-status">Heavy Visuals: {meetsThreshold ? 'ENABLED' : 'DISABLED'}</span>
             </div>
             <div className="mt-2 text-gray-400">
-                <p>Cores: {systemMetrics?.cores ?? navigator.hardwareConcurrency ?? 'N/A'}</p>
-                <p>Memory: {systemMetrics?.memory ?? navigator.deviceMemory ?? 'N/A'} GB</p>
+                <p>Cores: {systemMetrics?.cores ?? (typeof navigator !== 'undefined' ? navigator.hardwareConcurrency : 'N/A')}</p>
+                <p>Memory: {systemMetrics?.memory ?? (typeof navigator !== 'undefined' ? navigator.deviceMemory : 'N/A')} GB</p>
             </div>
         </div>
     );

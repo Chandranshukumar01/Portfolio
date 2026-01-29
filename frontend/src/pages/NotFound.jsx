@@ -1,9 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Ghost, Home, ArrowLeft } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
 const NotFound = () => {
+    const navigate = useNavigate();
+
     return (
         <div className="min-h-[80vh] flex flex-col items-center justify-center text-center px-4">
             <div className="relative mb-8">
@@ -26,7 +28,7 @@ const NotFound = () => {
                     </Button>
                 </Link>
 
-                <Button variant="outline" onClick={() => window.history.back()} className="gap-2">
+                <Button variant="outline" onClick={() => navigate(-1)} className="gap-2">
                     <ArrowLeft className="w-4 h-4" />
                     Go Back
                 </Button>

@@ -153,11 +153,9 @@ const SkillNode = ({ skill, position, color, onClick }) => {
             {/* Label with enhanced styling */}
             {(hovered || clicked) && (
                 <Html distanceFactor={10} center>
-                    <div className={`bg-slate-900/95 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shadow-xl border-2 ${
-                        clicked ? 'border-teal-400' : 'border-white/20'
-                    } transform transition-all duration-200 ${
-                        clicked ? 'scale-110' : 'scale-100'
-                    }`}>
+                    <div className={`bg-slate-900/95 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shadow-xl border-2 ${clicked ? 'border-teal-400' : 'border-white/20'
+                        } transform transition-all duration-200 ${clicked ? 'scale-110' : 'scale-100'
+                        }`}>
                         {skill}
                         {clicked && <span className="ml-2 text-teal-400">●</span>}
                     </div>
@@ -218,13 +216,13 @@ const ConnectionLines = ({ nodes }) => {
  */
 const FPSDisplay = ({ onFPSUpdate }) => {
     const { fps, averageFps } = useFPS();
-    
+
     useEffect(() => {
         if (onFPSUpdate) {
             onFPSUpdate({ fps, averageFps });
         }
     }, [fps, averageFps, onFPSUpdate]);
-    
+
     return null; // This component doesn't render anything
 };
 
@@ -311,7 +309,7 @@ const SkillsGalaxyScene = ({ onSkillClick, onFPSUpdate }) => {
 
             {/* Background stars */}
             <Stars />
-            
+
             {/* FPS Monitor (inside Canvas for useFrame hook) */}
             <FPSDisplay onFPSUpdate={onFPSUpdate} />
         </>
@@ -367,18 +365,18 @@ const Stars = () => {
  */
 const createRenderer = (canvas) => {
     // Check for WebGPU support in browser
-    const hasWebGPU = navigator.gpu !== undefined;
-    
+    const hasWebGPU = typeof navigator !== 'undefined' && navigator.gpu !== undefined;
+
     // Note: React Three Fiber (R3F) currently uses WebGLRenderer internally.
     // To use WebGPU with R3F, we'd need to:
     // 1. Import WebGPURenderer from 'three/webgpu'
     // 2. Configure R3F to use it (may require R3F updates)
     // For now, we use WebGLRenderer but detect WebGPU availability for future use
-    
+
     if (hasWebGPU) {
         // WebGPU is available - log for future implementation
         console.log('[SkillsGalaxy] 🌐 WebGPU detected - preparing for future R3F WebGPU support');
-        
+
         // Future: When R3F supports WebGPU, uncomment this:
         // try {
         //     const { WebGPURenderer } = await import('three/webgpu');
@@ -393,10 +391,10 @@ const createRenderer = (canvas) => {
         //     console.warn('[SkillsGalaxy] WebGPU renderer failed:', error);
         // }
     }
-    
+
     // Use WebGL renderer (current standard for R3F)
-    const webglRenderer = new WebGLRenderer({ 
-        canvas, 
+    const webglRenderer = new WebGLRenderer({
+        canvas,
         antialias: true,
         powerPreference: 'high-performance',
         alpha: true // Transparent background
@@ -404,7 +402,7 @@ const createRenderer = (canvas) => {
     webglRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Cap pixel ratio for performance
     webglRenderer.shadowMap.enabled = true;
     webglRenderer.shadowMap.type = PCFSoftShadowMap;
-    
+
     return webglRenderer;
 };
 
@@ -418,24 +416,35 @@ const SkillsGalaxy = ({ className = '' }) => {
     const [announcement, setAnnouncement] = useState("");
     const [rendererType, setRendererType] = useState('Detecting...'); // Track which renderer is used
     const [fpsData, setFpsData] = useState({ fps: 60, averageFps: 60 });
-    
+
     // Performance gate for particle systems
     const { meetsThreshold, systemMetrics } = usePerformanceGate();
     const isHeavyVisualsEnabled = meetsThreshold;
-    
+
     // Check if device can handle 3D at all
     const canHandle3D = meetsThreshold && (systemMetrics?.webgl ?? true);
-    
+
+    // Check for ReactSnap to prevent hydration mismatches
+    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent?.includes('ReactSnap');
+
     // Additional check: Only enable particles on high-end devices (6+ cores or 6GB+ RAM)
-    const enableParticles = isHeavyVisualsEnabled && (
-        navigator.hardwareConcurrency >= 6 || 
-        (navigator.deviceMemory && navigator.deviceMemory >= 6)
-    );
+    const [enableParticles, setEnableParticles] = useState(false);
 
     useEffect(() => {
+        if (typeof navigator === 'undefined' || isReactSnap) return;
+
+        const isPowerful = navigator.hardwareConcurrency >= 6 ||
+            (navigator.deviceMemory && navigator.deviceMemory >= 6);
+
+        setEnableParticles(isHeavyVisualsEnabled && isPowerful);
+    }, [isHeavyVisualsEnabled, isReactSnap]);
+
+    useEffect(() => {
+        if (isReactSnap) return;
+
         // Detect WebGPU availability (for future use)
-        const hasWebGPU = navigator.gpu !== undefined;
-        
+        const hasWebGPU = typeof navigator !== 'undefined' && navigator.gpu !== undefined;
+
         // Note: Currently using WebGLRenderer via React Three Fiber
         // WebGPU support in R3F is experimental - detect availability for future
         if (hasWebGPU) {
@@ -445,7 +454,7 @@ const SkillsGalaxy = ({ className = '' }) => {
         } else {
             setRendererType('WebGL');
         }
-    }, []);
+    }, [isReactSnap]);
 
     const handleSkillClick = (skill) => {
         setSelectedSkill(skill);
@@ -469,7 +478,7 @@ const SkillsGalaxy = ({ className = '' }) => {
                                 Your device may not support the 3D visualization required for this experience.
                             </p>
                         </div>
-                        
+
                         <div className="bg-slate-900/50 backdrop-blur-sm p-6 rounded-lg border border-white/10">
                             <h3 className="text-white font-semibold mb-3">Alternative View</h3>
                             <div className="grid grid-cols-2 gap-4 text-sm">
@@ -493,7 +502,7 @@ const SkillsGalaxy = ({ className = '' }) => {
                                 </div>
                             </div>
                         </div>
-                        
+
                         <p className="text-slate-500 text-sm mt-6">
                             Try viewing on a desktop device with updated graphics drivers for the full 3D experience.
                         </p>
@@ -555,13 +564,11 @@ const SkillsGalaxy = ({ className = '' }) => {
 
             {/* Renderer Type Badge */}
             <div className="absolute top-24 left-8 z-10">
-                <div className={`bg-slate-900/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border ${
-                    rendererType === 'WebGPU' ? 'border-emerald-500/50' : 'border-white/10'
-                }`}>
+                <div className={`bg-slate-900/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border ${rendererType === 'WebGPU' ? 'border-emerald-500/50' : 'border-white/10'
+                    }`}>
                     <span className="text-xs text-slate-400">
-                        Renderer: <span className={`font-semibold ${
-                            rendererType === 'WebGPU' ? 'text-emerald-400' : 'text-teal-400'
-                        }`}>
+                        Renderer: <span className={`font-semibold ${rendererType === 'WebGPU' ? 'text-emerald-400' : 'text-teal-400'
+                            }`}>
                             {rendererType}
                             {rendererType === 'WebGPU' && ' ⚡'}
                         </span>
@@ -577,10 +584,10 @@ const SkillsGalaxy = ({ className = '' }) => {
             >
                 <color attach="background" args={['#020617']} />
                 <fog attach="fog" args={['#020617', 10, 30]} />
-                
+
                 {/* Nebula Shader Background (performance-gated) */}
                 {enableParticles && (
-                    <NebulaShader 
+                    <NebulaShader
                         position={[0, 0, -5]}
                         intensity={0.4}
                         speed={0.5}
@@ -588,18 +595,18 @@ const SkillsGalaxy = ({ className = '' }) => {
                         color2="#6366f1"
                     />
                 )}
-                
+
                 {/* Advanced Particle Field (performance-gated) */}
                 {enableParticles && (
-                    <ParticleField 
-                        count={3000} 
-                        color="#14b8a6" 
+                    <ParticleField
+                        count={3000}
+                        color="#14b8a6"
                         size={0.03}
                         animated={true}
                         speed={0.8}
                     />
                 )}
-                
+
                 <SkillsGalaxyScene onSkillClick={handleSkillClick} onFPSUpdate={setFpsData} />
             </Canvas>
 
