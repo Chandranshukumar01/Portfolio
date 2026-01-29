@@ -204,11 +204,12 @@ if (config.enableVisualEdits && babelMetadataPlugin) {
 // React 19 Compiler - Start in development mode (safer)
 // After testing, can be enabled in production
 const isDev = process.env.NODE_ENV === 'development';
+const enableReactCompiler = process.env.REACT_COMPILER === '1';
 try {
   // Check if plugin is available
   require.resolve('babel-plugin-react-compiler');
   
-  if (isDev) {
+  if (isDev && enableReactCompiler) {
     babelPlugins.push([
       'babel-plugin-react-compiler',
       {

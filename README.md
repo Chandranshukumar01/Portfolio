@@ -172,6 +172,21 @@ npm start
 
 The application will be available at `http://localhost:3000`
 
+### 🧪 Hydration Guard Test (Playwright)
+
+This repo includes a Playwright console test that fails if hydration mismatch errors appear.
+
+```bash
+# Build first (react-snap prerender runs on postbuild)
+npm run build
+
+# Install Playwright browsers once
+npx playwright install --with-deps chromium
+
+# Run hydration console checks
+npm run test:hydration
+```
+
 ### Backend Setup (Optional)
 
 ```bash
