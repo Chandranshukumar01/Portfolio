@@ -44,6 +44,12 @@ const stripAttributes = (html) =>
 
 const normalizeHtml = (html) => stripAttributes(stripNoise(html));
 
+const formatHtmlForDiff = (html) =>
+  stripNoise(html)
+    .replace(/></g, '>\n<')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+
 const buildTagCounts = (html) => {
   const counts = {};
   const tagRegex = /<(?!\/)([a-zA-Z0-9-]+)(\s|>)/g;
@@ -101,6 +107,94 @@ const computeSetDelta = (beforeSet, afterSet) => {
 
   const union = beforeSet.size + afterSet.size - intersection;
   return union === 0 ? 0 : 1 - intersection / union;
+};
+
+const summarizeTagDiffs = (beforeHtml, afterHtml, limit = 40) => {
+  const beforeCounts = buildTagCounts(beforeHtml);
+  const afterCounts = buildTagCounts(afterHtml);
+  const tags = new Set([...Object.keys(beforeCounts), ...Object.keys(afterCounts)]);
+
+  return Array.from(tags)
+    .map((tag) => {
+      const before = beforeCounts[tag] || 0;
+      const after = afterCounts[tag] || 0;
+      return {
+        tag,
+        before,
+        after,
+        delta: before === 0 && after === 0 ? 0 : Number((Math.abs(before - after) / Math.max(before, after)).toFixed(4)),
+      };
+    })
+    .filter((entry) => entry.before !== entry.after)
+    .sort((a, b) => b.delta - a.delta)
+    .slice(0, limit);
+};
+
+const summarizeWordDiffs = (beforeHtml, afterHtml, limit = 80) => {
+  const beforeSet = buildWordSet(beforeHtml);
+  const afterSet = buildWordSet(afterHtml);
+
+  const added = [];
+  const removed = [];
+
+  for (const word of afterSet) {
+    if (!beforeSet.has(word)) {
+      added.push(word);
+    }
+  }
+
+  for (const word of beforeSet) {
+    if (!afterSet.has(word)) {
+      removed.push(word);
+    }
+  }
+
+  return {
+    added: added.slice(0, limit),
+    removed: removed.slice(0, limit),
+  };
+};
+
+const buildLineDiffs = (beforeHtml, afterHtml, limit = 160) => {
+  const beforeLines = formatHtmlForDiff(beforeHtml).split('\n');
+  const afterLines = formatHtmlForDiff(afterHtml).split('\n');
+  const maxLines = Math.max(beforeLines.length, afterLines.length);
+  const entries = [];
+
+  for (let index = 0; index < maxLines; index += 1) {
+    if (entries.length >= limit) {
+      break;
+    }
+
+    const beforeLine = beforeLines[index];
+    const afterLine = afterLines[index];
+
+    if (beforeLine === afterLine) {
+      continue;
+    }
+
+    if (beforeLine && beforeLine.trim()) {
+      entries.push({
+        type: 'removed',
+        line: index + 1,
+        content: beforeLine.trim(),
+      });
+    }
+
+    if (entries.length >= limit) {
+      break;
+    }
+
+    if (afterLine && afterLine.trim()) {
+      entries.push({
+        type: 'added',
+        line: index + 1,
+        content: afterLine.trim(),
+      });
+    }
+  }
+
+  return entries;
 };
 
 const compareSnapshots = (beforeHtml, afterHtml) => {
@@ -177,6 +271,31 @@ test.describe('Hydration mismatch detection', () => {
           body: Buffer.from(JSON.stringify(diffSummary, null, 2), 'utf-8'),
           contentType: 'application/json',
         });
+
+        if (process.env.SSR_DIFF_DEBUG === '1') {
+          const normalizedBefore = normalizeHtml(beforeHydrationHtml);
+          const normalizedAfter = normalizeHtml(afterHydrationHtml);
+          const detailPayload = {
+            tagDiffs: summarizeTagDiffs(normalizedBefore, normalizedAfter),
+            wordDiffs: summarizeWordDiffs(normalizedBefore, normalizedAfter),
+            lineDiffs: buildLineDiffs(beforeHydrationHtml, afterHydrationHtml),
+          };
+
+          await testInfo.attach('ssr-diff-details.json', {
+            body: Buffer.from(JSON.stringify(detailPayload, null, 2), 'utf-8'),
+            contentType: 'application/json',
+          });
+
+          await testInfo.attach('before-hydration.pretty.html', {
+            body: Buffer.from(formatHtmlForDiff(beforeHydrationHtml), 'utf-8'),
+            contentType: 'text/html',
+          });
+
+          await testInfo.attach('after-hydration.pretty.html', {
+            body: Buffer.from(formatHtmlForDiff(afterHydrationHtml), 'utf-8'),
+            contentType: 'text/html',
+          });
+        }
 
         if (
           diffSummary.delta > ssrDiffConfig.maxDelta ||

@@ -4,21 +4,21 @@ import "./styles/premium.css"; // OKLCH colors & effects
 import "./styles/accessibility.css"; // Global accessibility overrides
 import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom";
 import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import TechnicalPortfolio from "./pages/TechnicalPortfolio";
+import BusinessPortfolio from "./pages/BusinessPortfolio";
+import IntegratedProjects from "./pages/IntegratedProjects";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 import { ThemeProvider } from "./context/ThemeContext";
 import { useLenis } from "./hooks/useLenis";
 import SuspenseFallback from "./components/SuspenseFallback";
 import ReactErrorBoundary from "./components/ReactErrorBoundary";
 import { usePerformanceMonitoring } from "./hooks/usePerformanceMonitoring";
 
-// Lazy load pages for performance isolation
-const Home = lazy(() => import("./pages/Home"));
+// Lazy load secondary routes/components for performance isolation
 const CustomCursor = lazy(() => import("./components/CustomCursor"));
 const GateTest = lazy(() => import("./components/GateTest"));
-const TechnicalPortfolio = lazy(() => import("./pages/TechnicalPortfolio"));
-const BusinessPortfolio = lazy(() => import("./pages/BusinessPortfolio"));
-const IntegratedProjects = lazy(() => import("./pages/IntegratedProjects"));
-const About = lazy(() => import("./pages/About"));
-const Contact = lazy(() => import("./pages/Contact"));
 const MetaphorGallery = lazy(() => import("./pages/MetaphorGallery"));
 const SkillsGalaxyPage = lazy(() => import("./pages/SkillsGalaxyPage"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy"));

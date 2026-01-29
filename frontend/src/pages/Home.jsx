@@ -114,6 +114,7 @@ const StaticHero = () => {
 const Home = () => {
   const [hoveredCard, setHoveredCard] = useState(null);
   const [enhancementsReady, setEnhancementsReady] = useState(false);
+  const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent.includes('ReactSnap');
 
   const pathways = [
     {
@@ -180,32 +181,51 @@ const Home = () => {
 
   // Defer motion-heavy enhancements until idle or user interaction
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || isReactSnap) return;
 
     let idleId;
     let timeoutId;
     let enabled = false;
+    const minDelay = 2000;
+    const startTime = typeof window.performance?.now === 'function'
+      ? window.performance.now()
+      : Date.now();
 
-    const enable = () => {
+    const enableImmediate = () => {
       if (enabled) return;
       enabled = true;
       setEnhancementsReady(true);
     };
 
+    const enableAfterDelay = () => {
+      if (enabled) return;
+      const now = typeof window.performance?.now === 'function'
+        ? window.performance.now()
+        : Date.now();
+      const elapsed = now - startTime;
+
+      if (elapsed < minDelay) {
+        timeoutId = window.setTimeout(enableImmediate, minDelay - elapsed);
+        return;
+      }
+
+      enableImmediate();
+    };
+
     const userEvents = ['mousedown', 'keydown', 'touchstart'];
     userEvents.forEach((event) => {
-      window.addEventListener(event, enable, { once: true, passive: true });
+      window.addEventListener(event, enableImmediate, { once: true, passive: true });
     });
 
     if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(enable, { timeout: 2000 });
+      idleId = window.requestIdleCallback(enableAfterDelay, { timeout: minDelay });
     } else {
-      timeoutId = window.setTimeout(enable, 2000);
+      timeoutId = window.setTimeout(enableImmediate, minDelay);
     }
 
     return () => {
       userEvents.forEach((event) => {
-        window.removeEventListener(event, enable);
+        window.removeEventListener(event, enableImmediate);
       });
       if (idleId && typeof window.cancelIdleCallback === 'function') {
         window.cancelIdleCallback(idleId);
@@ -214,7 +234,7 @@ const Home = () => {
         window.clearTimeout(timeoutId);
       }
     };
-  }, []);
+  }, [isReactSnap]);
 
   const techMarqueeFallback = (
     <div className="flex flex-wrap items-center justify-center gap-6 py-4 text-slate-500">

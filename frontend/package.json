@@ -73,10 +73,12 @@
     "test:hydration": "playwright test --config=playwright.config.js",
     "test:hydration:ci": "playwright test --config=playwright.config.js --reporter=line",
     "test:hydration:guard": "cross-env SSR_DIFF_FAIL_ON_CHANGE=1 SSR_DIFF_MAX_DELTA=0.45 SSR_DIFF_MAX_TEXT_DELTA=0.2 npm run test:hydration:ci",
+    "test:hydration:debug": "cross-env SSR_DIFF_DEBUG=1 SSR_DIFF_FAIL_ON_CHANGE=1 SSR_DIFF_MAX_DELTA=0.45 SSR_DIFF_MAX_TEXT_DELTA=0.2 npm run test:hydration:ci",
     "hydration:check": "npm run build && npm run test:hydration:ci",
+    "hydration:scan": "node scripts/hydration-source-scan.js",
     "deep-guard": "node scripts/deep-guard.js",
     "bundle-guard": "node scripts/bundle-guard.js",
-    "guard:heavy": "npm run deep-guard && npm run lint:ci && npm run test:ci && npm run build && npm run bundle-guard && npm run lighthouse:ci && npm run test:hydration:guard && node scripts/test-pre-deployment.js",
+    "guard:heavy": "npm run deep-guard && npm run lint:ci && npm run test:ci && npm run build && npm run bundle-guard && npm run lighthouse:ci && npm run hydration:scan && npm run test:hydration:debug && node scripts/test-pre-deployment.js",
     "test:pre-deploy": "node scripts/test-pre-deployment.js",
     "serve": "npx serve -s build -l 3000",
     "serve:lhci": "npx serve -s build -l 3000 --single",
@@ -88,7 +90,14 @@
   },
   "reactSnap": {
     "include": [
-      "/"
+      "/",
+      "/technical",
+      "/business",
+      "/integrated",
+      "/about",
+      "/contact",
+      "/gallery",
+      "/skills-galaxy"
     ],
     "puppeteerArgs": [
       "--no-sandbox",

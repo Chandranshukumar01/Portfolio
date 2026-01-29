@@ -1,10 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 
 /**
  * OptimizedImage Component
  * 
  * Performance-optimized image component with:
- * - Lazy loading via Intersection Observer
+ * - Native lazy loading via loading="lazy"
  * - Blur placeholder during load
  * - WebP/AVIF format support with srcset
  * - Responsive images with proper sizing
@@ -24,8 +24,6 @@ const OptimizedImage = ({
     ...props
 }) => {
     const [isLoaded, setIsLoaded] = useState(priority);
-    const [isInView, setIsInView] = useState(priority);
-    const imgRef = useRef(null);
 
     // Generate srcset for responsive images
     const ensureUnsplashAutoFormat = (originalSrc) => {
@@ -70,36 +68,6 @@ const OptimizedImage = ({
 
     const placeholderSrc = blurDataURL || defaultBlurPlaceholder;
 
-    useEffect(() => {
-        // If priority, load immediately
-        if (priority) {
-            setIsInView(true);
-            return;
-        }
-
-        // Use Intersection Observer for lazy loading
-        if (!imgRef.current) return;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        setIsInView(true);
-                        observer.disconnect();
-                    }
-                });
-            },
-            {
-                rootMargin: '200px', // Start loading 200px before in viewport
-                threshold: 0,
-            }
-        );
-
-        observer.observe(imgRef.current);
-
-        return () => observer.disconnect();
-    }, [priority]);
-
     const handleLoad = (e) => {
         setIsLoaded(true);
         onLoad?.(e);
@@ -113,7 +81,6 @@ const OptimizedImage = ({
 
     return (
         <div
-            ref={imgRef}
             className={`relative overflow-hidden ${className}`}
             style={{
                 width: width ? `${width}px` : '100%',
@@ -121,7 +88,7 @@ const OptimizedImage = ({
             }}
         >
             {/* Blur placeholder */}
-            {placeholder === 'blur' && !isLoaded && (
+            {placeholder === 'blur' && (
                 <img
                     src={placeholderSrc}
                     alt=""
@@ -134,23 +101,21 @@ const OptimizedImage = ({
             )}
 
             {/* Actual image */}
-            {isInView && (
-                <img
-                    src={normalizedSrc}
-                    srcSet={srcSet || undefined}
-                    alt={alt || ''}
-                    width={width}
-                    height={height}
-                    onLoad={handleLoad}
-                    loading={priority ? 'eager' : 'lazy'}
-                    decoding={'async'}
-                    fetchPriority={priority ? 'high' : 'auto'}
-                    sizes={sizes || (width ? `${width}px` : '100vw')}
-                    className={`w-full h-full object-cover transition-opacity duration-300 ${priority ? 'opacity-100' : (isLoaded ? 'opacity-100' : 'opacity-0')
-                        }`}
-                    {...props}
-                />
-            )}
+            <img
+                src={normalizedSrc}
+                srcSet={srcSet || undefined}
+                alt={alt || ''}
+                width={width}
+                height={height}
+                onLoad={handleLoad}
+                loading={priority ? 'eager' : 'lazy'}
+                decoding={'async'}
+                fetchPriority={priority ? 'high' : 'auto'}
+                sizes={sizes || (width ? `${width}px` : '100vw')}
+                className={`w-full h-full object-cover transition-opacity duration-300 ${priority ? 'opacity-100' : (isLoaded ? 'opacity-100' : 'opacity-0')
+                    }`}
+                {...props}
+            />
         </div>
     );
 };
