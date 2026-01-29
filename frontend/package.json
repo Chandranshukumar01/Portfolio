@@ -83,6 +83,11 @@
   "reactSnap": {
     "include": [
       "/"
+    ],
+    "puppeteerArgs": [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage"
     ]
   },
   "browserslist": {
