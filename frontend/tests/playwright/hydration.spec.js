@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const fs = require('fs');
+const path = require('path');
 
 const hydrationErrorPatterns = [
   /Hydration failed because/i,
@@ -43,6 +45,24 @@ const stripAttributes = (html) =>
   html.replace(/<([a-zA-Z0-9-]+)(\s[^>]*?)?>/g, '<$1>');
 
 const normalizeHtml = (html) => stripAttributes(stripNoise(html));
+
+const getRouteSlug = (route) =>
+  route === '/' ? 'root' : route.replace(/^\//, '').replace(/\//g, '-');
+
+const getHydrationReportDir = (route) => {
+  const reportDir = path.join(
+    process.cwd(),
+    'reports',
+    'hydration-diffs',
+    getRouteSlug(route)
+  );
+  fs.mkdirSync(reportDir, { recursive: true });
+  return reportDir;
+};
+
+const writeReportFile = (dir, filename, content) => {
+  fs.writeFileSync(path.join(dir, filename), content, 'utf-8');
+};
 
 const formatHtmlForDiff = (html) =>
   stripNoise(html)
@@ -256,6 +276,9 @@ test.describe('Hydration mismatch detection', () => {
         contentType: 'text/html',
       });
 
+      const reportDir = getHydrationReportDir(route);
+      writeReportFile(reportDir, 'before-hydration.html', beforeHydrationHtml);
+
       // Allow hydration to complete after initial paint.
       await page.waitForTimeout(1200);
 
@@ -265,6 +288,8 @@ test.describe('Hydration mismatch detection', () => {
         contentType: 'text/html',
       });
 
+      writeReportFile(reportDir, 'after-hydration.html', afterHydrationHtml);
+
       if (ssrDiffConfig.enabled) {
         const diffSummary = compareSnapshots(beforeHydrationHtml, afterHydrationHtml);
         await testInfo.attach('ssr-diff.json', {
@@ -272,9 +297,13 @@ test.describe('Hydration mismatch detection', () => {
           contentType: 'application/json',
         });
 
+        writeReportFile(reportDir, 'ssr-diff.json', JSON.stringify(diffSummary, null, 2));
+
         if (process.env.SSR_DIFF_DEBUG === '1') {
           const normalizedBefore = normalizeHtml(beforeHydrationHtml);
           const normalizedAfter = normalizeHtml(afterHydrationHtml);
+          const formattedBefore = formatHtmlForDiff(beforeHydrationHtml);
+          const formattedAfter = formatHtmlForDiff(afterHydrationHtml);
           const detailPayload = {
             tagDiffs: summarizeTagDiffs(normalizedBefore, normalizedAfter),
             wordDiffs: summarizeWordDiffs(normalizedBefore, normalizedAfter),
@@ -287,14 +316,22 @@ test.describe('Hydration mismatch detection', () => {
           });
 
           await testInfo.attach('before-hydration.pretty.html', {
-            body: Buffer.from(formatHtmlForDiff(beforeHydrationHtml), 'utf-8'),
+            body: Buffer.from(formattedBefore, 'utf-8'),
             contentType: 'text/html',
           });
 
           await testInfo.attach('after-hydration.pretty.html', {
-            body: Buffer.from(formatHtmlForDiff(afterHydrationHtml), 'utf-8'),
+            body: Buffer.from(formattedAfter, 'utf-8'),
             contentType: 'text/html',
           });
+
+          writeReportFile(
+            reportDir,
+            'ssr-diff-details.json',
+            JSON.stringify(detailPayload, null, 2)
+          );
+          writeReportFile(reportDir, 'before-hydration.pretty.html', formattedBefore);
+          writeReportFile(reportDir, 'after-hydration.pretty.html', formattedAfter);
         }
 
         if (

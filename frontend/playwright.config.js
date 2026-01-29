@@ -23,9 +23,9 @@ module.exports = defineConfig({
         ? ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
         : [],
     },
-    trace: isCI ? 'on' : 'retain-on-failure',
-    screenshot: isCI ? 'on' : 'only-on-failure',
-    video: isCI ? 'on' : 'retain-on-failure',
+    trace: isCI ? 'off' : 'retain-on-failure',
+    screenshot: isCI ? 'off' : 'only-on-failure',
+    video: isCI ? 'off' : 'retain-on-failure',
   },
   webServer: {
     command: 'npm run serve',
