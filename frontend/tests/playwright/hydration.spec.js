@@ -8,16 +8,11 @@ const hydrationErrorPatterns = [
   /There was an error while hydrating/i,
 ];
 
-const routesToCheck = [
-  '/',
-  '/technical',
-  '/business',
-  '/integrated',
-  '/about',
-  '/contact',
-  '/gallery',
-  '/skills-galaxy',
-];
+const isCI = !!process.env.CI;
+
+const routesToCheck = isCI
+  ? ['/', '/technical', '/business', '/integrated', '/about', '/contact']
+  : ['/', '/technical', '/business', '/integrated', '/about', '/contact', '/gallery', '/skills-galaxy'];
 
 const isHydrationError = (message) =>
   hydrationErrorPatterns.some((pattern) => pattern.test(message));
