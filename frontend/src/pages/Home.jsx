@@ -40,55 +40,22 @@ const StaticHero = () => {
                 <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse" />
                 <span className="text-sm font-medium text-teal-700">Open to Opportunities</span>
               </div>
-
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
-                <span className="hero-greeting inline-block">Hi, I&apos;m</span>{' '}
+                <span className="hero-greeting inline-block">Hi, I'm</span>{' '}
                 <span className="hero-name inline-block text-teal-600">{heroName}</span>
               </h1>
-
               <p className="hero-tagline text-xl md:text-2xl text-slate-600 font-medium">
-                {personalInfo.tagline}
+                Bridging Technology & Business Strategy
               </p>
-
               <p className="hero-bio text-lg text-slate-500 max-w-xl">
-                {personalInfo.bios.integrator}
+                Full-stack developer and business strategist with 5+ years of experience building scalable web applications and driving digital transformation initiatives.
               </p>
-
-              <div className="hero-buttons flex flex-wrap gap-4 pt-4">
-                <Link to="/integrated">
-                  <Button size="lg" className="bg-teal-700 hover:bg-teal-800 text-white gap-2">
-                    View My Work
-                    <ArrowRight className="w-4 h-4" />
-                  </Button>
-                </Link>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="gap-2 border-slate-300 hover:bg-slate-100 hover:border-slate-400"
-                >
-                  <Download className="w-4 h-4" />
-                  Download Resume
-                </Button>
-              </div>
-
-              <div className="hero-social flex items-center gap-4 pt-4">
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 hover:scale-110 transition-all duration-200"
-                  aria-label="GitHub Profile"
-                >
-                  <Github className="w-5 h-5 text-slate-700" />
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a href="#contact" className="inline-flex items-center justify-center rounded-lg bg-teal-600 px-6 py-3 font-semibold text-white shadow-sm hover:bg-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 transition-colors">
+                  Get In Touch
                 </a>
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 hover:scale-110 transition-all duration-200"
-                  aria-label="LinkedIn Profile"
-                >
-                  <Linkedin className="w-5 h-5 text-slate-700" />
+                <a href="#technical" className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-900 shadow-sm hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600 transition-colors dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-700">
+                  View My Work
                 </a>
               </div>
             </div>
