@@ -17,6 +17,7 @@ module.exports = defineConfig({
     : [['list']],
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000',
+    colorScheme: isCI ? 'light' : 'no-preference',
     launchOptions: {
       args: isCI
         ? ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']

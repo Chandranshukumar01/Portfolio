@@ -10,9 +10,16 @@ const ThemeContext = createContext(undefined);
 export const ThemeProvider = ({ children }) => {
     const [theme, setThemeState] = useState('light');
     const [initialized, setInitialized] = useState(false);
+    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent === 'ReactSnap';
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
+
+        if (isReactSnap) {
+            setThemeState('light');
+            setInitialized(true);
+            return;
+        }
 
         const savedTheme = localStorage.getItem('portfolio-theme');
         if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -28,11 +35,12 @@ export const ThemeProvider = ({ children }) => {
         }
 
         setInitialized(true);
-    }, []);
+    }, [isReactSnap]);
 
     // Apply theme to document
     useEffect(() => {
         if (!initialized) return;
+        if (isReactSnap) return;
         const root = document.documentElement;
 
         if (theme === 'dark') {
@@ -45,11 +53,12 @@ export const ThemeProvider = ({ children }) => {
 
         // Save preference
         localStorage.setItem('portfolio-theme', theme);
-    }, [theme, initialized]);
+    }, [theme, initialized, isReactSnap]);
 
     // Listen for system preference changes
     useEffect(() => {
         if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+        if (isReactSnap) return;
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
         const handleChange = (e) => {
@@ -67,7 +76,7 @@ export const ThemeProvider = ({ children }) => {
 
         mediaQuery.addListener(handleChange);
         return () => mediaQuery.removeListener(handleChange);
-    }, []);
+    }, [isReactSnap]);
 
     const setTheme = (newTheme) => {
         setThemeState(newTheme);
