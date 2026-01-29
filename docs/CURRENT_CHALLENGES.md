@@ -1,6 +1,6 @@
 # Current Challenges (Evidence-Based)
 
-**Last Updated**: January 28, 2026
+**Last Updated**: January 29, 2026
 
 ## Executive Summary
 
@@ -23,24 +23,30 @@ Source: `frontend/.lighthouseci/lhr-1769514493231.json` (fetchTime `2026-01-27T1
 
 Source: Latest LHCI runs (January 28, 2026)
 
-- **Performance**: `0.64–0.79` (budget: `>= 0.75`; 1/3 runs below)
-- **FCP**: `1.49–2.20s` (budget: `<= 1.8s`; 2/3 runs above)
-- **LCP**: `3.26–3.39s` (budget: `<= 2.6s`)
-- **TBT**: `211–345ms` (budget: `<= 200ms`)
-- **CLS**: `0.00–0.798` (budget: `<= 0.1`; 1/3 runs spikes)
+- **Performance**: `0.81–0.83` (budget: `>= 0.75`)
+- **FCP**: `2.18–2.19s` (budget: `<= 1.8s`)
+- **LCP**: `3.27–3.33s` (budget: `<= 2.6s`)
+- **TBT**: `242–302ms` (budget: `<= 200ms`)
+- **CLS**: `0.00` (budget: `<= 0.1`)
 
 CI truth for pass/fail:
 
-Source: `frontend/.lighthouseci/assertion-results.json` (latest)
+Source: LHCI GitHub Actions artifacts/logs (latest)
 
 - **Failing assertions (latest)**:
-  - `largest-contentful-paint` (median `3263ms`)
-  - `total-blocking-time` (median `211ms`)
+  - `first-contentful-paint` (median `2179ms`)
+  - `largest-contentful-paint` (median `3267ms`)
+  - `total-blocking-time` (median `242ms`)
 
 Other notable audits (not currently asserted in LHCI):
 
 - **errors-in-console**: minified React error #418 present in all three runs (see `frontend/.lighthouseci/lhr-1769589990771.json`).
 - **cumulative-layout-shift**: severe spike in one run (`0.798`; see `frontend/.lighthouseci/lhr-1769589990771.json`).
+
+CI regression guards (added Jan 29, 2026):
+
+- **Hydration Guard workflow**: Playwright console-capture test runs on every push/PR and fails on hydration mismatch signatures.
+- **LHCI artifacts**: `.lighthouseci/` is no longer committed; reports are stored as GitHub Actions artifacts.
 
 ### CI Performance Budgets (LHCI)
 
@@ -56,11 +62,11 @@ We were previously failing **LCP**. Recent staged-loading changes improved initi
 
 Latest LHCI report (3 runs, median):
 
-- Report: https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1769590012519-28986.report.html
-- LCP (median): `3.26s` (warns on budget `<= 2.6s`)
-- TBT (median): `211ms` (warns on budget `<= 200ms`)
-- FCP (median): `2.20s` (warns on budget `<= 1.8s`, though assertion does not currently flag)
-- CLS: `0.00–0.798` (one run spikes)
+- Report: https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1769608173219-88955.report.html
+- LCP (median): `3.27s` (warns on budget `<= 2.6s`)
+- TBT (median): `242ms` (warns on budget `<= 200ms`)
+- FCP (median): `2.18s` (warns on budget `<= 1.8s`)
+- CLS: `0.00` (stable in latest run set; earlier Jan 28 run set had a `0.798` spike)
 
 ---
 

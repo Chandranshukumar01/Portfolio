@@ -42,7 +42,7 @@
 - [x] All routes lazy-loaded
 - [x] GSAP animations GPU-accelerated
 - [x] Heavy components performance-gated
-- [ ] Address LHCI warnings (LCP `3.26–3.39s`, TBT `211–345ms`) and CLS spike (`0.798`)
+- [ ] Address LHCI warnings (FCP `2.18–2.19s`, LCP `3.27–3.33s`, TBT `242–302ms`) and CLS spike (`0.798`)
 - [ ] Resolve React console error #418 reported in LHCI
 
 ---
@@ -83,11 +83,14 @@
 - [x] Real device mobile testing
 - [x] Lighthouse performance audit (Score: 0.64–0.79; LCP/TBT warnings, CLS spike, console error #418)
 - [x] WCAG 2.1 AA compliance verification (Score: 91%)
+- [x] Add CI hydration regression guard (Playwright console-capture test)
 - [ ] Resolve LHCI assertion warnings (LCP/TBT) and stabilize CLS
-- [ ] Eliminate React console error #418 in production build
+- [ ] Eliminate React console errors in production build (LHCI `errors-in-console`)
+- [ ] Review and triage `npm audit` findings (39 vulnerabilities; includes 3 critical)
+- [ ] Add backend tests (current: `pytest` collects 0 tests under `backend/`)
 - [ ] Increase test coverage for key components (target: 60%+)
 
 ---
 
 **Status**: ⚠️ **PERFORMANCE FOLLOW-UP REQUIRED**  
-**Last Updated**: January 28, 2026
+**Last Updated**: January 29, 2026

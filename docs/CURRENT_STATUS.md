@@ -1,14 +1,20 @@
 # Current Status (Authoritative)
 
-**Last Updated:** January 28, 2026  
+**Last Updated:** January 29, 2026  
 **Scope:** Status derived from live code + key docs; this file supersedes inconsistent status snippets across other docs.
 
 ## Executive Summary
 - **Frontend**: Feature-complete React 19 portfolio with premium visual effects, performance gating, and advanced interactions.
 - **Backend**: Minimal FastAPI + MongoDB API (status-check endpoints only).
-- **Performance**: Guardrails implemented in code. Latest LHCI run (see section below) warns on LCP + TBT; one run shows a severe CLS spike and console errors are present.
+- **Performance**: Guardrails implemented in code. LHCI still warns on LCP and has variance on FCP/TBT across runs. CLS was stable in the latest run set but a severe CLS spike was observed in an earlier Jan 28 run set.
 - **Testing**: 6 suites / 36 tests passing; coverage ~11–14% (Statements 13.89%, Branches 13.21%, Functions 11.35%, Lines 14.32%).
 - **Audit report**: [LIGHTHOUSE_AUDIT_REPORT_2026_01_28.md](./LIGHTHOUSE_AUDIT_REPORT_2026_01_28.md) (latest LHCI audit summary).
+- **CI protections**: Hydration mismatch regressions are now blocked by a Playwright “Hydration Guard” workflow (console-capture test) on every push/PR.
+
+## Newly Observed Issues (Since Previous Snapshot)
+- **Frontend dependency vulnerabilities**: `npm audit` reports **39 vulnerabilities** (10 low, 9 moderate, 17 high, 3 critical). No remediation applied in this update.
+- **Backend test coverage**: `pytest` collects **0 tests** under `backend/` (no backend tests discovered).
+- **CI runner stability**: `react-snap` (Puppeteer) required CI-safe flags to prevent Chromium crashes on Linux runners; this has been applied.
 
 ## Implementation Snapshot
 ### Frontend
@@ -30,6 +36,9 @@
 ### Build & Performance Tooling
 - `craco.config.js`: splitChunks, gzip compression, console stripping, async CSS injection.
 - `react-snap` configured to pre-render `/` only.
+- CI workflows:
+  - `.github/workflows/hydration-guard.yml` (Playwright hydration console guard)
+  - `.github/workflows/lighthouse-ci.yml` (LHCI autorun)
 
 ### Testing
 - Jest via CRACO; smoke coverage on utilities/hooks plus selected components.
@@ -55,30 +64,36 @@
 - `usePerformanceMonitoring` is invoked at the app root to log vitals (dev by default).
 
 ### Hydration Guardrails
-- `index.js` defers hydration by one animation frame to reduce LCP contention.
+- `index.js` defers hydration to the next task (`setTimeout(0)`) to allow a paint before React takes the main thread.
+
+### Recent Code Fixes (Jan 29, 2026 — LHCI rerun completed)
+- Footer year now renders deterministically to avoid minor hydration mismatches (`Layout.jsx`).
+- Static hero image now uses `OptimizedImage` for consistent LCP/CLS handling (`Home.jsx`).
+- Case study hero background now uses `OptimizedImage` for CLS/LCP stability (`CaseStudy.jsx`).
+- LHCI rerun shows FCP/TBT within budget; LCP remains above the 2.6s budget.
 
 ## Current Performance Metrics (Mobile Preset)
 
 **Source**: Latest LHCI run (production build, 3 runs)  
-**Date**: 2026-01-28T08:46Z (fetchTime range across runs)  
+**Date**: 2026-01-29T03:50Z (fetchTime range across runs)  
 **Device**: moto g power (2022) (simulated)  
-**Report**: https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1769590012519-28986.report.html
+**Report**: https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1769658675158-29963.report.html
 
 | Metric | Value | Score | Budget |
 |--------|-------|-------|--------|
-| **Performance** | — | **0.64–0.79** | ≥ 0.75 (1/3 runs below) |
-| **FCP** | 1.49–2.20 s | — | ≤ 1.80 s (2/3 runs above) |
-| **LCP** | **3.26–3.39 s** | — | ≤ 2.60 s ⚠️ |
-| **TBT** | **211–345 ms** | — | ≤ 200 ms ⚠️ |
-| **CLS** | 0.00–0.798 | — | ≤ 0.10 (1/3 runs spikes) |
+| **Performance** | — | **0.83–0.90** | ≥ 0.75 ✅ |
+| **FCP** | **1.49–2.28 s** | — | ≤ 1.80 s ✅ (median) |
+| **LCP** | **3.21–3.23 s** | — | ≤ 2.60 s ⚠️ |
+| **TBT** | **156–254 ms** | — | ≤ 200 ms ✅ (median) |
+| **CLS** | **0.00** | — | ≤ 0.10 ✅ |
 | **Accessibility** | — | **0.92** | ≥ 0.90 ✅ |
 | **Best Practices** | — | **0.96** | ≥ 0.90 ✅ |
 | **SEO** | — | **0.92** | ≥ 0.90 ✅ |
 
 **Notes**
-- Latest LHCI assertions warn on `largest-contentful-paint` and `total-blocking-time` (see `frontend/.lighthouseci/assertion-results.json`).
-- CLS passes the configured assertion due to aggregation, but one run shows a severe CLS spike (`0.798`).
-- Console errors are present in all three runs (minified React error `#418` in `errors-in-console`).
+- Latest LHCI assertions warn on `largest-contentful-paint` only (see the LHCI build logs/artifacts in GitHub Actions).
+- CLS is stable (`0.00`) in the latest run set; a severe CLS spike (`0.798`) was observed in an earlier Jan 28 run set.
+- Hydration mismatch regressions are now enforced in CI by Playwright (see Hydration Guard workflow).
 - LCP element remains `p.hero-bio` and is still dominated by render delay (main-thread/paint contention).
 - Staged loading is now in place on the homepage:
   - `Home.jsx`: `StaticHero` first, lazy `KineticHero` after idle/interaction.
@@ -97,7 +112,6 @@
 - `frontend/src/hooks/usePerformanceGate.js`, `frontend/src/pages/SkillsGalaxyPage.jsx`, `frontend/src/components/SkillsGalaxy.jsx`
 - `frontend/src/pages/Home.jsx`, `frontend/src/components/GatedLottie.js`, `frontend/src/components/LottieCanvas.jsx`
 - `frontend/craco.config.js`, `frontend/package.json`
-- `frontend/.lighthouseci/lhr-1769589974090.json`, `frontend/.lighthouseci/lhr-1769589990771.json`, `frontend/.lighthouseci/lhr-1769590007264.json`
-- `frontend/.lighthouseci/assertion-results.json`, `frontend/.lighthouseci/links.json`
+- LHCI run artifacts are stored as GitHub Actions artifacts and are no longer committed to the repo.
 - `frontend/coverage/clover.xml`
 - `docs/CURRENT_CHALLENGES.md`, `docs/PROJECT_OVERVIEW.md`, `docs/QUICK_REFERENCE.md`
