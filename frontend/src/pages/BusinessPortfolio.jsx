@@ -1,6 +1,6 @@
 import React, { useTransition, useDeferredValue, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, TrendingUp, Target, Users, PieChart, ChevronRight, FileText, Lightbulb, AlertCircle } from 'lucide-react';
+import { ArrowRight, Briefcase, TrendingUp, Target, Users, PieChart, FileText, Lightbulb, AlertCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
@@ -336,7 +336,7 @@ const BusinessPortfolio = () => {
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-white mb-6">Drive Strategic Value</h2>
           <p className="text-slate-400 mb-8 text-lg">
-            Whether it's market entry or product strategy, I bring the analytical rigor to turn insights into action.
+            Whether it&apos;s market entry or product strategy, I bring the analytical rigor to turn insights into action.
           </p>
           <div className="flex justify-center gap-4">
             <Link to="/contact">

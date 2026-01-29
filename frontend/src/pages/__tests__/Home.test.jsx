@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { renderWithProviders } from '../../utils/testUtils';
 import Home from '../Home';
 import { Suspense } from 'react';

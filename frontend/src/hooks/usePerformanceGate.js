@@ -57,7 +57,7 @@ const getSystemMetrics = () => {
         try {
             const canvas = document.createElement('canvas');
             return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-        } catch (e) {
+        } catch {
             return false;
         }
     })();
@@ -74,7 +74,8 @@ const getSystemMetrics = () => {
 };
 
 export const usePerformanceGate = () => {
-    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent.includes('ReactSnap');
+    const userAgent = typeof navigator !== 'undefined' && navigator.userAgent ? navigator.userAgent : '';
+    const isReactSnap = userAgent.includes('ReactSnap');
 
     const [state, setState] = useState(() => {
         return {

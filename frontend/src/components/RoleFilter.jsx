@@ -24,29 +24,25 @@ const RoleFilter = React.memo(({
             key: 'all',
             label: 'All Projects',
             icon: Layers,
-            color: 'slate',
-            description: 'View everything'
+            color: 'slate'
         }] : []),
         {
             key: 'technical',
             label: 'Technical',
             icon: Code2,
-            color: 'teal',
-            description: 'Engineering focus'
+            color: 'teal'
         },
         {
             key: 'business',
             label: 'Business',
             icon: Briefcase,
-            color: 'amber',
-            description: 'Strategy focus'
+            color: 'amber'
         },
         {
             key: 'integrated',
             label: 'Integrated',
             icon: Layers,
-            color: 'indigo',
-            description: 'Combined view'
+            color: 'indigo'
         },
     ], [showAll]);
 
@@ -86,7 +82,7 @@ const RoleFilter = React.memo(({
 
             {/* Filter Buttons */}
             <div className="flex flex-wrap gap-2">
-                {roles.map(({ key, label, icon: Icon, color, description }) => {
+                {roles.map(({ key, label, icon: Icon, color }) => {
                     const isActive = activeRole === key;
                     const colorClasses = getColorClasses(color, isActive);
 
@@ -129,6 +125,8 @@ const RoleFilter = React.memo(({
            prevProps.onRoleChange === nextProps.onRoleChange;
 });
 
+RoleFilter.displayName = 'RoleFilter';
+
 /**
  * RoleFilterCompact - Compact version for inline use
  */
@@ -140,14 +138,14 @@ export const RoleFilterCompact = ({
 }) => {
     const roles = [
         ...(showAll ? [{ key: 'all', label: 'All' }] : []),
-        { key: 'technical', label: 'Tech', color: 'teal' },
-        { key: 'business', label: 'Biz', color: 'amber' },
-        { key: 'integrated', label: 'Both', color: 'indigo' },
+        { key: 'technical', label: 'Tech' },
+        { key: 'business', label: 'Biz' },
+        { key: 'integrated', label: 'Both' },
     ];
 
     return (
         <div className={`inline-flex rounded-lg bg-slate-100 p-1 ${className}`}>
-            {roles.map(({ key, label, color }) => {
+            {roles.map(({ key, label }) => {
                 const isActive = activeRole === key;
 
                 return (

@@ -10,7 +10,7 @@ const Layout = ({ children }) => {
   const location = useLocation();
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
-  const [currentYear, setCurrentYear] = useState(0);
+  const [currentYear] = useState(() => new Date().getFullYear());
 
   const navLinks = [
     { path: '/', label: 'Home' },
@@ -57,10 +57,6 @@ const Layout = ({ children }) => {
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [mobileMenuOpen]);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
@@ -249,7 +245,7 @@ const Layout = ({ children }) => {
           </div>
 
           <div className="border-t border-slate-800 mt-8 pt-8 text-center text-sm text-slate-500">
-            <p>&copy; {currentYear || new Date().getFullYear()} {personalInfo.name}. All rights reserved.</p>
+            <p>&copy; {currentYear} {personalInfo.name}. All rights reserved.</p>
           </div>
         </div>
       </footer>

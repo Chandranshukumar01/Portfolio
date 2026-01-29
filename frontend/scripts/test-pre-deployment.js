@@ -31,8 +31,8 @@ if (buildExists) {
     try {
       const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
       console.log(`   - Entry points: ${Object.keys(manifest.files || {}).length}`);
-    } catch (e) {
-      console.log('⚠️  Could not parse manifest');
+    } catch (error) {
+      console.log('⚠️  Could not parse manifest', error);
     }
   } else {
     console.log('❌ asset-manifest.json missing');

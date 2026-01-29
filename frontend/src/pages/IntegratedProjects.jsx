@@ -70,7 +70,7 @@ const IntegratedProjects = () => {
               <Link to="/contact">
                 <Button className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2">
                   <Layers className="w-4 h-4" />
-                  Let's Collaborate
+                  Let&apos;s Collaborate
                 </Button>
               </Link>
             </div>
@@ -261,7 +261,7 @@ const IntegratedProjects = () => {
           </p>
           <Link to="/contact">
             <Button size="lg" className="bg-white text-indigo-700 hover:bg-indigo-50 gap-2">
-              Let's Connect
+              Let&apos;s Connect
               <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { renderWithProviders, mockMatchMedia } from '../../utils/testUtils';
 import TiltCard from '../TiltCard';
 
@@ -72,7 +72,7 @@ describe('TiltCard', () => {
   });
 
   it('accepts tiltAmount prop', () => {
-    const { container } = renderWithProviders(
+    renderWithProviders(
       <TiltCard tiltAmount={20}>
         <div>Content</div>
       </TiltCard>

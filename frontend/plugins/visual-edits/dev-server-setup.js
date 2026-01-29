@@ -130,8 +130,9 @@ function setupDevServer(config) {
                   }
                 }
               }
-            } catch (err) {
-              // Ignore permission errors and continue
+            } catch {
+              // Ignore permission errors and stop this branch
+              return null;
             }
             return null;
           };
@@ -226,7 +227,7 @@ function setupDevServer(config) {
                 );
                 return innerChildren;
               }
-            } catch (parseError) {
+            } catch {
               // Fallback to treating content as raw text if parsing fails
             }
 

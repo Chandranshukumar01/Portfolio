@@ -40,7 +40,7 @@ const ParticleTrail = ({ position, color, active }) => {
         return positions;
     }, []);
 
-    useFrame((state) => {
+    useFrame(() => {
         if (!trailRef.current || !active) return;
         trailRef.current.rotation.z += 0.02;
     });

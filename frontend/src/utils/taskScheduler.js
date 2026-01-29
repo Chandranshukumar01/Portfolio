@@ -28,7 +28,7 @@ export const scheduleHeavyTask = (task, priority = 'idle') => {
     return scheduleCallback(priorityLevel, task);
   } catch (error) {
     // Fallback for browsers without scheduler support
-    console.warn('[taskScheduler] Scheduler not available, using requestIdleCallback fallback');
+    console.warn('[taskScheduler] Scheduler not available, using requestIdleCallback fallback', error);
     if ('requestIdleCallback' in window) {
       const id = requestIdleCallback(task, { timeout: 2000 });
       return { cancel: () => cancelIdleCallback(id) };

@@ -1,6 +1,6 @@
-import React, { useTransition, useDeferredValue, useMemo, Suspense } from 'react';
+import React, { useTransition, useDeferredValue, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Github, ExternalLink, Code2, Database, Server, Cloud, ChevronRight, Activity, AlertCircle, Lightbulb, TrendingUp } from 'lucide-react';
+import { ArrowRight, Github, ExternalLink, Code2, Database, Server, Cloud, Activity, AlertCircle, Lightbulb, TrendingUp } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
@@ -15,8 +15,6 @@ import TLDRToggle from '../components/TLDRToggle';
 import { BusinessTooltip } from '../components/AnimatedTooltip';
 import OptimizedImage from '../components/OptimizedImage';
 import ProjectMetrics from '../components/ProjectMetrics';
-import ProjectCard from '../components/ProjectCard';
-import SuspenseFallback from '../components/SuspenseFallback';
 
 const TechnicalPortfolio = () => {
   const { activeRole, setActiveRole, filterProjects } = useRoleFilter('technical');
@@ -340,7 +338,7 @@ const TechnicalPortfolio = () => {
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-white mb-6">Ready to Scale?</h2>
           <p className="text-slate-400 mb-8 text-lg">
-            Whether it's optimizing algorithms or optimizing revenue, I bring the engineering rigor to make it happen.
+            Whether it&apos;s optimizing algorithms or optimizing revenue, I bring the engineering rigor to make it happen.
           </p>
           <div className="flex justify-center gap-4">
             <Link to="/contact">

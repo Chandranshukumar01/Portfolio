@@ -43,7 +43,9 @@ function scanFile(filePath) {
                 if (pkgName) used.add(pkgName);
             }
         }
-    } catch (err) { }
+    } catch (error) {
+        console.warn('WARN: Failed to scan file', filePath, error);
+    }
 }
 
 function walkDir(dir) {
@@ -59,7 +61,9 @@ function walkDir(dir) {
                 files.push(fullPath);
             }
         }
-    } catch (err) { }
+    } catch (error) {
+        console.warn('WARN: Failed to read directory', dir, error);
+    }
     return files;
 }
 

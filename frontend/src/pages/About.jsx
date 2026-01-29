@@ -207,7 +207,7 @@ const About = () => {
               <Card key={testimonial.id} className="bg-slate-800 border-slate-700">
                 <CardContent className="p-6">
                   <p className="text-slate-300 text-sm mb-6 leading-relaxed italic">
-                    "{testimonial.quote}"
+                    &ldquo;{testimonial.quote}&rdquo;
                   </p>
                   <div className="flex items-center gap-3">
                     <OptimizedImage
@@ -233,10 +233,10 @@ const About = () => {
       <section className="py-16 bg-gradient-to-r from-teal-600 to-indigo-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            Let's Work Together
+            Let&apos;s Work Together
           </h2>
           <p className="text-teal-100 mb-8">
-            I'm open to opportunities in Product Management, Technical Consulting, and hybrid roles.
+            I&apos;m open to opportunities in Product Management, Technical Consulting, and hybrid roles.
           </p>
           <Link to="/contact">
             <Button size="lg" className="bg-white text-teal-700 hover:bg-teal-50">

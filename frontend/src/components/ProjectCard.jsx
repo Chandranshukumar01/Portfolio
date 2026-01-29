@@ -4,7 +4,6 @@ import { motion } from 'motion/react';
 import { ArrowRight, Github, ExternalLink } from 'lucide-react';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
-import { Button } from './ui/button';
 import TiltCard from './TiltCard';
 import OptimizedImage from './OptimizedImage';
 import TLDRToggle from './TLDRToggle';

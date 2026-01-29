@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Code2, Briefcase, Layers, Download, Github, Linkedin, ChevronRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
+import OptimizedImage from '../components/OptimizedImage';
 import { personalInfo, pathwayDescriptions } from '../data/mock';
 
 // Import new premium components
@@ -94,15 +95,12 @@ const StaticHero = () => {
 
             <div className="relative flex justify-center lg:justify-end order-1 lg:order-2">
               <div className="w-60 h-60 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
-                <img
+                <OptimizedImage
                   src={personalInfo.photo}
                   alt={personalInfo.name}
-                  width={384}
-                  height={384}
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  className="w-full h-full object-cover"
+                  priority={true}
+                  sizes="(max-width: 768px) 240px, 384px"
+                  className="w-full h-full"
                 />
               </div>
             </div>
@@ -259,7 +257,7 @@ const Home = () => {
               Explore My Portfolio
             </h2>
             <p className="text-lg text-slate-300 dark:text-slate-300 max-w-2xl mx-auto">
-              Choose a pathway based on what you're looking for. Each view highlights different aspects of my work.
+              Choose a pathway based on what you&apos;re looking for. Each view highlights different aspects of my work.
             </p>
           </div>
 

@@ -37,7 +37,7 @@ const PerformanceFallback = ({ systemMetrics }) => (
                 Skills Galaxy Unavailable
             </h1>
             <p className="text-xl text-slate-300 mb-8">
-                Your device doesn't meet the minimum performance requirements for the 3D visualization.
+                Your device doesn&apos;t meet the minimum performance requirements for the 3D visualization.
             </p>
 
             {/* System Info */}

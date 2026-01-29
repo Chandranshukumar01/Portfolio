@@ -173,7 +173,7 @@ const HomeDeferredSections = () => {
                 <CardContent className="p-6">
                   <Quote className="w-8 h-8 text-teal-500 mb-4" />
                   <p className="text-slate-300 text-sm mb-6 leading-relaxed">
-                    "{testimonial.quote}"
+                    &ldquo;{testimonial.quote}&rdquo;
                   </p>
                   <div className="flex items-center gap-3">
                     <OptimizedImage

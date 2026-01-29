@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useEffect } from 'react';
+import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Points } from '@react-three/drei/core/Points';
 import { PointMaterial } from '@react-three/drei/core/PointMaterial';
@@ -45,7 +45,7 @@ const ScrollParticles = ({
             positions[i + 2] = (random() - 0.5) * 30;
         }
         return positions;
-    }, [count]);
+    }, [count, color]);
     
     // Generate colors with variation
     const colors = useMemo(() => {

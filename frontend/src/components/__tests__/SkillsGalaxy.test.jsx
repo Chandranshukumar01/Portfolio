@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { renderWithProviders } from '../../utils/testUtils';
 import SkillsGalaxy from '../SkillsGalaxy';
 
@@ -75,7 +75,7 @@ describe('SkillsGalaxy', () => {
     const { usePerformanceGate } = require('../../hooks/usePerformanceGate');
     usePerformanceGate.mockReturnValue({ meetsThreshold: false, isLoading: false, systemMetrics: null });
     
-    const { rerender } = renderWithProviders(<SkillsGalaxy />);
+    renderWithProviders(<SkillsGalaxy />);
     
     // Should show fallback message
     expect(screen.getByText(/Your device may not support/i)).toBeInTheDocument();

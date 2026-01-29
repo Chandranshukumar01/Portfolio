@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Linkedin, Github, Send, CheckCircle, ArrowRight, Calendar, Clock } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Github, Send, CheckCircle, Calendar, Clock } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
@@ -83,13 +83,13 @@ const Contact = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <Badge className="bg-teal-500/20 text-teal-300 border-teal-500/30 mb-4">
-              Let's Connect
+              Let&apos;s Connect
             </Badge>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
               Get in Touch
             </h1>
             <p className="text-xl text-slate-300">
-              I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+              I&apos;m currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
             </p>
           </div>
         </div>
@@ -184,7 +184,7 @@ const Contact = () => {
                       </div>
                       <h2 className="text-2xl font-bold text-slate-900 mb-2">Message Sent!</h2>
                       <p className="text-slate-300 max-w-md mb-8">
-                        Thank you for reaching out. I'll get back to you within 24-48 hours.
+                        Thank you for reaching out. I&apos;ll get back to you within 24-48 hours.
                       </p>
                       <Button 
                         onClick={() => setIsSubmitted(false)}

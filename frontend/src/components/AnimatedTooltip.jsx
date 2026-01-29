@@ -185,7 +185,6 @@ const AnimatedTooltip = ({
  */
 export const BusinessTooltip = ({
     children,
-    technicalTerm,
     businessMeaning,
     example,
     placement = 'top',

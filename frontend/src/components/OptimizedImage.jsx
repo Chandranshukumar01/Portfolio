@@ -144,7 +144,7 @@ const OptimizedImage = ({
                     onLoad={handleLoad}
                     loading={priority ? 'eager' : 'lazy'}
                     decoding={'async'}
-                    fetchpriority={priority ? 'high' : 'auto'}
+                    fetchPriority={priority ? 'high' : 'auto'}
                     sizes={sizes || (width ? `${width}px` : '100vw')}
                     className={`w-full h-full object-cover transition-opacity duration-300 ${priority ? 'opacity-100' : (isLoaded ? 'opacity-100' : 'opacity-0')
                         }`}

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Github, Linkedin, Star } from 'lucide-react';
 import { Button } from './ui/button';
 import { personalInfo } from '../data/mock';
-import { scheduleHeavyTask, cancelScheduledTask, throttle } from '../utils/taskScheduler';
+import { throttle } from '../utils/taskScheduler';
 // import AuroraBackground from './AuroraBackground'; // Make lazy
 import OptimizedImage from './OptimizedImage';
 
@@ -144,7 +144,7 @@ const KineticHero = () => {
         });
 
         observer.observe({ entryTypes: ['largest-contentful-paint'] });
-      } catch (e) {
+      } catch {
         scheduleAnimations();
       }
     } else {

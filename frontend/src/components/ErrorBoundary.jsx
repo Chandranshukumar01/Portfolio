@@ -35,7 +35,7 @@ const ErrorBoundary = () => {
                 </p>
 
                 <p className="text-slate-600 dark:text-slate-300 mb-8">
-                    Don't worry, it's not you - it's us. We've logged this issue.
+                    Don&apos;t worry, it&apos;s not you - it&apos;s us. We&apos;ve logged this issue.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">

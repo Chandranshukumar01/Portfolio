@@ -1,4 +1,4 @@
-import { renderHook, act, waitFor } from '@testing-library/react';
+import { renderHook, waitFor } from '@testing-library/react';
 import { usePerformanceGate } from '../usePerformanceGate';
 import { mockMatchMedia } from '../../utils/testUtils';
 
@@ -18,7 +18,7 @@ const unmockNavigatorProperty = (property) => {
       configurable: true,
       value: undefined,
     });
-  } catch (e) {
+  } catch {
     // Property might not exist, ignore
   }
 };

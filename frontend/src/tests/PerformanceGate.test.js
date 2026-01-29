@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { usePerformanceGate } from '../hooks/usePerformanceGate';
 import GateTest from '../components/GateTest';
 
 // Mock the hook if we were testing valid components using it, 

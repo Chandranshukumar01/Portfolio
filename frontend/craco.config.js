@@ -5,7 +5,6 @@ const path = require("path");
 const TerserPlugin = require("terser-webpack-plugin");
 const CompressionPlugin = require("compression-webpack-plugin");
 const BundleAnalyzerPlugin = require("webpack-bundle-analyzer").BundleAnalyzerPlugin;
-const { HtmlWebpackPlugin } = require('html-webpack-plugin');
 require("dotenv").config();
 
 // Check if we're in development/preview mode (not production build)
@@ -223,7 +222,7 @@ try {
 } catch (error) {
   // Plugin not installed or not available
   if (isDev) {
-    console.warn('[CRACO] ⚠️ React Compiler plugin not found. Install with: npm install --save-dev babel-plugin-react-compiler');
+    console.warn('[CRACO] ⚠️ React Compiler plugin not found. Install with: npm install --save-dev babel-plugin-react-compiler', error);
   }
 }
 

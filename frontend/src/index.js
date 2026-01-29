@@ -1,5 +1,4 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
 import "@/index.css";
 import App from "@/App";
 import reportWebVitals from "./reportWebVitals";
@@ -22,12 +21,13 @@ if (!Array.prototype.at) {
 }
 
 const container = document.getElementById("root");
+const hasHydratableContent = container && container.querySelector("*");
 
-// Defer hydration by one frame to reduce main-thread contention during LCP
-if (container.hasChildNodes()) {
-  requestAnimationFrame(() => {
+// Defer hydration to the next task to allow a paint before React takes the main thread
+if (hasHydratableContent) {
+  setTimeout(() => {
     hydrateRoot(container, <App />);
-  });
+  }, 0);
 } else {
   createRoot(container).render(<App />);
 }

@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Github, ExternalLink, FileText, Clock, Users, Target, CheckCircle2, Lightbulb, TrendingUp } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Github, ExternalLink, FileText, Users, Target, CheckCircle2, Lightbulb, TrendingUp } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Card, CardContent } from '../components/ui/card';
+import OptimizedImage from '../components/OptimizedImage';
 import { projects } from '../data/mock';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -23,7 +24,6 @@ const prefersReducedMotion = () => {
  */
 const CaseStudy = () => {
     const { projectId } = useParams();
-    const navigate = useNavigate();
     const containerRef = useRef(null);
     const reducedMotion = prefersReducedMotion();
 
@@ -95,9 +95,12 @@ const CaseStudy = () => {
             {/* Hero Section */}
             <section className="relative min-h-[70vh] flex items-end bg-gradient-to-b from-slate-900 to-slate-800 overflow-hidden">
                 {/* Background Image */}
-                <div
-                    className="absolute inset-0 bg-cover bg-center opacity-20"
-                    style={{ backgroundImage: `url(${project.image})` }}
+                <OptimizedImage
+                    src={project.image}
+                    alt={project.name}
+                    priority={true}
+                    sizes="100vw"
+                    className="absolute inset-0 w-full h-full opacity-20"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-transparent" />
 

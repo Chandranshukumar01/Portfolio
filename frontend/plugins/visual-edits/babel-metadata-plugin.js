@@ -66,7 +66,7 @@ function parseFileAst(absPath, parser) {
     });
     FILE_AST_CACHE.set(absPath, { ast, mtimeMs: stat.mtimeMs });
     return ast;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -437,7 +437,7 @@ const babelMetadataPlugin = ({ types: t }) => {
   // Check if a JSX element is inside an array iteration callback
   function isJSXDynamic(jsxPath) {
     // Use findParent to reliably check if we're inside a function callback to an array method
-    return !!jsxPath.findParent((path) => {
+    return jsxPath.findParent((path) => {
       // Look for ArrowFunctionExpression or FunctionExpression
       if (!path.isArrowFunctionExpression() && !path.isFunctionExpression()) {
         return false;
@@ -455,7 +455,7 @@ const babelMetadataPlugin = ({ types: t }) => {
       }
 
       return ARRAY_METHODS.has(callee.property.name);
-    });
+    }) != null;
   }
 
   // Check if JSX element has any expressions (data dependencies)
@@ -733,7 +733,7 @@ const babelMetadataPlugin = ({ types: t }) => {
         __filename;
       const absPath = resolveImportPath(from, fileFrom);
       const exportName = bindingPath.node.imported.name;
-      result = !!absPath ? fileExportIsDynamic({ absPath, exportName }) : false;
+      result = absPath ? fileExportIsDynamic({ absPath, exportName }) : false;
       BINDING_DYNAMIC_CACHE.set(bindingPath.node, result);
       return result;
     }
@@ -746,7 +746,7 @@ const babelMetadataPlugin = ({ types: t }) => {
         state.file?.sourceFileName ||
         __filename;
       const absPath = resolveImportPath(from, fileFrom);
-      result = !!absPath
+      result = absPath
         ? fileExportIsDynamic({ absPath, exportName: "default" })
         : false;
       BINDING_DYNAMIC_CACHE.set(bindingPath.node, result);

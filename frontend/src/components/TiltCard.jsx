@@ -89,20 +89,6 @@ const TiltCard = ({
         });
     };
 
-    const cardStyle = reducedMotion ? {} : {
-        transform: `
-      perspective(1000px)
-      rotateX(${transform.rotateX}deg)
-      rotateY(${transform.rotateY}deg)
-      scale(${transform.scale})
-    `,
-        transition: isHovering
-            ? 'transform 0.1s ease-out'
-            : 'transform 0.4s ease-out',
-        transformStyle: 'preserve-3d',
-        willChange: 'transform',
-    };
-
     const glareStyle = {
         position: 'absolute',
         inset: 0,
