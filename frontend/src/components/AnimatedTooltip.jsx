@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
     useFloating,
@@ -13,12 +13,6 @@ import {
     FloatingPortal,
     arrow,
 } from '@floating-ui/react';
-
-// Check for reduced motion preference
-const prefersReducedMotion = () => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-};
 
 /**
  * AnimatedTooltip - A premium animated tooltip with Floating UI positioning
@@ -41,7 +35,12 @@ const AnimatedTooltip = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const arrowRef = useRef(null);
-    const reducedMotion = prefersReducedMotion();
+
+    // SSR-safe: Check reduced motion after hydration
+    const [reducedMotion, setReducedMotion] = useState(false);
+    useEffect(() => {
+        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
     const { refs, floatingStyles, context, middlewareData } = useFloating({
         open: isOpen,

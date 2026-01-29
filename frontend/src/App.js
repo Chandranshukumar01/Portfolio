@@ -28,6 +28,12 @@ const RootLayout = () => {
   useLenis(); // Initialize Lenis smooth scroll at root level
 
   const [showEnhancements, setShowEnhancements] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    // Detect touch device after hydration
+    setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
+  }, []);
 
   useEffect(() => {
     const enable = () => setShowEnhancements(true);
@@ -49,10 +55,6 @@ const RootLayout = () => {
     reportLongTasks: true,
     logToConsole: process.env.NODE_ENV === 'development',
   });
-
-  // Only load heavy custom cursor on non-touch devices
-  const isTouchDevice = typeof window !== 'undefined' &&
-    ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 
   return (
     <ReactErrorBoundary>

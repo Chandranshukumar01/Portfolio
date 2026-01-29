@@ -14,11 +14,12 @@ const HorizontalScroll = ({
     const scrollRef = useRef(null);
     const [scrollWidth, setScrollWidth] = useState(0);
     const [containerWidth, setContainerWidth] = useState(0);
+    // SSR-safe: Check for reduced motion after hydration
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
-    // Check for reduced motion
-    const prefersReducedMotion = typeof window !== 'undefined'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        : false;
+    useEffect(() => {
+        setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
     useEffect(() => {
         if (!scrollRef.current || !containerRef.current) return;

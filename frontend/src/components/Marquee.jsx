@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import OptimizedImage from './OptimizedImage';
 
@@ -16,10 +16,11 @@ const Marquee = ({
 }) => {
     const animationDirection = direction === 'left' ? '-50%' : '50%';
 
-    // Check for reduced motion
-    const prefersReducedMotion = typeof window !== 'undefined'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        : false;
+    // SSR-safe: Check for reduced motion after hydration
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+    useEffect(() => {
+        setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
     return (
         <div

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -6,12 +6,6 @@ import { Badge } from './ui/badge';
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
-
-// Check for reduced motion preference
-const prefersReducedMotion = () => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-};
 
 /**
  * ScrollytellingSection - Immersive scroll-driven narrative for project deep dives
@@ -23,7 +17,12 @@ const prefersReducedMotion = () => {
  */
 const ScrollytellingSection = ({ project, className = '' }) => {
     const containerRef = useRef(null);
-    const reducedMotion = prefersReducedMotion();
+
+    // SSR-safe: Check reduced motion after hydration
+    const [reducedMotion, setReducedMotion] = useState(false);
+    useEffect(() => {
+        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
     // Default narrative structure if not provided
     const narrative = project.narrative || {

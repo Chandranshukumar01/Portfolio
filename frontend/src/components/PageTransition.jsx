@@ -1,6 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLocation } from 'react-router-dom';
+
+// SSR-safe hook for reduced motion preference
+const useReducedMotion = () => {
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+    useEffect(() => {
+        setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
+    return prefersReducedMotion;
+};
 
 /**
  * PageTransition - Smooth animated page transitions
@@ -8,10 +17,7 @@ import { useLocation } from 'react-router-dom';
  */
 const PageTransition = ({ children }) => {
     const location = useLocation();
-
-    // Check for reduced motion preference
-    const prefersReducedMotion = typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = useReducedMotion();
 
     const pageVariants = prefersReducedMotion
         ? {
@@ -62,9 +68,7 @@ const PageTransition = ({ children }) => {
  */
 export const SlidePageTransition = ({ children, direction = 'right' }) => {
     const location = useLocation();
-
-    const prefersReducedMotion = typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = useReducedMotion();
 
     const xOffset = direction === 'right' ? 100 : -100;
 
@@ -117,9 +121,7 @@ export const SlidePageTransition = ({ children, direction = 'right' }) => {
  */
 export const FadeScaleTransition = ({ children }) => {
     const location = useLocation();
-
-    const prefersReducedMotion = typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = useReducedMotion();
 
     const pageVariants = prefersReducedMotion
         ? {

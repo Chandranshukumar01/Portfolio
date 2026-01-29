@@ -21,12 +21,22 @@ const CustomCursor = memo(() => {
     const cursorXSpring = useSpring(cursorX, springConfig);
     const cursorYSpring = useSpring(cursorY, springConfig);
 
-    // Check for touch device and reduced motion
-    const isTouchDevice = typeof window !== 'undefined' &&
-        ('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    const prefersReducedMotion = typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent.includes('ReactSnap');
+    // SSR-safe: Initialize as disabled, detect client capabilities after hydration
+    const [clientCapabilities, setClientCapabilities] = React.useState({
+        isTouchDevice: true, // Default to true to avoid flash
+        prefersReducedMotion: false,
+        isReactSnap: false,
+    });
+
+    React.useEffect(() => {
+        setClientCapabilities({
+            isTouchDevice: 'ontouchstart' in window || navigator.maxTouchPoints > 0,
+            prefersReducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+            isReactSnap: navigator.userAgent?.includes('ReactSnap') ?? false,
+        });
+    }, []);
+
+    const { isTouchDevice, prefersReducedMotion, isReactSnap } = clientCapabilities;
 
     // Memoized event handlers for better performance
     const moveCursor = useCallback((e) => {

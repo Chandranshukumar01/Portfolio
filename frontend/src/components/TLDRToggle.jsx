@@ -1,12 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
-
-// Check for reduced motion preference
-const prefersReducedMotion = () => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-};
 
 /**
  * TLDRToggle - Expandable content with "TL;DR" summary visible first
@@ -31,7 +25,12 @@ const TLDRToggle = ({
     defaultExpanded = false,
 }) => {
     const [isExpanded, setIsExpanded] = useState(defaultExpanded);
-    const reducedMotion = prefersReducedMotion();
+
+    // SSR-safe: Check reduced motion after hydration
+    const [reducedMotion, setReducedMotion] = useState(false);
+    useEffect(() => {
+        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
     const contentVariants = reducedMotion
         ? {
@@ -125,7 +124,12 @@ export const ExpandableSection = ({
     className = '',
 }) => {
     const [isExpanded, setIsExpanded] = useState(defaultExpanded);
-    const reducedMotion = prefersReducedMotion();
+
+    // SSR-safe: Check reduced motion after hydration
+    const [reducedMotion, setReducedMotion] = useState(false);
+    useEffect(() => {
+        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
     const variantStyles = {
         default: 'bg-white rounded-lg p-4 border border-slate-200 shadow-sm',

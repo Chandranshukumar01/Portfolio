@@ -1,12 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { throttle } from '../utils/taskScheduler';
-
-// Check for reduced motion preference
-const prefersReducedMotion = () => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-};
 
 /**
  * TiltCard - A premium card component with 3D tilt and spotlight effects
@@ -41,7 +35,11 @@ const TiltCard = ({
     const [spotlightPosition, setSpotlightPosition] = useState({ x: 50, y: 50 });
     const [isHovering, setIsHovering] = useState(false);
 
-    const reducedMotion = prefersReducedMotion();
+    // SSR-safe: Check reduced motion after hydration
+    const [reducedMotion, setReducedMotion] = useState(false);
+    useEffect(() => {
+        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
     // Throttled mouse move handler for better INP (60fps = 16ms)
     const handleMouseMove = throttle((e) => {
@@ -175,7 +173,7 @@ const TiltCard = ({
 
             {/* Glare Overlay */}
             {showGlare && !reducedMotion && (
-                <motion.div 
+                <motion.div
                     style={glareStyle}
                     animate={{
                         opacity: isHovering ? glareOpacity : 0,
@@ -201,7 +199,12 @@ export const SpotlightBorder = ({
     const containerRef = useRef(null);
     const [position, setPosition] = useState({ x: 50, y: 50 });
     const [isHovering, setIsHovering] = useState(false);
-    const reducedMotion = prefersReducedMotion();
+
+    // SSR-safe: Check reduced motion after hydration
+    const [reducedMotion, setReducedMotion] = useState(false);
+    useEffect(() => {
+        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
     const handleMouseMove = (e) => {
         if (reducedMotion || !containerRef.current) return;
