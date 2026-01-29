@@ -10,6 +10,11 @@
 /playwright-report
 /test-results
 
+# lighthouse
+/.lighthouseci
+lighthouse-*.json
+lighthouse*.json
+
 # production
 /build
 
