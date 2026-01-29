@@ -28,11 +28,13 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: Build (CRA + react-snap)
-        run: npm run build
+      - name: Run heavy guard checks
+        run: npm run guard:heavy
 
-      - name: Run hydration guard tests
-        run: npm run test:hydration:ci
+      - name: Generate ESLint report
+        if: always()
+        continue-on-error: true
+        run: npx eslint . -f json -o reports/eslint-report.json
 
       - name: Upload Playwright report
         if: always()
@@ -42,5 +44,7 @@ jobs:
           path: |
             frontend/playwright-report
             frontend/test-results
+            frontend/.lighthouseci
+            frontend/reports
           if-no-files-found: ignore
           retention-days: 14

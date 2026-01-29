@@ -9,7 +9,7 @@
 - **Performance**: Guardrails implemented in code. LHCI still warns on LCP and has variance on FCP/TBT across runs. CLS was stable in the latest run set but a severe CLS spike was observed in an earlier Jan 28 run set.
 - **Testing**: 6 suites / 36 tests passing; coverage ~11–14% (Statements 13.89%, Branches 13.21%, Functions 11.35%, Lines 14.32%).
 - **Audit report**: [LIGHTHOUSE_AUDIT_REPORT_2026_01_28.md](./LIGHTHOUSE_AUDIT_REPORT_2026_01_28.md) (latest LHCI audit summary).
-- **CI protections**: Hydration mismatch regressions are now blocked by a Playwright “Hydration Guard” workflow (console-capture test) on every push/PR.
+- **CI protections**: Hydration mismatch regressions are blocked by a Playwright “Hydration Guard” workflow on every push/PR. The workflow now runs a **heavy guard** pipeline (lint + unit tests + build + bundle budgets + LHCI + SSR/HTML diff + hydration console checks) and uploads reports as artifacts.
 
 ## Newly Observed Issues (Since Previous Snapshot)
 - **Frontend dependency vulnerabilities**: `npm audit` reports **39 vulnerabilities** (10 low, 9 moderate, 17 high, 3 critical). No remediation applied in this update.
@@ -37,8 +37,8 @@
 - `craco.config.js`: splitChunks, gzip compression, console stripping, async CSS injection.
 - `react-snap` configured to pre-render `/` only.
 - CI workflows:
-  - `.github/workflows/hydration-guard.yml` (Playwright hydration console guard)
-  - `.github/workflows/lighthouse-ci.yml` (LHCI autorun)
+  - `.github/workflows/hydration-guard.yml` (Heavy guard pipeline + Playwright hydration console guard)
+  - `.github/workflows/lighthouse-ci.yml` (Standalone LHCI autorun)
 
 ### Testing
 - Jest via CRACO; smoke coverage on utilities/hooks plus selected components.
@@ -65,6 +65,10 @@
 
 ### Hydration Guardrails
 - `index.js` defers hydration to the next task (`setTimeout(0)`) to allow a paint before React takes the main thread.
+
+### CI Guardrails (Heavy)
+- `frontend/package.json`: `guard:heavy` runs deep scan, strict lint, unit tests, production build, bundle size budgets, Lighthouse CI, and hydration checks with SSR/HTML diff enabled.
+- Reports are written under `frontend/reports/` and `.lighthouseci/` (both ignored in git) and uploaded as GitHub Actions artifacts.
 
 ### Recent Code Fixes (Jan 29, 2026 — LHCI rerun completed)
 - Footer year now renders deterministically to avoid minor hydration mismatches (`Layout.jsx`).
