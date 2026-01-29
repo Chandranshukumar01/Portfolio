@@ -53,7 +53,7 @@ const ParticleField = ({
             positions[i + 2] = radius * Math.cos(phi);
         }
         return positions;
-    }, [count]);
+    }, [count, color]);
 
     // Generate random colors for gradient effect
     const colors = useMemo(() => {
