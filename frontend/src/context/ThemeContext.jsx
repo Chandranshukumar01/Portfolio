@@ -10,7 +10,7 @@ const ThemeContext = createContext(undefined);
 export const ThemeProvider = ({ children }) => {
     const [theme, setThemeState] = useState('light');
     const [initialized, setInitialized] = useState(false);
-    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent === 'ReactSnap';
+    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent.includes('ReactSnap');
 
     useEffect(() => {
         if (typeof window === 'undefined') return;

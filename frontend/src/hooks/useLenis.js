@@ -12,9 +12,11 @@ export const useLenis = (options = {}) => {
     const lenisRef = useRef(null);
 
     useEffect(() => {
+        if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+
         // Check for reduced motion preference
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const isReactSnap = navigator.userAgent === 'ReactSnap';
+        const isReactSnap = navigator.userAgent.includes('ReactSnap');
 
         if (prefersReducedMotion || isReactSnap) {
             // Don't initialize Lenis if user prefers reduced motion or if pre-rendering

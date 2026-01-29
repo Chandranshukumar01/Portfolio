@@ -74,7 +74,7 @@ const getSystemMetrics = () => {
 };
 
 export const usePerformanceGate = () => {
-    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent === 'ReactSnap';
+    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent.includes('ReactSnap');
 
     const [state, setState] = useState(() => {
         return {

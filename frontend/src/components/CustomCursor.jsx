@@ -26,7 +26,7 @@ const CustomCursor = memo(() => {
         ('ontouchstart' in window || navigator.maxTouchPoints > 0);
     const prefersReducedMotion = typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent === 'ReactSnap';
+    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent.includes('ReactSnap');
 
     // Memoized event handlers for better performance
     const moveCursor = useCallback((e) => {
