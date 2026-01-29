@@ -1,7 +1,6 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Code2, Briefcase, Layers, Download, Github, Linkedin, ChevronRight } from 'lucide-react';
-import { Button } from '../components/ui/button';
+import { Code2, Briefcase, Layers, ChevronRight } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import OptimizedImage from '../components/OptimizedImage';
 import { personalInfo, pathwayDescriptions } from '../data/mock';
@@ -41,7 +40,7 @@ const StaticHero = () => {
                 <span className="text-sm font-medium text-teal-700">Open to Opportunities</span>
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
-                <span className="hero-greeting inline-block">Hi, I'm</span>{' '}
+                <span className="hero-greeting inline-block">Hi, I&apos;m</span>{' '}
                 <span className="hero-name inline-block text-teal-600">{heroName}</span>
               </h1>
               <p className="hero-tagline text-xl md:text-2xl text-slate-600 font-medium">
