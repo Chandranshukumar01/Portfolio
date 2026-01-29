@@ -74,27 +74,25 @@ const getSystemMetrics = () => {
 };
 
 export const usePerformanceGate = () => {
+    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent === 'ReactSnap';
+
     const [state, setState] = useState(() => {
-        if (typeof window === 'undefined') {
-            return { meetsThreshold: true, isLoading: false, systemMetrics: null };
-        }
-
-        const forceCapability = getForceCapability();
-        const systemMetrics = getSystemMetrics();
-
-        const meetsThreshold = evaluateGate({
-            forceCapability,
-            prefersReducedMotion: systemMetrics?.prefersReducedMotion ?? false,
-            saveData: systemMetrics?.saveData ?? false,
-            cores: systemMetrics?.cores ?? null,
-            memory: systemMetrics?.memory ?? null,
-            effectiveType: systemMetrics?.effectiveType ?? null,
-        });
-
-        return { meetsThreshold, isLoading: false, systemMetrics };
+        return {
+            meetsThreshold: false,
+            isLoading: false,
+            systemMetrics: null,
+        };
     });
 
     useEffect(() => {
+        if (typeof window === 'undefined') {
+            return;
+        }
+
+        if (isReactSnap) {
+            return;
+        }
+
         const forceCapability = getForceCapability();
         const systemMetrics = getSystemMetrics();
 
@@ -113,7 +111,7 @@ export const usePerformanceGate = () => {
             meetsThreshold,
             systemMetrics,
         });
-    }, []);
+    }, [isReactSnap]);
 
     return state;
 };

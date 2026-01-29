@@ -1,4 +1,4 @@
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import { usePerformanceGate } from '../usePerformanceGate';
 import { mockMatchMedia } from '../../utils/testUtils';
 
@@ -36,7 +36,7 @@ describe('usePerformanceGate', () => {
     
     const { result } = renderHook(() => usePerformanceGate());
     
-    expect(result.current.meetsThreshold).toBe(false);
+    return waitFor(() => expect(result.current.meetsThreshold).toBe(false));
   });
 
   it('returns false when data saver is enabled', () => {
@@ -47,7 +47,7 @@ describe('usePerformanceGate', () => {
     
     const { result } = renderHook(() => usePerformanceGate());
     
-    expect(result.current.meetsThreshold).toBe(false);
+    return waitFor(() => expect(result.current.meetsThreshold).toBe(false));
   });
 
   it('returns false when device has insufficient resources', () => {
@@ -58,7 +58,7 @@ describe('usePerformanceGate', () => {
     
     const { result } = renderHook(() => usePerformanceGate());
     
-    expect(result.current.meetsThreshold).toBe(false);
+    return waitFor(() => expect(result.current.meetsThreshold).toBe(false));
   });
 
   it('returns false when connection is slow', () => {
@@ -69,7 +69,7 @@ describe('usePerformanceGate', () => {
     
     const { result } = renderHook(() => usePerformanceGate());
     
-    expect(result.current.meetsThreshold).toBe(false);
+    return waitFor(() => expect(result.current.meetsThreshold).toBe(false));
   });
 
   it('returns true when device meets all requirements', () => {
@@ -80,7 +80,7 @@ describe('usePerformanceGate', () => {
     
     const { result } = renderHook(() => usePerformanceGate());
     
-    expect(result.current.meetsThreshold).toBe(true);
+    return waitFor(() => expect(result.current.meetsThreshold).toBe(true));
   });
 
   it('handles missing navigator properties gracefully', () => {
@@ -90,7 +90,7 @@ describe('usePerformanceGate', () => {
     
     const { result } = renderHook(() => usePerformanceGate());
     
-    expect(result.current.meetsThreshold).toBe(false);
+    return waitFor(() => expect(result.current.meetsThreshold).toBe(false));
   });
 
   it('respects e2eForceCapability query param (high)', () => {
@@ -109,13 +109,13 @@ describe('usePerformanceGate', () => {
     
     const { result } = renderHook(() => usePerformanceGate());
     
-    expect(result.current.meetsThreshold).toBe(true);
-    
-    // Restore
-    Object.defineProperty(window, 'location', {
-      value: { search: originalSearch },
-      writable: true,
-      configurable: true,
+    return waitFor(() => expect(result.current.meetsThreshold).toBe(true)).finally(() => {
+      // Restore
+      Object.defineProperty(window, 'location', {
+        value: { search: originalSearch },
+        writable: true,
+        configurable: true,
+      });
     });
   });
 
@@ -136,13 +136,13 @@ describe('usePerformanceGate', () => {
     
     const { result } = renderHook(() => usePerformanceGate());
     
-    expect(result.current.meetsThreshold).toBe(false);
-    
-    // Restore
-    Object.defineProperty(window, 'location', {
-      value: { search: originalSearch },
-      writable: true,
-      configurable: true,
+    return waitFor(() => expect(result.current.meetsThreshold).toBe(false)).finally(() => {
+      // Restore
+      Object.defineProperty(window, 'location', {
+        value: { search: originalSearch },
+        writable: true,
+        configurable: true,
+      });
     });
   });
 });
