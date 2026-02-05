@@ -1,0 +1,4 @@
+# Redirects
+/admin  /admin/index.html  200
+/login  /admin/index.html  200
+/*      /index.html        200!

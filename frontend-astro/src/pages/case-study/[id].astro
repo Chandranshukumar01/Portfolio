@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CaseStudyContent from '../../components/CaseStudyContent';
+import { projects } from '../../data/mock';
+
+export async function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { id: project.id.toString() },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.name} | Case Study`}>
+  <CaseStudyContent project={project} client:load />
+</Layout>

@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SkillsGalaxy from '../components/SkillsGalaxy';
+---
+
+<Layout title="Skills Galaxy | Portfolio">
+  <div class="min-h-screen w-full bg-slate-950">
+    <SkillsGalaxy client:only="react" className="fixed inset-0" />
+  </div>
+</Layout>
+
+<style>
+  /* Ensure canvas fills screen */
+  :global(canvas) {
+    touch-action: manipulation;
+  }
+</style>

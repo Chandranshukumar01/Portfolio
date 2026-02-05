@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectGallery from '../components/ProjectGallery';
+import ScrollytellingSection from '../components/ScrollytellingSection';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+import { Layers, ArrowRight } from 'lucide-react';
+import { personalInfo, projects } from '../data/mock';
+
+// Get the featured project for scrollytelling deep-dive
+const featuredProject = projects.find(p => p.featured && p.type === 'hybrid');
+---
+
+<Layout title="Integrated Projects | Chandranshu Kumar">
+  <main>
+    {/* Featured Project Deep Dive - Scrollytelling Experience */}
+    {featuredProject && (
+      <div class="relative">
+        <ScrollytellingSection project={featuredProject} client:load />
+      </div>
+    )}
+
+    {/* Hero */}
+    <section class="bg-gradient-to-b from-slate-900 to-slate-800 py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <Badge class="bg-indigo-500/20 text-indigo-300 border-indigo-500/30 mb-4">
+            Integrated Portfolio
+          </Badge>
+          <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">
+            Where Technology Meets Business Impact
+          </h1>
+          <p class="text-xl text-slate-300 mb-8">
+            {personalInfo.bios.integrator}
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="/contact">
+              <Button class="bg-indigo-600 hover:bg-indigo-700 text-white gap-2">
+                <Layers class="w-4 h-4" />
+                Let's Collaborate
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Projects Grid Island */}
+    <section class="py-12 bg-slate-50 dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ProjectGallery 
+          projects={projects} 
+          initialRole="integrated" 
+          client:load 
+        />
+      </div>
+    </section>
+
+    {/* CTA */}
+    <section class="py-16 bg-gradient-to-r from-indigo-600 to-teal-600">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
+          Looking for a Hybrid Talent?
+        </h2>
+        <p class="text-indigo-100 mb-8">
+          I bring the rare combination of technical depth and business acumen to every challenge.
+        </p>
+        <a href="/contact">
+          <Button size="lg" class="bg-white text-indigo-700 hover:bg-indigo-50 gap-2">
+            Let's Connect
+            <ArrowRight class="w-4 h-4" />
+          </Button>
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

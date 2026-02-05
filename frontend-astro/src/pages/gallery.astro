@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MetaphorIcon from '../components/icons/MetaphorIcon';
+import BusinessTooltip from '../components/ui/BusinessTooltip';
+
+const icons = [
+  { type: 'scale', label: 'Scalability' },
+  { type: 'speed', label: 'Performance' },
+  { type: 'security', label: 'Security' },
+  { type: 'collaboration', label: 'Teamwork' },
+  { type: 'architecture', label: 'System Design' },
+  { type: 'global', label: 'Global Reach' },
+];
+---
+
+<Layout title="Visual Metaphor Gallery | Portfolio">
+  <main class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+    <div class="mb-12 border-b border-slate-200 dark:border-slate-800 pb-8">
+      <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-4">
+        Visual Metaphor System
+      </h1>
+      <p class="text-xl text-slate-500 dark:text-slate-400">
+        Bridging technical concepts with intuitive visual representations.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-16">
+      {/* Section 1: Metaphor Icons */}
+      <section class="space-y-8">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+          <span class="w-8 h-8 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-sm">1</span>
+          Metaphor Icons
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-6">
+          {icons.map(icon => (
+            <div class="flex items-center gap-4 p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-12 h-12 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
+                 <MetaphorIcon metaphor={icon.type} className="w-8 h-8 text-blue-500" />
+              </div>
+              <span class="font-medium text-slate-700 dark:text-slate-200">{icon.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Section 2: Business Tooltips */}
+      <section class="space-y-8">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+          <span class="w-8 h-8 rounded bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm">2</span>
+          Interactive Business Tooltips
+        </h2>
+        <div class="space-y-6 text-lg text-slate-600 dark:text-slate-400 leading-relaxed bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+          <p>
+            We use <BusinessTooltip term="React" definition="A library for building user interfaces, ensuring consistent and reusable design patterns." client:visible>React</BusinessTooltip> to build the frontend.
+          </p>
+          <p>
+            The backend is powered by <BusinessTooltip term="FastAPI" definition="A modern, high-performance web framework for building APIs with Python." client:visible>FastAPI</BusinessTooltip> for high-speed data processing.
+          </p>
+          <p>
+            We ensure <BusinessTooltip term="Type Safety" definition="Preventing errors by strictly defining what kind of data is expected." client:visible>Type Safety</BusinessTooltip> across the codebase.
+          </p>
+          <p>
+            This architecture supports <BusinessTooltip term="Horizontal Scaling" definition="Adding more machines to the resource pool to handle increased traffic." client:visible>Horizontal Scaling</BusinessTooltip>.
+          </p>
+          
+          <div class="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800">
+            <p class="text-sm italic">Hover over the highlighted terms to see their business definitions.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>

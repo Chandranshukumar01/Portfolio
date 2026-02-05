@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectGallery from '../components/ProjectGallery';
+import BentoGrid, { BentoTile, BentoContent } from '../components/BentoGrid';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+import { Code2, Database, Server, Cloud, Activity, Github, ArrowRight } from 'lucide-react';
+import { personalInfo, projects, skills } from '../data/mock';
+
+const technicalProjects = projects.filter(p => p.type === 'technical' || p.type === 'hybrid');
+
+const skillCategories = [
+  { key: 'programming', label: 'Programming', icon: Code2, description: 'Core languages for system development' },
+  { key: 'frameworks', label: 'Frameworks', icon: Server, description: 'Tools for scalable architecture' },
+  { key: 'databases', label: 'Databases', icon: Database, description: 'Data persistence and management' },
+  { key: 'cloud', label: 'Cloud & DevOps', icon: Cloud, description: 'Infrastructure and deployment' },
+];
+---
+
+<Layout title="Technical Portfolio | Chandranshu Kumar">
+  <main>
+    {/* Hero */}
+    <section class="bg-gradient-to-b from-slate-900 to-slate-800 py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="flex items-center gap-3 mb-4">
+            <Badge class="bg-teal-500/20 text-teal-300 border-teal-500/30">
+              Technical Portfolio
+            </Badge>
+            <div class="h-px bg-slate-700 flex-1 opacity-50"></div>
+          </div>
+
+          <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">
+            Software Engineering & <span class="text-teal-400">Data Science</span>
+          </h1>
+
+          <div class="prose prose-invert max-w-none mb-8">
+            <p class="text-xl text-slate-300 leading-relaxed">
+              {personalInfo.bios.technologist}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
+              <Button class="bg-teal-700 hover:bg-teal-800 text-white gap-2 shadow-lg shadow-teal-900/20">
+                <Github class="w-4 h-4" />
+                View GitHub
+              </Button>
+            </a>
+            <a href="/contact">
+              <Button variant="outline" class="border-slate-500 text-slate-300 hover:bg-slate-700 hover:text-white">
+                Contact Me
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Skills Bento Grid */}
+    <section class="py-16 bg-white dark:bg-slate-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-8">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Technical Expertise</h2>
+            <p class="text-slate-500 dark:text-slate-400 mt-1">Core competencies in engineering and data</p>
+          </div>
+          <div class="hidden md:block">
+            <Badge variant="outline" class="text-slate-400">
+              <Activity class="w-3 h-3 mr-1" /> Verified Skills
+            </Badge>
+          </div>
+        </div>
+
+        <BentoGrid columns={4} gap="1.5rem" client:visible>
+          {skillCategories.map(({ key, label, icon: Icon, description }, index) => {
+            const size = index === 0 ? 'wide' : 'standard';
+            return (
+              <BentoTile size={size} className="bg-slate-50 dark:bg-slate-900 border-slate-100 dark:border-slate-800">
+                <BentoContent>
+                  <div class="flex items-start justify-between mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-teal-100 dark:bg-teal-900/50 flex items-center justify-center text-teal-700 dark:text-teal-400">
+                      <Icon class="w-5 h-5" />
+                    </div>
+                    {index === 0 && <Badge class="bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-300">Primary Focus</Badge>}
+                  </div>
+
+                  <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-1">{label}</h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">{description}</p>
+
+                  <div class="flex flex-wrap gap-2 mt-auto">
+                    {skills.technical[key as keyof typeof skills.technical]?.map((skill: string) => (
+                      <Badge variant="secondary" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-300 transition-colors">
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                </BentoContent>
+              </BentoTile>
+            );
+          })}
+        </BentoGrid>
+      </div>
+    </section>
+
+    {/* Projects Gallery Island */}
+    <section class="py-16 bg-slate-50 dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ProjectGallery 
+          projects={technicalProjects} 
+          initialRole="technical" 
+          client:load 
+        />
+      </div>
+    </section>
+
+    {/* CTA */}
+    <section class="py-20 bg-slate-900 text-center">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-white mb-6">Ready to Scale?</h2>
+        <p class="text-slate-400 mb-8 text-lg">
+          Whether it's optimizing algorithms or optimizing revenue, I bring the engineering rigor to make it happen.
+        </p>
+        <div class="flex justify-center gap-4">
+          <a href="/contact">
+            <Button size="lg" class="bg-teal-700 hover:bg-teal-800 text-white">
+              Contact Me <ArrowRight class="w-4 h-4 ml-2" />
+            </Button>
+          </a>
+          <a href="/business">
+            <Button size="lg" variant="outline" class="border-slate-700 text-slate-300 hover:bg-slate-800">
+              See Business Portfolio
+            </Button>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
