@@ -111,7 +111,7 @@ const ContactForm = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 items-center">
                 <Turnstile
-                    sitekey="0x4AAAAAAAxgr0lX9q00405k" // Dummy Site Key for Dev
+                    sitekey="0x4AAAAAACX7n_xUTCIL1pbG" // Production Site Key
                     onVerify={(t) => setToken(t)}
                     theme="auto"
                 />

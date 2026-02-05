@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://chandranshu.portfolio.dev/sitemap.xml
