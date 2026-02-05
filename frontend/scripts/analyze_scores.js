@@ -1,0 +1,16 @@
+const fs = require('fs');
+const path = require('path');
+const dir = '.lighthouseci';
+const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && f.startsWith('lhr-'));
+files.sort();
+const latest = files[files.length - 1];
+const data = JSON.parse(fs.readFileSync(path.join(dir, latest), 'utf8'));
+const categories = data.categories;
+console.log('Performance:', categories.performance.score * 100);
+console.log('Accessibility:', categories.accessibility.score * 100);
+console.log('Best Practices:', categories['best-practices'].score * 100);
+console.log('SEO:', categories.seo.score * 100);
+console.log('FCP:', data.audits['first-contentful-paint'].displayValue);
+console.log('LCP:', data.audits['largest-contentful-paint'].displayValue);
+console.log('TBT:', data.audits['total-blocking-time'].displayValue);
+console.log('CLS:', data.audits['cumulative-layout-shift'].displayValue);

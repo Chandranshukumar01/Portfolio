@@ -1,4 +1,4 @@
-# 🤖 For AI Assistants - READ THIS FIRST
+ # 🤖 For AI Assistants - READ THIS FIRST
 
 ## ⚠️ API Usage Optimization
 

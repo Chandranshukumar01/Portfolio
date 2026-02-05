@@ -50,24 +50,24 @@ const RoleFilter = React.memo(({
     const getColorClasses = useCallback((color, isActive) => {
         const colors = {
             slate: {
-                active: 'bg-slate-900 text-white border-slate-900',
-                inactive: 'bg-white text-slate-600 border-slate-200 hover:border-slate-400',
-                icon: isActive ? 'text-white' : 'text-slate-500',
+                active: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100',
+                inactive: 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500',
+                icon: isActive ? 'text-white dark:text-slate-900' : 'text-slate-500 dark:text-slate-400',
             },
             teal: {
                 active: 'bg-teal-700 text-white border-teal-700',
-                inactive: 'bg-white text-slate-600 border-slate-200 hover:border-teal-400',
-                icon: isActive ? 'text-white' : 'text-teal-600',
+                inactive: 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400 dark:hover:border-teal-500',
+                icon: isActive ? 'text-white' : 'text-teal-600 dark:text-teal-400',
             },
             amber: {
                 active: 'bg-amber-600 text-white border-amber-600',
-                inactive: 'bg-white text-slate-600 border-slate-200 hover:border-amber-400',
-                icon: isActive ? 'text-white' : 'text-amber-600',
+                inactive: 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500',
+                icon: isActive ? 'text-white' : 'text-amber-600 dark:text-amber-400',
             },
             indigo: {
                 active: 'bg-indigo-600 text-white border-indigo-600',
-                inactive: 'bg-white text-slate-600 border-slate-200 hover:border-indigo-400',
-                icon: isActive ? 'text-white' : 'text-indigo-600',
+                inactive: 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500',
+                icon: isActive ? 'text-white' : 'text-indigo-600 dark:text-indigo-400',
             },
         };
         return colors[color];
@@ -120,9 +120,9 @@ const RoleFilter = React.memo(({
 }, (prevProps, nextProps) => {
     // Custom comparison function for React.memo
     return prevProps.activeRole === nextProps.activeRole &&
-           prevProps.showAll === nextProps.showAll &&
-           prevProps.className === nextProps.className &&
-           prevProps.onRoleChange === nextProps.onRoleChange;
+        prevProps.showAll === nextProps.showAll &&
+        prevProps.className === nextProps.className &&
+        prevProps.onRoleChange === nextProps.onRoleChange;
 });
 
 RoleFilter.displayName = 'RoleFilter';
@@ -156,8 +156,8 @@ export const RoleFilterCompact = ({
               relative px-3 py-1.5 text-sm font-medium rounded-md
               transition-colors duration-200
               ${isActive
-                                ? 'bg-white text-slate-900 shadow-sm'
-                                : 'text-slate-600 hover:text-slate-900'
+                                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
+                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                             }
             `}
                     >

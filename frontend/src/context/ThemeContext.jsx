@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import useIsReactSnap from '../hooks/useIsReactSnap';
 
 // Theme context for global theme state
 const ThemeContext = createContext(undefined);
@@ -10,7 +11,7 @@ const ThemeContext = createContext(undefined);
 export const ThemeProvider = ({ children }) => {
     const [theme, setThemeState] = useState('light');
     const [initialized, setInitialized] = useState(false);
-    const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent.includes('ReactSnap');
+    const isReactSnap = useIsReactSnap();
 
     useEffect(() => {
         if (typeof window === 'undefined') return;

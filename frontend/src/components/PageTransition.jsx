@@ -1,15 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLocation } from 'react-router-dom';
-
-// SSR-safe hook for reduced motion preference
-const useReducedMotion = () => {
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-    useEffect(() => {
-        setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
-    return prefersReducedMotion;
-};
+import useAnimationPreference from '../hooks/useAnimationPreference';
 
 /**
  * PageTransition - Smooth animated page transitions
@@ -17,9 +9,9 @@ const useReducedMotion = () => {
  */
 const PageTransition = ({ children }) => {
     const location = useLocation();
-    const prefersReducedMotion = useReducedMotion();
+    const { shouldAnimate } = useAnimationPreference();
 
-    const pageVariants = prefersReducedMotion
+    const pageVariants = !shouldAnimate
         ? {
             initial: { opacity: 1 },
             animate: { opacity: 1 },
@@ -63,16 +55,18 @@ const PageTransition = ({ children }) => {
     );
 };
 
+PageTransition.displayName = 'PageTransition';
+
 /**
  * SlidePageTransition - Horizontal slide transition
  */
-export const SlidePageTransition = ({ children, direction = 'right' }) => {
+export const SlidePageTransition = React.memo(({ children, direction = 'right' }) => {
     const location = useLocation();
-    const prefersReducedMotion = useReducedMotion();
+    const { shouldAnimate } = useAnimationPreference();
 
     const xOffset = direction === 'right' ? 100 : -100;
 
-    const pageVariants = prefersReducedMotion
+    const pageVariants = !shouldAnimate
         ? {
             initial: { opacity: 1 },
             animate: { opacity: 1 },
@@ -114,16 +108,18 @@ export const SlidePageTransition = ({ children, direction = 'right' }) => {
             </motion.div>
         </AnimatePresence>
     );
-};
+});
+
+SlidePageTransition.displayName = 'SlidePageTransition';
 
 /**
  * FadeScaleTransition - Fade with subtle scale
  */
-export const FadeScaleTransition = ({ children }) => {
+export const FadeScaleTransition = React.memo(({ children }) => {
     const location = useLocation();
-    const prefersReducedMotion = useReducedMotion();
+    const { shouldAnimate } = useAnimationPreference();
 
-    const pageVariants = prefersReducedMotion
+    const pageVariants = !shouldAnimate
         ? {
             initial: { opacity: 1 },
             animate: { opacity: 1 },
@@ -165,6 +161,9 @@ export const FadeScaleTransition = ({ children }) => {
             </motion.div>
         </AnimatePresence>
     );
-};
+});
 
-export default PageTransition;
+FadeScaleTransition.displayName = 'FadeScaleTransition';
+
+export default React.memo(PageTransition);
+

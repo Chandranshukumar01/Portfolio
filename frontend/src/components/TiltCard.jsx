@@ -1,6 +1,7 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { throttle } from '../utils/taskScheduler';
+import useAnimationPreference from '../hooks/useAnimationPreference';
 
 /**
  * TiltCard - A premium card component with 3D tilt and spotlight effects
@@ -35,15 +36,12 @@ const TiltCard = ({
     const [spotlightPosition, setSpotlightPosition] = useState({ x: 50, y: 50 });
     const [isHovering, setIsHovering] = useState(false);
 
-    // SSR-safe: Check reduced motion after hydration
-    const [reducedMotion, setReducedMotion] = useState(false);
-    useEffect(() => {
-        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
+    // Use centralized animation preference hook
+    const { shouldAnimate } = useAnimationPreference();
 
-    // Throttled mouse move handler for better INP (60fps = 16ms)
-    const handleMouseMove = throttle((e) => {
-        if (reducedMotion || !cardRef.current) return;
+    // Memoize throttled mouse move handler for better INP (60fps = 16ms)
+    const handleMouseMove = useMemo(() => throttle((e) => {
+        if (!shouldAnimate || !cardRef.current) return;
 
         const rect = cardRef.current.getBoundingClientRect();
 
@@ -72,7 +70,7 @@ const TiltCard = ({
             x: mouseX * 100,
             y: mouseY * 100,
         });
-    }, 16);
+    }, 16), [shouldAnimate, tiltAmount]);
 
     const handleMouseEnter = () => {
         setIsHovering(true);
@@ -152,17 +150,17 @@ const TiltCard = ({
         <motion.div
             ref={cardRef}
             className={`relative ${className}`}
-            style={reducedMotion ? {} : { perspective: '1000px', transformStyle: 'preserve-3d' }}
+            style={shouldAnimate ? { perspective: '1000px', transformStyle: 'preserve-3d' } : {}}
             onMouseMove={handleMouseMove}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            variants={reducedMotion ? {} : hoverVariants}
+            variants={shouldAnimate ? hoverVariants : {}}
             initial="rest"
             animate={isHovering ? "hover" : "rest"}
             {...props}
         >
             {/* Spotlight Border Effect */}
-            {showSpotlight && !reducedMotion && (
+            {showSpotlight && shouldAnimate && (
                 <div style={spotlightStyle} />
             )}
 
@@ -172,7 +170,7 @@ const TiltCard = ({
             </div>
 
             {/* Glare Overlay */}
-            {showGlare && !reducedMotion && (
+            {showGlare && shouldAnimate && (
                 <motion.div
                     style={glareStyle}
                     animate={{
@@ -200,20 +198,18 @@ export const SpotlightBorder = ({
     const [position, setPosition] = useState({ x: 50, y: 50 });
     const [isHovering, setIsHovering] = useState(false);
 
-    // SSR-safe: Check reduced motion after hydration
-    const [reducedMotion, setReducedMotion] = useState(false);
-    useEffect(() => {
-        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
+    // Use centralized animation preference hook
+    const { shouldAnimate } = useAnimationPreference();
 
-    const handleMouseMove = (e) => {
-        if (reducedMotion || !containerRef.current) return;
+    // Memoize throttled handler for consistency with TiltCard
+    const handleMouseMove = useMemo(() => throttle((e) => {
+        if (!shouldAnimate || !containerRef.current) return;
 
         const rect = containerRef.current.getBoundingClientRect();
         const x = ((e.clientX - rect.left) / rect.width) * 100;
         const y = ((e.clientY - rect.top) / rect.height) * 100;
         setPosition({ x, y });
-    };
+    }, 16), [shouldAnimate]);
 
     const borderStyle = {
         position: 'absolute',
@@ -245,11 +241,15 @@ export const SpotlightBorder = ({
             {...props}
         >
             {/* Spotlight Border */}
-            {!reducedMotion && <div style={borderStyle} />}
+            {shouldAnimate && <div style={borderStyle} />}
 
             {children}
         </div>
     );
 };
+
+SpotlightBorder.displayName = 'SpotlightBorder';
+
+TiltCard.displayName = 'TiltCard';
 
 export default TiltCard;

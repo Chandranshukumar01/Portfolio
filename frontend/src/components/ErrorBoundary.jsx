@@ -5,7 +5,11 @@ import { Button } from './ui/button';
 
 const ErrorBoundary = () => {
     const error = useRouteError();
-    console.error(error);
+
+    // Only log errors in development to prevent info leakage in production
+    if (process.env.NODE_ENV === 'development') {
+        console.error(error);
+    }
 
     let errorMessage = 'An unexpected error has occurred.';
     let errorStatus = 'Error';

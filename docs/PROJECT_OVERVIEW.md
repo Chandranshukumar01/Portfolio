@@ -1,7 +1,7 @@
 # 📖 Portfolio Project — Complete Overview
 
-**Last Updated**: January 27, 2026  
-**Status**: ✅ Production Ready — GSAP Animations Re-enabled  
+**Last Updated**: January 30, 2026  
+**Status**: ✅ Production Ready — Phase 16 Optimizations Complete  
 **Purpose**: Single source of truth for understanding this project quickly
 
 > ✅ **Authoritative status & metrics:** See **[CURRENT_STATUS.md](./CURRENT_STATUS.md)** for the latest status, metrics, and known gaps.
@@ -66,7 +66,11 @@ Portfolio Project/
 │   │   └── index.html          # HTML template
 │   └── package.json            # Dependencies & scripts
 ├── backend/                    # FastAPI server (optional)
-│   └── main.py
+│   ├── server.py              # Main application orchestration
+│   ├── config.py              # Environment variables, DB connection
+│   ├── models.py              # Pydantic data models
+│   └── routes/
+│       └── status.py          # Status check API endpoints
 └── docs/                        # Comprehensive documentation
     ├── PROJECT_OVERVIEW.md      # ← You are here
     ├── FEATURE_RE_ENABLEMENT_GUIDE.md
@@ -182,7 +186,7 @@ npm run build:analyze
 
 | Feature | Component | Tech | Status |
 |---------|-----------|------|--------|
-| **Kinetic Hero** | `KineticHero.jsx` | GSAP | ✅ Animations re-enabled (transform-only) |
+| **Kinetic Hero** | `KineticHero.jsx` | GSAP + RAF | ✅ Optimized with requestAnimationFrame |
 | **3D Skills Galaxy** | `SkillsGalaxy.jsx` | Three.js, R3F | ✅ Performance-gated |
 | **Scrollytelling** | `ScrollytellingSection.jsx` | GSAP ScrollTrigger | ✅ Active |
 | **3D Tilt Cards** | `TiltCard.jsx` | motion + taskScheduler throttle | ✅ Active |
@@ -570,9 +574,9 @@ npm run test:pre-deploy     # Pre-deployment tests
 
 ---
 
-**Last Updated**: January 26, 2026  
-**Status**: ✅ Production Ready  
-**Lighthouse**: 100/100 across all categories
+**Last Updated**: January 30, 2026  
+**Status**: ✅ Production Ready — Phase 16 Optimizations Complete  
+**Recent Improvements**: KineticHero RAF optimization, backend modularization, Lottie self-hosting
 
 ---
 

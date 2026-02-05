@@ -23,10 +23,10 @@ const TechnicalPortfolio = () => {
   // Filter projects based on active role toggle
   // filterProjects already depends on activeRole internally, so we only need filterProjects in deps
   const filteredProjects = useMemo(() => filterProjects(projects), [filterProjects]);
-  
+
   // Use deferred value for smooth transitions during role changes
   const displayedProjects = useDeferredValue(filteredProjects);
-  
+
   // Handle role change with transition
   const handleRoleChange = (role) => {
     startTransition(() => {
@@ -171,162 +171,162 @@ const TechnicalPortfolio = () => {
                   spotlightColor="rgba(20, 184, 166, 0.1)"
                   className="rounded-2xl"
                 >
-                <Card className="overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300">
-                  <div className="grid lg:grid-cols-12 gap-0">
-                    {/* Image Side */}
-                    <div className="lg:col-span-4 relative h-64 lg:h-auto overflow-hidden group">
-                      <OptimizedImage
-                        src={project.image}
-                        alt={project.name}
-                        width={600}
-                        height={400}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent lg:bg-gradient-to-r" />
+                  <Card className="overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+                    <div className="grid lg:grid-cols-12 gap-0">
+                      {/* Image Side */}
+                      <div className="lg:col-span-4 relative h-64 lg:h-auto overflow-hidden group">
+                        <OptimizedImage
+                          src={project.image}
+                          alt={project.name}
+                          width={600}
+                          height={400}
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent lg:bg-gradient-to-r" />
 
-                      <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">
-                        <Badge className={`${project.type === 'hybrid' ? 'bg-indigo-600' : 'bg-teal-700'} text-white border-0`}>
-                          {project.type === 'hybrid' ? 'Hybrid' : 'Technical'}
-                        </Badge>
+                        <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+                          <Badge className={`${project.type === 'hybrid' ? 'bg-indigo-600' : 'bg-teal-700'} text-white border-0`}>
+                            {project.type === 'hybrid' ? 'Hybrid' : 'Technical'}
+                          </Badge>
+                        </div>
                       </div>
+
+                      {/* Content Side */}
+                      <CardContent className="lg:col-span-8 p-6 lg:p-8 flex flex-col h-full">
+                        <div className="flex items-start justify-between mb-2">
+                          <div>
+                            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                              {project.name}
+                            </h3>
+                            <p className="text-sm font-medium text-slate-500">{project.role}</p>
+                          </div>
+                        </div>
+
+                        <p className="text-slate-600 mb-6 text-lg">{project.shortDescription}</p>
+
+                        {/* Problem → Solution → Outcome Structure */}
+                        {project.problem && project.solution && project.outcome && (
+                          <div className="mb-6 space-y-4">
+                            <div className="grid md:grid-cols-3 gap-4">
+                              {/* Problem */}
+                              <div className="bg-red-50/50 rounded-lg p-4 border border-red-100/50">
+                                <div className="flex items-center gap-2 mb-2">
+                                  <AlertCircle className="w-4 h-4 text-red-500" />
+                                  <h4 className="font-semibold text-sm text-slate-900">Problem</h4>
+                                </div>
+                                <p className="text-sm text-slate-600">{project.problem}</p>
+                              </div>
+
+                              {/* Solution */}
+                              <div className="bg-blue-50/50 rounded-lg p-4 border border-blue-100/50">
+                                <div className="flex items-center gap-2 mb-2">
+                                  <Lightbulb className="w-4 h-4 text-blue-500" />
+                                  <h4 className="font-semibold text-sm text-slate-900">Solution</h4>
+                                </div>
+                                <p className="text-sm text-slate-600">{project.solution}</p>
+                              </div>
+
+                              {/* Outcome */}
+                              <div className="bg-green-50/50 rounded-lg p-4 border border-green-100/50">
+                                <div className="flex items-center gap-2 mb-2">
+                                  <TrendingUp className="w-4 h-4 text-green-500" />
+                                  <h4 className="font-semibold text-sm text-slate-900">Outcome</h4>
+                                </div>
+                                <p className="text-sm text-slate-600">{project.outcome}</p>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Expanding Content */}
+                        <TLDRToggle
+                          summary={
+                            <span>
+                              Built using <span className="font-semibold text-teal-600 dark:text-teal-400">{project.techStack.slice(0, 3).join(', ')}</span>
+                              {' '}to solve {project.problem.toLowerCase().includes('solve') ? '' : 'a problem: '}
+                              {project.problem.split('.')[0].toLowerCase()}.
+                            </span>
+                          }
+                          className="mb-6"
+                        >
+                          <div className="grid md:grid-cols-2 gap-6">
+                            {/* Technical Details */}
+                            <div className="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                              <h4 className="flex items-center gap-2 font-semibold text-slate-900 mb-3">
+                                <Code2 className="w-4 h-4 text-teal-500" /> Technical Implementation
+                              </h4>
+                              <ul className="space-y-2">
+                                {project.technicalActions.map((action, idx) => (
+                                  <li key={idx} className="text-sm text-slate-600 pl-3 border-l-2 border-teal-200">
+                                    {action}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {/* Business Context (Why it matters) */}
+                            <div className="bg-amber-50/50 rounded-lg p-4 border border-amber-100/50">
+                              <h4 className="flex items-center gap-2 font-semibold text-slate-900 mb-3">
+                                <Activity className="w-4 h-4 text-amber-500" /> Business Impact
+                              </h4>
+                              <ul className="space-y-2">
+                                {project.businessImpact.map((impact, idx) => (
+                                  <li key={idx} className="text-sm text-slate-600 pl-3 border-l-2 border-amber-200">
+                                    {impact}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        </TLDRToggle>
+
+                        {/* Project Metrics */}
+                        {project.metrics && (
+                          <div className="my-6">
+                            <ProjectMetrics metrics={project.metrics} />
+                          </div>
+                        )}
+
+                        <div className="mt-auto pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                          {/* Tech Stack with Tooltips */}
+                          <div className="flex flex-wrap gap-2">
+                            {project.techStack.map(tech => (
+                              <BusinessTooltip
+                                key={tech}
+                                technicalTerm={tech}
+                                businessMeaning={`Enables ${tech === 'Python' ? 'data analysis' : tech === 'React' ? 'interactive UI' : 'scalable infrastructure'}`}
+                              >
+                                <Badge variant="secondary" className="bg-white border border-slate-200 text-slate-600 hover:text-teal-600 hover:border-teal-200 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:text-teal-400 cursor-help transition-colors">
+                                  {tech}
+                                </Badge>
+                              </BusinessTooltip>
+                            ))}
+                          </div>
+
+                          {/* Actions */}
+                          <div className="flex gap-3">
+                            {project.links.github && (
+                              <a href={project.links.github} target="_blank" rel="noopener noreferrer">
+                                <Button size="sm" variant="outline" className="gap-2">
+                                  <Github className="w-4 h-4" />
+                                  Code
+                                </Button>
+                              </a>
+                            )}
+                            {project.links.demo && (
+                              <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                                <Button size="sm" className="bg-teal-700 hover:bg-teal-800 text-white gap-2">
+                                  <ExternalLink className="w-4 h-4" />
+                                  Live Demo
+                                </Button>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </CardContent>
                     </div>
-
-                    {/* Content Side */}
-                    <CardContent className="lg:col-span-8 p-6 lg:p-8 flex flex-col h-full">
-                      <div className="flex items-start justify-between mb-2">
-                        <div>
-                          <h3 className="text-2xl font-bold text-slate-900 mb-1 group-hover:text-teal-600 transition-colors">
-                            {project.name}
-                          </h3>
-                          <p className="text-sm font-medium text-slate-500">{project.role}</p>
-                        </div>
-                      </div>
-
-                      <p className="text-slate-600 mb-6 text-lg">{project.shortDescription}</p>
-
-                      {/* Problem → Solution → Outcome Structure */}
-                      {project.problem && project.solution && project.outcome && (
-                        <div className="mb-6 space-y-4">
-                          <div className="grid md:grid-cols-3 gap-4">
-                            {/* Problem */}
-                            <div className="bg-red-50/50 rounded-lg p-4 border border-red-100/50">
-                              <div className="flex items-center gap-2 mb-2">
-                                <AlertCircle className="w-4 h-4 text-red-500" />
-                                <h4 className="font-semibold text-sm text-slate-900">Problem</h4>
-                              </div>
-                              <p className="text-sm text-slate-600">{project.problem}</p>
-                            </div>
-
-                            {/* Solution */}
-                            <div className="bg-blue-50/50 rounded-lg p-4 border border-blue-100/50">
-                              <div className="flex items-center gap-2 mb-2">
-                                <Lightbulb className="w-4 h-4 text-blue-500" />
-                                <h4 className="font-semibold text-sm text-slate-900">Solution</h4>
-                              </div>
-                              <p className="text-sm text-slate-600">{project.solution}</p>
-                            </div>
-
-                            {/* Outcome */}
-                            <div className="bg-green-50/50 rounded-lg p-4 border border-green-100/50">
-                              <div className="flex items-center gap-2 mb-2">
-                                <TrendingUp className="w-4 h-4 text-green-500" />
-                                <h4 className="font-semibold text-sm text-slate-900">Outcome</h4>
-                              </div>
-                              <p className="text-sm text-slate-600">{project.outcome}</p>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Expanding Content */}
-                      <TLDRToggle
-                        summary={
-                          <span>
-                            Built using <span className="font-semibold text-teal-600">{project.techStack.slice(0, 3).join(', ')}</span>
-                            {' '}to solve {project.problem.toLowerCase().includes('solve') ? '' : 'a problem: '}
-                            {project.problem.split('.')[0].toLowerCase()}.
-                          </span>
-                        }
-                        className="mb-6"
-                      >
-                        <div className="grid md:grid-cols-2 gap-6">
-                          {/* Technical Details */}
-                          <div className="bg-slate-50 rounded-lg p-4 border border-slate-100">
-                            <h4 className="flex items-center gap-2 font-semibold text-slate-900 mb-3">
-                              <Code2 className="w-4 h-4 text-teal-500" /> Technical Implementation
-                            </h4>
-                            <ul className="space-y-2">
-                              {project.technicalActions.map((action, idx) => (
-                                <li key={idx} className="text-sm text-slate-600 pl-3 border-l-2 border-teal-200">
-                                  {action}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          {/* Business Context (Why it matters) */}
-                          <div className="bg-amber-50/50 rounded-lg p-4 border border-amber-100/50">
-                            <h4 className="flex items-center gap-2 font-semibold text-slate-900 mb-3">
-                              <Activity className="w-4 h-4 text-amber-500" /> Business Impact
-                            </h4>
-                            <ul className="space-y-2">
-                              {project.businessImpact.map((impact, idx) => (
-                                <li key={idx} className="text-sm text-slate-600 pl-3 border-l-2 border-amber-200">
-                                  {impact}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-                      </TLDRToggle>
-
-                      {/* Project Metrics */}
-                      {project.metrics && (
-                        <div className="my-6">
-                          <ProjectMetrics metrics={project.metrics} />
-                        </div>
-                      )}
-
-                      <div className="mt-auto pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                        {/* Tech Stack with Tooltips */}
-                        <div className="flex flex-wrap gap-2">
-                          {project.techStack.map(tech => (
-                            <BusinessTooltip
-                              key={tech}
-                              technicalTerm={tech}
-                              businessMeaning={`Enables ${tech === 'Python' ? 'data analysis' : tech === 'React' ? 'interactive UI' : 'scalable infrastructure'}`}
-                            >
-                              <Badge variant="secondary" className="bg-white border border-slate-200 text-slate-600 hover:text-teal-600 hover:border-teal-200 cursor-help transition-colors">
-                                {tech}
-                              </Badge>
-                            </BusinessTooltip>
-                          ))}
-                        </div>
-
-                        {/* Actions */}
-                        <div className="flex gap-3">
-                          {project.links.github && (
-                            <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-                              <Button size="sm" variant="outline" className="gap-2">
-                                <Github className="w-4 h-4" />
-                                Code
-                              </Button>
-                            </a>
-                          )}
-                          {project.links.demo && (
-                            <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
-                              <Button size="sm" className="bg-teal-700 hover:bg-teal-800 text-white gap-2">
-                                <ExternalLink className="w-4 h-4" />
-                                Live Demo
-                              </Button>
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </CardContent>
-                  </div>
-                </Card>
-              </TiltCard>
+                  </Card>
+                </TiltCard>
               </motion.div>
             ))}
           </div>

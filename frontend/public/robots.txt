@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alexjohnson.portfolio.dev/sitemap.xml
+Sitemap: https://chandranshu.portfolio.dev/sitemap.xml

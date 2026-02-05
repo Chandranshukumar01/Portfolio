@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Last Updated**: January 28, 2026  
+**Last Updated**: January 30, 2026  
 **Purpose**: Quick reference guide to all active documentation
 
 ---
@@ -10,7 +10,8 @@
 ### For New Developers/AI Assistants
 1. **[CURRENT_STATUS.md](./CURRENT_STATUS.md)** - Authoritative project status, metrics, and known gaps
 2. **[PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)** - Complete project guide, quick start, key concepts
-3. **[QUICK_REFERENCE.md](./QUICK_REFERENCE.md)** - Component overview, file locations, quick tips
+3. **[PROJECT_DOCUMENTATION.md](./PROJECT_DOCUMENTATION.md)** - **NEW** Comprehensive documentation for the portfolio project
+4. **[QUICK_REFERENCE.md](./QUICK_REFERENCE.md)** - Component overview, file locations, quick tips
 
 ### For Feature Development
 3. **[IMPLEMENTATION_CHECKLIST.md](./IMPLEMENTATION_CHECKLIST.md)** - Step-by-step implementation guide
@@ -27,6 +28,7 @@
 ### Core Guides
 - **[CURRENT_STATUS.md](./CURRENT_STATUS.md)** - **Single source of truth** for current status, metrics, and gaps
 - **[PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)** - Main project reference (START HERE)
+- **[PROJECT_DOCUMENTATION.md](./PROJECT_DOCUMENTATION.md)** - **NEW** Comprehensive portfolio project documentation
 - **[QUICK_REFERENCE.md](./QUICK_REFERENCE.md)** - Quick component and file reference
 - **[FEATURE_RE_ENABLEMENT_GUIDE.md](./FEATURE_RE_ENABLEMENT_GUIDE.md)** - How to re-enable disabled features
 - **[RE_ENABLEMENT_QUICK_CHECKLIST.md](./RE_ENABLEMENT_QUICK_CHECKLIST.md)** - One-page re-enablement checklist
@@ -42,7 +44,7 @@
 - **[LIGHTHOUSE_AUDIT_REPORT_2026_01_28.md](./LIGHTHOUSE_AUDIT_REPORT_2026_01_28.md)** - Latest LHCI audit report (Jan 28, 2026)
 
 ### Technology & Research
-- **[ADVANCED_TECHNOLOGY_RESEARCH_2025.md](./ADVANCED_TECHNOLOGY_RESEARCH_2025.md)** - Technology gaps and opportunities
+- **[RESEARCH.md](./RESEARCH.md)** - **NEW** Consolidated research (performance, technology opportunities, design trends)
 - **[TECHNOLOGY_GAPS_QUICK_REFERENCE.md](./TECHNOLOGY_GAPS_QUICK_REFERENCE.md)** - Quick action reference for technology gaps
 
 ### Security & Verification
@@ -97,4 +99,4 @@ See [archive/README.md](./archive/README.md) for a complete list.
 
 ---
 
-**Last Updated**: January 28, 2026
+**Last Updated**: January 30, 2026

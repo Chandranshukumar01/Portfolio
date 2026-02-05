@@ -22,6 +22,18 @@ const Layout = ({ children }) => {
 
   const isActive = (path) => location.pathname === path;
 
+  // Body scroll lock for mobile menu
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   // Focus Trap for Mobile Menu
   useEffect(() => {
     if (!mobileMenuOpen || !menuRef.current) return;
@@ -77,7 +89,7 @@ const Layout = ({ children }) => {
               <div className="w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-700 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:shadow-lg transition-shadow">
                 {personalInfo.name.split(' ').map(n => n[0]).join('')}
               </div>
-              <span className="font-semibold text-slate-800 hidden sm:block">{personalInfo.name}</span>
+              <span className="font-semibold text-slate-800 dark:text-slate-100 hidden sm:block">{personalInfo.name}</span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -87,8 +99,8 @@ const Layout = ({ children }) => {
                   key={path}
                   to={path}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${isActive(path)
-                    ? 'bg-teal-50 text-teal-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                     }`}
                 >
                   {Icon && <Icon className="w-4 h-4" />}
@@ -127,12 +139,17 @@ const Layout = ({ children }) => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-t border-slate-200 py-4">
+          <div
+            className="md:hidden bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-menu-heading"
+          >
+            <h2 id="mobile-menu-heading" className="sr-only">Navigation Menu</h2>
             <nav
               id="mobile-menu"
               ref={menuRef}
               role="navigation"
-              aria-hidden={!mobileMenuOpen}
               className="flex flex-col px-4 gap-1"
             >
               {navLinks.map(({ path, label, icon: Icon }) => (
@@ -144,8 +161,8 @@ const Layout = ({ children }) => {
                     toggleRef.current?.focus();
                   }}
                   className={`px-4 py-3 rounded-lg text-sm font-medium transition-all flex items-center gap-3 ${isActive(path)
-                    ? 'bg-teal-50 text-teal-700'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                     }`}
                 >
                   {Icon && <Icon className="w-5 h-5" />}
@@ -186,7 +203,7 @@ const Layout = ({ children }) => {
                 </div>
                 <span className="font-semibold text-white">{personalInfo.name}</span>
               </div>
-              <p className="text-slate-600 dark:text-slate-400 text-sm max-w-md mb-4">
+              <p className="text-slate-400 text-sm max-w-md mb-4">
                 {personalInfo.tagline}. Combining technical expertise with business acumen to build solutions that drive real impact.
               </p>
               <div className="flex gap-4">
@@ -245,7 +262,7 @@ const Layout = ({ children }) => {
           </div>
 
           <div className="border-t border-slate-800 mt-8 pt-8 text-center text-sm text-slate-500">
-            <p>&copy; {currentYear} {personalInfo.name}. All rights reserved.</p>
+            <p suppressHydrationWarning>&copy; {currentYear} {personalInfo.name}. All rights reserved.</p>
           </div>
         </div>
       </footer>

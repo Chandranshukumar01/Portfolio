@@ -1,4 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
+import useIsReactSnap from '../hooks/useIsReactSnap';
 import { Link } from 'react-router-dom';
 import { Code2, Briefcase, Layers, ChevronRight } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
@@ -25,7 +26,7 @@ const TECH_STACK = [
   { name: 'Strategy', icon: '🎯' },
 ];
 
-const StaticHero = () => {
+const StaticHero = React.memo(() => {
   const heroName = personalInfo.name.split(' ')[0];
 
   return (
@@ -39,14 +40,14 @@ const StaticHero = () => {
                 <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse" />
                 <span className="text-sm font-medium text-teal-700">Open to Opportunities</span>
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-tight">
                 <span className="hero-greeting inline-block">Hi, I&apos;m</span>{' '}
-                <span className="hero-name inline-block text-teal-600">{heroName}</span>
+                <span className="hero-name inline-block text-teal-600 dark:text-teal-400">{heroName}</span>
               </h1>
-              <p className="hero-tagline text-xl md:text-2xl text-slate-600 font-medium">
+              <p className="hero-tagline text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-medium">
                 Bridging Technology & Business Strategy
               </p>
-              <p className="hero-bio text-lg text-slate-500 max-w-xl">
+              <p className="hero-bio text-lg text-slate-500 dark:text-slate-400 max-w-xl">
                 Full-stack developer and business strategist with 5+ years of experience building scalable web applications and driving digital transformation initiatives.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -75,75 +76,156 @@ const StaticHero = () => {
       </div>
     </section>
   );
+});
+
+StaticHero.displayName = 'StaticHero';
+
+const PathwayCard = React.memo(({
+  pathwayKey,
+  icon: Icon,
+  color,
+  link,
+  title,
+  subtitle,
+  description,
+  cta,
+  spotlightColor,
+  lottieUrl,
+  metaphor,
+  enhancementsReady,
+  isHovered,
+  onHover,
+  onLeave,
+  getColorClasses
+}) => {
+  const colorClasses = getColorClasses(color);
+
+  const cardBody = (
+    <Card className={`h-full border-2 ${colorClasses.border} transition-all duration-300 overflow-hidden`}>
+      <CardContent className="p-6 relative">
+        {/* Lottie Animation Background */}
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none">
+          {enhancementsReady && isHovered && (
+            <Suspense fallback={null}>
+              <GatedLottie
+                src={lottieUrl}
+                metaphor={metaphor}
+                className="w-full h-full"
+              />
+            </Suspense>
+          )}
+        </div>
+
+        {/* Icon */}
+        <div className={`relative w-14 h-14 rounded-xl ${colorClasses.icon} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+          <Icon className="w-7 h-7" />
+        </div>
+
+        {/* Content */}
+        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{title}</h3>
+        <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">{subtitle}</p>
+        <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">{description}</p>
+        <div className={`inline-flex items-center gap-2 text-sm font-semibold ${color === 'teal' ? 'text-teal-700 dark:text-teal-400' : color === 'amber' ? 'text-amber-700 dark:text-amber-400' : 'text-indigo-700 dark:text-indigo-400'}`}>
+          {cta}
+          <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  return (
+    <Link
+      to={link}
+      className="group block outline-none focus-visible:ring-4 focus-visible:ring-offset-2 focus-visible:ring-teal-500 rounded-2xl"
+      onMouseEnter={() => onHover(pathwayKey)}
+      onMouseLeave={onLeave}
+      onFocus={() => onHover(pathwayKey)}
+      onBlur={onLeave}
+    >
+      {enhancementsReady ? (
+        <Suspense fallback={cardBody}>
+          <TiltCard
+            tiltAmount={12}
+            glareOpacity={0.1}
+            spotlightColor={spotlightColor}
+            className="h-full"
+          >
+            {cardBody}
+          </TiltCard>
+        </Suspense>
+      ) : (
+        cardBody
+      )}
+    </Link>
+  );
+});
+
+PathwayCard.displayName = 'PathwayCard';
+
+const getColorClasses = (color) => {
+  const colors = {
+    teal: {
+      bg: 'bg-teal-50',
+      border: 'border-teal-200',
+      icon: 'bg-teal-100 text-teal-700',
+      hover: 'hover:border-teal-400 hover:shadow-teal-100',
+      button: 'bg-teal-700 hover:bg-teal-800'
+    },
+    amber: {
+      bg: 'bg-amber-50',
+      border: 'border-amber-200',
+      icon: 'bg-amber-100 text-amber-700',
+      hover: 'hover:border-amber-400 hover:shadow-amber-100',
+      button: 'bg-amber-600 hover:bg-amber-700'
+    },
+    indigo: {
+      bg: 'bg-indigo-50',
+      border: 'border-indigo-200',
+      icon: 'bg-indigo-100 text-indigo-700',
+      hover: 'hover:border-indigo-400 hover:shadow-indigo-100',
+      button: 'bg-indigo-600 hover:bg-indigo-700'
+    }
+  };
+  return colors[color];
 };
+
+const pathways = [
+  {
+    key: 'technical',
+    icon: Code2,
+    color: 'teal',
+    link: '/technical',
+    spotlightColor: 'rgba(20, 184, 166, 0.2)',
+    metaphor: 'code',
+    lottieUrl: '/lottie/brain.json',
+    ...pathwayDescriptions.technical
+  },
+  {
+    key: 'business',
+    icon: Briefcase,
+    color: 'amber',
+    link: '/business',
+    spotlightColor: 'rgba(245, 158, 11, 0.2)',
+    metaphor: 'scale',
+    lottieUrl: '/lottie/chart.json',
+    ...pathwayDescriptions.business
+  },
+  {
+    key: 'integrated',
+    icon: Layers,
+    color: 'indigo',
+    link: '/integrated',
+    spotlightColor: 'rgba(99, 102, 241, 0.2)',
+    metaphor: 'architecture',
+    lottieUrl: '/lottie/gear.json',
+    ...pathwayDescriptions.integrated
+  }
+];
 
 const Home = () => {
   const [hoveredCard, setHoveredCard] = useState(null);
   const [enhancementsReady, setEnhancementsReady] = useState(false);
-  const isReactSnap = typeof navigator !== 'undefined' && navigator.userAgent.includes('ReactSnap');
-
-  const pathways = [
-    {
-      key: 'technical',
-      icon: Code2,
-      color: 'teal',
-      link: '/technical',
-      spotlightColor: 'rgba(20, 184, 166, 0.2)',
-      metaphor: 'code',
-      // Coding/developer animation - LottieFiles CDN
-      lottieUrl: 'https://assets10.lottiefiles.com/packages/lf20_w51pcehl.json',
-      ...pathwayDescriptions.technical
-    },
-    {
-      key: 'business',
-      icon: Briefcase,
-      color: 'amber',
-      link: '/business',
-      spotlightColor: 'rgba(245, 158, 11, 0.2)',
-      metaphor: 'scale',
-      // Business growth chart animation - LottieFiles CDN
-      lottieUrl: 'https://assets3.lottiefiles.com/packages/lf20_kq5rGs.json',
-      ...pathwayDescriptions.business
-    },
-    {
-      key: 'integrated',
-      icon: Layers,
-      color: 'indigo',
-      link: '/integrated',
-      spotlightColor: 'rgba(99, 102, 241, 0.2)',
-      metaphor: 'architecture',
-      // Network/connection animation - LottieFiles CDN
-      lottieUrl: 'https://assets2.lottiefiles.com/packages/lf20_jtbfg2nb.json',
-      ...pathwayDescriptions.integrated
-    }
-  ];
-
-  const getColorClasses = (color) => {
-    const colors = {
-      teal: {
-        bg: 'bg-teal-50',
-        border: 'border-teal-200',
-        icon: 'bg-teal-100 text-teal-700',
-        hover: 'hover:border-teal-400 hover:shadow-teal-100',
-        button: 'bg-teal-700 hover:bg-teal-800'
-      },
-      amber: {
-        bg: 'bg-amber-50',
-        border: 'border-amber-200',
-        icon: 'bg-amber-100 text-amber-700',
-        hover: 'hover:border-amber-400 hover:shadow-amber-100',
-        button: 'bg-amber-600 hover:bg-amber-700'
-      },
-      indigo: {
-        bg: 'bg-indigo-50',
-        border: 'border-indigo-200',
-        icon: 'bg-indigo-100 text-indigo-700',
-        hover: 'hover:border-indigo-400 hover:shadow-indigo-100',
-        button: 'bg-indigo-600 hover:bg-indigo-700'
-      }
-    };
-    return colors[color];
-  };
+  const isReactSnap = useIsReactSnap();
 
   // Defer motion-heavy enhancements until idle or user interaction
   useEffect(() => {
@@ -213,6 +295,9 @@ const Home = () => {
     </div>
   );
 
+  const handleCardHover = React.useCallback((key) => setHoveredCard(key), []);
+  const handleCardLeave = React.useCallback(() => setHoveredCard(null), []);
+
   return (
     <div>
       {/* Premium Kinetic Hero Section */}
@@ -242,73 +327,24 @@ const Home = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
               Explore My Portfolio
             </h2>
-            <p className="text-lg text-slate-300 dark:text-slate-300 max-w-2xl mx-auto">
+            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
               Choose a pathway based on what you&apos;re looking for. Each view highlights different aspects of my work.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {pathways.map(({ key, icon: Icon, color, link, title, subtitle, description, cta, spotlightColor, lottieUrl, metaphor }) => {
-              const colorClasses = getColorClasses(color);
-              const isHovered = hoveredCard === key;
-              const cardBody = (
-                <Card className={`h-full border-2 ${colorClasses.border} transition-all duration-300 overflow-hidden`}>
-                  <CardContent className="p-6 relative">
-                    {/* Lottie Animation Background */}
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none">
-                      {enhancementsReady && isHovered && (
-                        <Suspense fallback={null}>
-                          <GatedLottie
-                            src={lottieUrl}
-                            metaphor={metaphor}
-                            className="w-full h-full"
-                          />
-                        </Suspense>
-                      )}
-                    </div>
-
-                    {/* Icon */}
-                    <div className={`relative w-14 h-14 rounded-xl ${colorClasses.icon} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                      <Icon className="w-7 h-7" />
-                    </div>
-
-                    {/* Content */}
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{title}</h3>
-                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">{subtitle}</p>
-                    <p className="text-slate-300 dark:text-slate-300 text-sm mb-4">{description}</p>
-                    <div className={`inline-flex items-center gap-2 text-sm font-semibold ${color === 'teal' ? 'text-teal-700 dark:text-teal-400' : color === 'amber' ? 'text-amber-700 dark:text-amber-400' : 'text-indigo-700 dark:text-indigo-400'}`}>
-                      {cta}
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-
-              return (
-                <Link
-                  key={key}
-                  to={link}
-                  className="group block"
-                  onMouseEnter={() => setHoveredCard(key)}
-                  onMouseLeave={() => setHoveredCard(null)}
-                >
-                  {enhancementsReady ? (
-                    <Suspense fallback={cardBody}>
-                      <TiltCard
-                        tiltAmount={12}
-                        glareOpacity={0.1}
-                        spotlightColor={spotlightColor}
-                        className="h-full"
-                      >
-                        {cardBody}
-                      </TiltCard>
-                    </Suspense>
-                  ) : (
-                    cardBody
-                  )}
-                </Link>
-              );
-            })}
+            {pathways.map((pathway) => (
+              <PathwayCard
+                key={pathway.key}
+                pathwayKey={pathway.key}
+                {...pathway}
+                enhancementsReady={enhancementsReady}
+                isHovered={hoveredCard === pathway.key}
+                onHover={handleCardHover}
+                onLeave={handleCardLeave}
+                getColorClasses={getColorClasses}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -322,4 +358,6 @@ const Home = () => {
   );
 };
 
-export default Home;
+Home.displayName = 'Home';
+
+export default React.memo(Home);

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, cloneElement, useId, isValidElement } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
     useFloating,
@@ -10,9 +10,12 @@ import {
     useFocus,
     useDismiss,
     useInteractions,
+    useClick,
     FloatingPortal,
     arrow,
 } from '@floating-ui/react';
+import useAnimationPreference from '../hooks/useAnimationPreference';
+import useIsTouchDevice from '../hooks/useIsTouchDevice';
 
 /**
  * AnimatedTooltip - A premium animated tooltip with Floating UI positioning
@@ -35,12 +38,11 @@ const AnimatedTooltip = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const arrowRef = useRef(null);
+    const tooltipId = useId();
 
     // SSR-safe: Check reduced motion after hydration
-    const [reducedMotion, setReducedMotion] = useState(false);
-    useEffect(() => {
-        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
+    const { shouldAnimate } = useAnimationPreference();
+    const isTouch = useIsTouchDevice();
 
     const { refs, floatingStyles, context, middlewareData } = useFloating({
         open: isOpen,
@@ -57,25 +59,31 @@ const AnimatedTooltip = ({
         ],
     });
 
+    // Touch devices: Click to toggle (enabled only on touch)
+    const click = useClick(context, { enabled: isTouch });
+
     const hover = useHover(context, {
         delay: {
             open: delay,
             close: 100,
         },
         restMs: 40,
+        enabled: !isTouch, // Disable hover on touch
     });
 
     const focus = useFocus(context);
     const dismiss = useDismiss(context);
 
+    // Combine interactions
     const { getReferenceProps, getFloatingProps } = useInteractions([
         hover,
         focus,
         dismiss,
+        click
     ]);
 
     // Animation variants
-    const tooltipVariants = reducedMotion
+    const tooltipVariants = !shouldAnimate
         ? {
             initial: { opacity: 0 },
             animate: { opacity: 1 },
@@ -123,14 +131,24 @@ const AnimatedTooltip = ({
 
     return (
         <>
-            {/* Trigger Element */}
-            <div
-                ref={refs.setReference}
-                {...getReferenceProps()}
-                className="inline-block"
-            >
-                {children}
-            </div>
+            {/* Trigger Element - Cloned to avoid wrapper div, fallback if invalid */}
+            {isValidElement(children) ? cloneElement(children, {
+                ref: refs.setReference,
+                ...getReferenceProps({
+                    'aria-describedby': isOpen ? tooltipId : undefined,
+                }),
+            }) : (
+                <span
+                    ref={refs.setReference}
+                    {...getReferenceProps({
+                        'aria-describedby': isOpen ? tooltipId : undefined,
+                    })}
+                    className="inline-block outline-none cursor-help"
+                    tabIndex={0}
+                >
+                    {children}
+                </span>
+            )}
 
             {/* Tooltip */}
             <FloatingPortal>
@@ -139,7 +157,10 @@ const AnimatedTooltip = ({
                         <motion.div
                             ref={refs.setFloating}
                             style={floatingStyles}
-                            {...getFloatingProps()}
+                            {...getFloatingProps({
+                                id: tooltipId,
+                                role: 'tooltip',
+                            })}
                             variants={tooltipVariants}
                             initial="initial"
                             animate="animate"

@@ -3,56 +3,35 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Github, Linkedin, Star } from 'lucide-react';
 import { Button } from './ui/button';
 import { personalInfo } from '../data/mock';
-import { throttle } from '../utils/taskScheduler';
 // import AuroraBackground from './AuroraBackground'; // Make lazy
 import OptimizedImage from './OptimizedImage';
+import useAnimationPreference from '../hooks/useAnimationPreference';
 
 const AuroraBackground = lazy(() => import('./AuroraBackground'));
-
-// Check for reduced motion preference
-const prefersReducedMotion = () => {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-};
 
 const KineticHero = () => {
   const containerRef = useRef(null);
   const spotlightRef = useRef(null);
-  const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
+  const imageContainerRef = useRef(null);
+  const floatingCardRef = useRef(null);
+
   const [isHovering, setIsHovering] = useState(false);
   const [showAurora, setShowAurora] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const isLighthouse =
-    typeof navigator !== 'undefined' &&
-    (navigator.webdriver === true ||
-      (typeof navigator.userAgent === 'string' &&
-        /(Lighthouse|Chrome-Lighthouse|HeadlessChrome)/i.test(navigator.userAgent)));
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+  // Use centralized animation preference hook
+  const { shouldAnimate, isLighthouse } = useAnimationPreference();
 
-    setReducedMotion(prefersReducedMotion());
-
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = () => setReducedMotion(media.matches);
-
-    if (typeof media.addEventListener === 'function') {
-      media.addEventListener('change', handleChange);
-      return () => media.removeEventListener('change', handleChange);
-    }
-
-    media.addListener(handleChange);
-    return () => media.removeListener(handleChange);
-  }, []);
+  // Use refs for animation state to avoid re-renders
+  const requestRef = useRef(null);
+  const mouseRef = useRef({ x: 50, y: 50 });
 
   // Split text for letter animation
   const greeting = "Hi, I'm";
   const name = personalInfo.name.split(' ')[0];
 
-  // GSAP animations with LCP optimization - defer until after critical content renders
+  // GSAP animations with LCP optimization
   useEffect(() => {
-    // Respect user's reduced motion preference
-    if (reducedMotion || isLighthouse) return;
+    if (!shouldAnimate || isLighthouse) return;
 
     let isCancelled = false;
     let observer;
@@ -67,41 +46,32 @@ const KineticHero = () => {
       const gsap = gsapModule.default;
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      // Only animate non-critical content - no hero image animation
-      // This ensures LCP is not delayed by animations
-      
-      // Staggered letter reveal for greeting
       tl.from('.hero-greeting .letter', {
         y: 30,
         stagger: 0.03,
         duration: 0.8,
       }, 0.1)
-        // Name reveal with bounce
         .from('.hero-name .letter', {
           y: 35,
           stagger: 0.05,
           duration: 1,
           ease: 'back.out(1.7)',
         }, '-=0.4')
-        // Tagline fade in
         .from('.hero-tagline', {
           y: 12,
           duration: 0.6,
         }, '-=0.3')
-        // Buttons stagger
         .from('.hero-buttons > *', {
           y: 10,
           stagger: 0.1,
           duration: 0.4,
         }, '-=0.2')
-        // Social links
         .from('.hero-social > *', {
           scale: 0.98,
           stagger: 0.1,
           duration: 0.3,
           ease: 'back.out(2)',
         }, '-=0.2')
-        // Floating card
         .from('.hero-floating-card', {
           scale: 0.98,
           duration: 0.5,
@@ -111,11 +81,8 @@ const KineticHero = () => {
 
     const scheduleAnimations = () => {
       if (isCancelled) return;
-
-      // Strategy 1: Use requestIdleCallback for non-critical animations
       if (window.requestIdleCallback) {
         idleId = window.requestIdleCallback(() => {
-          // Additional delay to ensure LCP has completed
           setTimeout(() => {
             void startAnimations();
           }, 100);
@@ -127,14 +94,11 @@ const KineticHero = () => {
       }
     };
 
-    // Alternative: Use PerformanceObserver to detect LCP (more advanced)
     if ('PerformanceObserver' in window) {
       try {
         observer = new PerformanceObserver((list) => {
           const entries = list.getEntries();
           const lastEntry = entries[entries.length - 1];
-          
-          // LCP has fired, now we can safely animate
           if (lastEntry && lastEntry.startTime) {
             setTimeout(() => {
               void startAnimations();
@@ -142,7 +106,6 @@ const KineticHero = () => {
             observer.disconnect();
           }
         });
-
         observer.observe({ entryTypes: ['largest-contentful-paint'] });
       } catch {
         scheduleAnimations();
@@ -156,7 +119,7 @@ const KineticHero = () => {
       if (observer) observer.disconnect();
       if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
     };
-  }, [reducedMotion, isLighthouse]);
+  }, [shouldAnimate, isLighthouse]);
 
   useEffect(() => {
     let started = false;
@@ -180,27 +143,60 @@ const KineticHero = () => {
     };
   }, []);
 
-  // Cursor spotlight effect (throttled for INP optimization)
+  // RAF-based mouse tracking
   useEffect(() => {
-    if (reducedMotion) return;
+    if (!shouldAnimate || !containerRef.current) return;
 
-    // Throttle mouse move handler to ~60fps (16ms) for better INP
-    const handleMouseMove = throttle((e) => {
+    const updatePosition = () => {
+      const { x, y } = mouseRef.current;
+
+      // Update Spotlight
+      if (spotlightRef.current) {
+        spotlightRef.current.style.background = `radial-gradient(600px circle at ${x}% ${y}%, oklch(65% 0.15 175 / 0.12), transparent 40%)`;
+      }
+
+      // Update Image Container (Parallax)
+      if (imageContainerRef.current) {
+        const xOffset = (x - 50) * 0.05;
+        const yOffset = (y - 50) * 0.05;
+        imageContainerRef.current.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+      }
+
+      // Update Floating Card (Parallax - Inverse/Different Speed)
+      if (floatingCardRef.current) {
+        const xOffset = (x - 50) * -0.1;
+        const yOffset = (y - 50) * -0.1;
+        floatingCardRef.current.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+      }
+
+      requestRef.current = null;
+    };
+
+    const handleMouseMove = (e) => {
       if (!containerRef.current) return;
+
       const rect = containerRef.current.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
       const y = ((e.clientY - rect.top) / rect.height) * 100;
-      setMousePosition({ x, y });
-    }, 16);
+
+      mouseRef.current = { x, y };
+
+      if (!requestRef.current) {
+        requestRef.current = requestAnimationFrame(updatePosition);
+      }
+    };
 
     const container = containerRef.current;
-    if (container) {
-      container.addEventListener('mousemove', handleMouseMove);
-      return () => container.removeEventListener('mousemove', handleMouseMove);
-    }
-  }, [reducedMotion]);
+    container.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-  // Split text into letters helper
+    return () => {
+      container.removeEventListener('mousemove', handleMouseMove);
+      if (requestRef.current) {
+        cancelAnimationFrame(requestRef.current);
+      }
+    };
+  }, [shouldAnimate]);
+
   const splitIntoLetters = (text, className = '') => {
     return text.split('').map((letter, index) => (
       <span
@@ -215,13 +211,12 @@ const KineticHero = () => {
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-slate-50 dark:bg-slate-950">
-      {/* Lazy loaded background - optimized for TBT */}
       {showAurora ? (
         <Suspense fallback={<div className="absolute inset-0 bg-gradient-to-br from-teal-50/50 to-indigo-50/50 dark:from-slate-900 dark:to-slate-800" />}>
           <AuroraBackground
             intensity="medium"
-            interactive={!reducedMotion}
-            showBlobs={!reducedMotion}
+            interactive={shouldAnimate}
+            showBlobs={shouldAnimate}
             className="absolute inset-0 w-full h-full z-0"
           />
         </Suspense>
@@ -235,52 +230,43 @@ const KineticHero = () => {
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
       >
-        {/* Cursor Spotlight Effect */}
-        {!reducedMotion && (
+        {shouldAnimate && (
           <div
             ref={spotlightRef}
             className="pointer-events-none absolute inset-0 transition-opacity duration-300"
             style={{
               opacity: isHovering ? 1 : 0,
-              background: `radial-gradient(600px circle at ${mousePosition.x}% ${mousePosition.y}%, oklch(65% 0.15 175 / 0.12), transparent 40%)`,
+              // Initial background fallback
+              background: 'radial-gradient(600px circle at 50% 50%, oklch(65% 0.15 175 / 0.12), transparent 40%)',
             }}
           />
         )}
 
-
-        {/* Background effects now handled by AuroraBackground wrapper */}
-
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
             <div className="space-y-6 order-2 lg:order-1">
-              {/* Status Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-teal-50 border border-teal-200 rounded-full">
                 <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse" />
                 <span className="text-sm font-medium text-teal-700">Open to Opportunities</span>
               </div>
 
-              {/* Kinetic Typography - Greeting */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight overflow-hidden">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-tight overflow-hidden">
                 <span className="hero-greeting inline-block">
                   {splitIntoLetters(greeting)}
                 </span>{' '}
-                <span className="hero-name inline-block text-teal-600">
+                <span className="hero-name inline-block text-teal-600 dark:text-teal-400">
                   {splitIntoLetters(name)}
                 </span>
               </h1>
 
-              {/* Tagline with reveal */}
-              <p className="hero-tagline text-xl md:text-2xl text-slate-600 font-medium">
+              <p className="hero-tagline text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-medium">
                 {personalInfo.tagline}
               </p>
 
-              {/* Bio */}
-              <p className="hero-bio text-lg text-slate-500 max-w-xl">
+              <p className="hero-bio text-lg text-slate-500 dark:text-slate-400 max-w-xl">
                 {personalInfo.bios.integrator}
               </p>
 
-              {/* CTA Buttons */}
               <div className="hero-buttons flex flex-wrap gap-4 pt-4">
                 <Link to="/integrated">
                   <Button
@@ -301,7 +287,6 @@ const KineticHero = () => {
                 </Button>
               </div>
 
-              {/* Social Links */}
               <div className="hero-social flex items-center gap-4 pt-4">
                 <a
                   href={personalInfo.github}
@@ -324,31 +309,29 @@ const KineticHero = () => {
               </div>
             </div>
 
-            {/* Right - Image with Parallax */}
             <div className="relative flex justify-center lg:justify-end order-1 lg:order-2">
               <div
+                ref={imageContainerRef}
                 className="hero-image-container relative will-change-transform"
-                style={!reducedMotion ? {
-                  transform: `translate(${(mousePosition.x - 50) * 0.05}px, ${(mousePosition.y - 50) * 0.05}px)`,
-                  transition: 'transform 0.2s ease-out',
-                } : {}}
+                style={{
+                  transition: shouldAnimate ? 'transform 0.2s ease-out' : 'none'
+                }}
               >
                 <div className="w-60 h-60 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
                   <OptimizedImage
                     src={personalInfo.photo}
                     alt={personalInfo.name}
-                    priority={true} // LCP Element
+                    priority={true}
                     sizes="(max-width: 768px) 240px, 384px"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                {/* Floating Card with enhanced animation */}
                 <div
+                  ref={floatingCardRef}
                   className="hero-floating-card absolute -bottom-4 -left-4 bg-white rounded-xl shadow-lg p-4 border border-slate-100 will-change-transform"
-                  style={!reducedMotion ? {
-                    transform: `translate(${(mousePosition.x - 50) * -0.1}px, ${(mousePosition.y - 50) * -0.1}px)`,
-                    transition: 'transform 0.15s ease-out',
-                  } : {}}
+                  style={{
+                    transition: shouldAnimate ? 'transform 0.15s ease-out' : 'none'
+                  }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-700 rounded-lg flex items-center justify-center">
@@ -369,5 +352,6 @@ const KineticHero = () => {
   );
 };
 
-export default KineticHero;
+KineticHero.displayName = 'KineticHero';
 
+export default React.memo(KineticHero);

@@ -12,9 +12,9 @@ import { useEffect } from 'react';
  * Logs Web Vitals metrics to console and analytics
  * @param {Object} metric - Web Vitals metric object
  */
-const logMetric = (metric) => {
+const logMetric = (metric, sampleRate = 1) => {
   const { name, value, rating, delta } = metric;
-  
+
   // Color-code based on rating
   const colors = {
     good: '#0CCE6B',
@@ -27,8 +27,9 @@ const logMetric = (metric) => {
     `color: ${colors[rating]}; font-weight: bold;`
   );
 
-  // Send to analytics (PostHog, GA4, etc.)
-  if (typeof posthog !== 'undefined') {
+  // Send to analytics with sampling (PostHog, GA4, etc.)
+  // Only send a percentage of events to prevent spam
+  if (typeof posthog !== 'undefined' && Math.random() < sampleRate) {
     posthog.capture('web_vital', {
       metric_name: name,
       value,
@@ -61,8 +62,8 @@ const monitorLongTasks = () => {
             entry
           );
 
-          // Send to analytics
-          if (typeof posthog !== 'undefined') {
+          // Send to analytics with 10% sampling to prevent spam
+          if (typeof posthog !== 'undefined' && Math.random() < 0.1) {
             posthog.capture('long_task', {
               duration: entry.duration,
               start_time: entry.startTime,
@@ -121,7 +122,11 @@ export const usePerformanceMonitoring = (options = {}) => {
         // TTFB - Time to First Byte (target: < 800ms)
         onTTFB(logMetric);
       })
-      .catch(() => {});
+      .catch((err) => {
+        if (process.env.NODE_ENV === 'development') {
+          console.error('[Performance Monitor] Failed to load web-vitals:', err);
+        }
+      });
 
     console.log(
       '%c[Performance Monitor] Tracking Core Web Vitals (2026)',

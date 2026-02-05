@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import useAnimationPreference from '../hooks/useAnimationPreference';
 
 /**
  * TLDRToggle - Expandable content with "TL;DR" summary visible first
@@ -26,13 +27,10 @@ const TLDRToggle = ({
 }) => {
     const [isExpanded, setIsExpanded] = useState(defaultExpanded);
 
-    // SSR-safe: Check reduced motion after hydration
-    const [reducedMotion, setReducedMotion] = useState(false);
-    useEffect(() => {
-        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
+    // Use centralized animation preference hook
+    const { shouldAnimate } = useAnimationPreference();
 
-    const contentVariants = reducedMotion
+    const contentVariants = !shouldAnimate
         ? {
             collapsed: { opacity: 0, height: 0 },
             expanded: { opacity: 1, height: 'auto' },
@@ -56,18 +54,18 @@ const TLDRToggle = ({
     return (
         <div className={`tldr-toggle ${className}`}>
             {/* TL;DR Summary - Always Visible */}
-            <div className="bg-gradient-to-r from-slate-50 to-slate-100 rounded-lg p-4 border border-slate-200">
+            <div className="bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700">
                 <div className="flex items-start gap-3">
                     <div className="flex-shrink-0 mt-0.5">
-                        <div className="w-8 h-8 rounded-lg bg-teal-100 flex items-center justify-center">
-                            <Sparkles className="w-4 h-4 text-teal-600" />
+                        <div className="w-8 h-8 rounded-lg bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center">
+                            <Sparkles className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                         </div>
                     </div>
                     <div className="flex-1">
-                        <span className="text-xs font-semibold text-teal-600 uppercase tracking-wider">
+                        <span className="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
                             {summaryLabel}
                         </span>
-                        <p className="text-slate-700 mt-1 font-medium">
+                        <p className="text-slate-700 dark:text-slate-300 mt-1 font-medium">
                             {summary}
                         </p>
                     </div>
@@ -77,7 +75,7 @@ const TLDRToggle = ({
             {/* Expand/Collapse Button */}
             <button
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="mt-3 flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors group"
+                className="mt-3 flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors group"
                 aria-expanded={isExpanded}
             >
                 {isExpanded ? (
@@ -125,11 +123,8 @@ export const ExpandableSection = ({
 }) => {
     const [isExpanded, setIsExpanded] = useState(defaultExpanded);
 
-    // SSR-safe: Check reduced motion after hydration
-    const [reducedMotion, setReducedMotion] = useState(false);
-    useEffect(() => {
-        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
+    // Use centralized animation preference hook
+    const { shouldAnimate } = useAnimationPreference();
 
     const variantStyles = {
         default: 'bg-white rounded-lg p-4 border border-slate-200 shadow-sm',
@@ -158,14 +153,14 @@ export const ExpandableSection = ({
                         animate={{
                             opacity: 1,
                             height: 'auto',
-                            transition: reducedMotion
+                            transition: !shouldAnimate
                                 ? { duration: 0 }
                                 : { duration: 0.3, ease: 'easeOut' }
                         }}
                         exit={{
                             opacity: 0,
                             height: 0,
-                            transition: reducedMotion
+                            transition: !shouldAnimate
                                 ? { duration: 0 }
                                 : { duration: 0.2, ease: 'easeOut' }
                         }}
@@ -181,4 +176,7 @@ export const ExpandableSection = ({
     );
 };
 
-export default TLDRToggle;
+TLDRToggle.displayName = 'TLDRToggle';
+ExpandableSection.displayName = 'ExpandableSection';
+
+export default React.memo(TLDRToggle);

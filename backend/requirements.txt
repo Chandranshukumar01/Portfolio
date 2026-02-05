@@ -18,3 +18,4 @@ pytest
 black
 isort
 flake8
+slowapi

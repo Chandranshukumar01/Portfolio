@@ -1,6 +1,6 @@
 # Current Status (Authoritative)
 
-**Last Updated:** January 29, 2026  
+**Last Updated:** January 31, 2026 — V5/V6 Code Review Fixes Complete  
 **Scope:** Status derived from live code + key docs; this file supersedes inconsistent status snippets across other docs.
 
 ## Executive Summary
@@ -19,16 +19,18 @@
 ## Implementation Snapshot
 ### Frontend
 - **Routing**: React Router v7 data router with lazy-loaded pages.
-- **Hero + Visuals**: KineticHero, TiltCard, Aurora, Marquee, tooltips, scrollytelling, Skills Galaxy (3D).
+- **Hero + Visuals**: KineticHero (RAF-optimized for reduced re-renders), TiltCard, Aurora, Marquee, tooltips, scrollytelling, Skills Galaxy (3D).
 - **Performance controls**: React-snap hydration deferral, async fonts/CSS, code splitting, Three.js vendor split, compression, staged loading for hero and below-the-fold sections.
 - **Monitoring**: Core Web Vitals + long-task monitoring (dev by default).
+- **Assets**: Lottie animations self-hosted locally (`/public/lottie/`) for improved load times and offline support.
 
 ### Backend
 - **FastAPI** app with `/api` router:
   - `GET /api/` (hello)
-  - `POST /api/status`
-  - `GET /api/status`
+  - `POST /api/status` (with pagination)
+  - `GET /api/status` (with pagination)
 - MongoDB connection via `motor`.
+- **Modularized architecture**: `config.py` (env vars, DB), `models.py` (Pydantic models), `routes/status.py` (API endpoints), `server.py` (orchestration).
 
 ### Data / Content
 - Portfolio content lives in `frontend/src/data/mock.js` (projects, skills, testimonials, education, experience).
@@ -70,11 +72,26 @@
 - `frontend/package.json`: `guard:heavy` runs deep scan, strict lint, unit tests, production build, bundle size budgets, Lighthouse CI, and hydration checks with SSR/HTML diff enabled.
 - Reports are written under `frontend/reports/` and `.lighthouseci/` (both ignored in git) and uploaded as GitHub Actions artifacts.
 
-### Recent Code Fixes (Jan 29, 2026 — LHCI rerun completed)
+### Recent Code Fixes (Jan 29-31, 2026)
 - Footer year now renders deterministically to avoid minor hydration mismatches (`Layout.jsx`).
 - Static hero image now uses `OptimizedImage` for consistent LCP/CLS handling (`Home.jsx`).
 - Case study hero background now uses `OptimizedImage` for CLS/LCP stability (`CaseStudy.jsx`).
 - LHCI rerun shows FCP/TBT within budget; LCP remains above the 2.6s budget.
+
+#### V5 Code Review Fixes (Jan 31)
+- **Layout**: Desktop nav dark mode colors + body scroll lock for mobile menu
+- **OptimizedImage**: Error handling with SVG fallback
+- **index.html**: Inline theme script to prevent FOUC
+- **LenisContext**: Race condition fix with `isCancelled` check
+- **Backend**: Redis rate limiting + MongoDB indexes + health endpoint protection
+
+#### V6 Code Review Fixes (Jan 31)
+- **Layout**: Mobile menu dark mode (background + link colors)
+- **KineticHero**: Added `displayName` for DevTools
+- **Stars**: Wrapped in `React.memo` + added `displayName`
+- **Backend**: OWASP security headers middleware (X-Content-Type-Options, X-Frame-Options, X-XSS-Protection, Referrer-Policy)
+
+See [CODE_REVIEW_CHANGELOG.md](./CODE_REVIEW_CHANGELOG.md) for complete details.
 
 ## Current Performance Metrics (Mobile Preset)
 

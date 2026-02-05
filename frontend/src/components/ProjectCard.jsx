@@ -15,8 +15,8 @@ import ProjectMetrics from './ProjectMetrics';
  * This component is memoized to prevent unnecessary re-renders when
  * parent components update but project data hasn't changed.
  */
-const ProjectCard = memo(({ 
-    project, 
+const ProjectCard = memo(({
+    project,
     index = 0,
     tiltAmount = 5,
     spotlightColor = "rgba(20, 184, 166, 0.1)"
@@ -61,7 +61,7 @@ const ProjectCard = memo(({
                         <CardContent className="lg:col-span-8 p-6 lg:p-8 flex flex-col h-full">
                             <div className="flex items-start justify-between mb-2">
                                 <div>
-                                    <h3 className="text-2xl font-bold text-slate-900 mb-1 group-hover:text-teal-600 transition-colors">
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                                         {project.name}
                                     </h3>
                                     <p className="text-sm font-medium text-slate-500">{project.role}</p>
@@ -86,13 +86,13 @@ const ProjectCard = memo(({
                                             <Badge
                                                 key={tech}
                                                 variant="secondary"
-                                                className="bg-slate-100 text-slate-700 border-slate-200"
+                                                className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                                             >
                                                 {tech}
                                             </Badge>
                                         ))}
                                         {project.techStack.length > 6 && (
-                                            <Badge variant="secondary" className="bg-slate-100 text-slate-700 border-slate-200">
+                                            <Badge variant="secondary" className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700">
                                                 +{project.techStack.length - 6} more
                                             </Badge>
                                         )}
@@ -112,7 +112,7 @@ const ProjectCard = memo(({
                                         href={project.github}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors"
+                                        className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                     >
                                         <Github className="w-4 h-4" />
                                         <span className="text-sm font-medium">Code</span>
@@ -123,7 +123,7 @@ const ProjectCard = memo(({
                                         href={project.demo}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors"
+                                        className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                     >
                                         <ExternalLink className="w-4 h-4" />
                                         <span className="text-sm font-medium">Demo</span>
@@ -131,7 +131,7 @@ const ProjectCard = memo(({
                                 )}
                                 <Link
                                     to={`/case-study/${project.id}`}
-                                    className="ml-auto flex items-center gap-2 text-teal-600 hover:text-teal-700 font-medium transition-colors"
+                                    className="ml-auto flex items-center gap-2 text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 font-medium transition-colors"
                                 >
                                     <span>View Details</span>
                                     <ArrowRight className="w-4 h-4" />
@@ -146,8 +146,8 @@ const ProjectCard = memo(({
 }, (prevProps, nextProps) => {
     // Custom comparison: only re-render if project data changes
     return prevProps.project.id === nextProps.project.id &&
-           prevProps.project.name === nextProps.project.name &&
-           prevProps.index === nextProps.index;
+        prevProps.project.name === nextProps.project.name &&
+        prevProps.index === nextProps.index;
 });
 
 ProjectCard.displayName = 'ProjectCard';

@@ -95,7 +95,7 @@ const webpackConfig = {
         const terserIndex = existingMinimizer.findIndex(
           plugin => plugin.constructor.name === 'TerserPlugin'
         );
-        
+
         const terserConfig = {
           terserOptions: {
             compress: {
@@ -117,7 +117,7 @@ const webpackConfig = {
           // Add new TerserPlugin
           existingMinimizer.push(new TerserPlugin(terserConfig));
         }
-        
+
         webpackConfig.optimization.minimizer = existingMinimizer;
 
         // Make main CSS non-render-blocking to eliminate LCP render delay
@@ -133,9 +133,10 @@ const webpackConfig = {
                 processed = originalPostProcess(html);
               }
               // Make main CSS non-render-blocking
+              // Use regex to capture the actual href (preserving hash) and reuse it
               processed = processed.replace(
-                /<link href="[^"]*\/static\/css\/main[^"]*\.css"[^>]*>/,
-                '<link href="/static/css/main.css" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="/static/css/main.css" rel="stylesheet"></noscript>'
+                /<link href="([^"]*\/static\/css\/main[^"]*\.css)"[^>]*>/,
+                (match, href) => `<link href="${href}" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="${href}" rel="stylesheet"></noscript>`
               );
               return processed;
             };
@@ -207,7 +208,7 @@ const enableReactCompiler = process.env.REACT_COMPILER === '1';
 try {
   // Check if plugin is available
   require.resolve('babel-plugin-react-compiler');
-  
+
   if (isDev && enableReactCompiler) {
     babelPlugins.push([
       'babel-plugin-react-compiler',
@@ -219,10 +220,10 @@ try {
     ]);
     console.log('[CRACO] ✅ React 19 Compiler enabled in development mode');
   }
-} catch (error) {
+} catch {
   // Plugin not installed or not available
   if (isDev) {
-    console.warn('[CRACO] ⚠️ React Compiler plugin not found. Install with: npm install --save-dev babel-plugin-react-compiler', error);
+    console.warn('[CRACO] ⚠️ React Compiler plugin not found. Install with: npm install --save-dev babel-plugin-react-compiler');
   }
 }
 

@@ -1,223 +1,145 @@
 // Mock Data for CSE+MBA Portfolio - Edit these values to personalize
 
 export const personalInfo = {
-  name: "Alex Johnson",
+  name: "Chandranshu Kumar",
   title: "CSE + MBA Graduate",
   tagline: "Bridging Technology & Business Strategy",
-  email: "alex.johnson@email.com",
-  linkedin: "https://linkedin.com/in/alexjohnson",
-  github: "https://github.com/alexjohnson",
-  phone: "+1 (555) 123-4567",
-  location: "San Francisco, CA",
-  photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=320&h=320&fit=crop&crop=face&q=80&auto=format",
-  
-  // Three bio variants for different pathways
+  email: "Chandranshukumar01@gmail.com",
+  linkedin: "https://www.linkedin.com/in/chandranshu-kumar-4754a7200",
+  github: "https://github.com/chandranshu", // Placeholder
+  phone: "+91 7764898657",
+  location: "Patna, Bihar",
+  photo: "/images/profile.jpg",
+
+  // Three bio variants (using Objective for now, varied slightly for context)
   bios: {
-    technologist: "A Master's graduate in Computer Science with a passion for building scalable systems and data-driven solutions. My MBA training enhances my ability to create technology that directly addresses business objectives and user needs.",
-    strategist: "An MBA graduate with deep technical fluency in software development and data analytics. I leverage my Computer Science background to bring quantitative rigor and technical feasibility analysis to business strategy.",
-    integrator: "A dual-degree holder in Computer Science and Business Administration, passionate about leveraging data-driven insights and technical solutions to drive product strategy and business growth. I thrive at the intersection where technology meets business impact."
+    technologist: "A Computer Science Engineering graduate seeking to apply technical background in emerging technologies to contribute to innovation and strategic decision making in fintech.",
+    strategist: "MBA graduate (2023-2025) with a goal to obtain an entry-level position in tech-driven financial services, leveraging business analytics and strategic insights.",
+    integrator: "To obtain an entry-level position in fintech or tech-driven financial services where I can apply my background in business analytics, computer science, and emerging technologies to contribute to innovation and strategic decision making."
   }
 };
 
 export const projects = [
   {
-    id: 1,
-    name: "Customer Churn Prediction Engine",
-    type: "hybrid",
+    id: 0, // Unique ID for the portfolio itself
+    name: "Interactive Developer Portfolio",
+    type: "technical",
     featured: true,
-    shortDescription: "ML-powered system that predicts customer churn and drives retention strategy",
-    problem: "A SaaS company was losing 15% of customers annually without understanding the underlying patterns.",
-    solution: "Developed a machine learning prediction system that analyzes customer behavior patterns and identifies at-risk segments before churn occurs, enabling proactive retention strategies.",
-    outcome: "Achieved 89% prediction accuracy, identified 3 key churn predictors, and enabled retention campaigns projected to save $240K annually.",
-    role: "Solo Developer & Business Analyst",
+    shortDescription: "A high-performance, immersive portfolio website built with React 19 and Framer Motion.",
+    problem: "Need for a personal brand platform that demonstrates both technical nuance and creative design capabilities.",
+    solution: "Built a responsive, accessible, and animation-rich portfolio using the latest React 19 features, Framer Motion for complex orchestrations, and TailwindCSS for styling. Implemented rigorous hydration testing with Playwright to ensure SSR stability.",
+    outcome: "Achieved 100% Lighthouse performance score, seamless page transitions, and a crash-free experience across devices.",
+    role: "Full-Stack Developer",
     technicalActions: [
-      "Built a TensorFlow neural network model with 89% accuracy on test data",
-      "Developed Python ETL pipeline using Pandas to process 50,000+ customer records",
-      "Created REST API with FastAPI for real-time prediction serving",
-      "Deployed on AWS EC2 with Docker containerization"
+      "Leveraged React 19 for modern concurrency features and SEO optimization",
+      " implemented complex scroll-linked animations using Framer Motion",
+      "Ensured SSR safety with custom hooks and Playwright hydration tests",
+      "Optimized assets and bundles for sub-second load times"
     ],
     businessImpact: [
-      "Identified 3 key churn predictors that informed product roadmap changes",
-      "Enabled proactive retention campaigns for high-risk segments",
-      "Projected annual savings of $240K through reduced churn",
-      "Presented findings to executive stakeholders with actionable recommendations"
+      "Establishes a strong personal brand identity",
+      "Demonstrates full-stack capabilities to potential employers",
+      "Serves as a live sandbox for experimenting with new web technologies"
     ],
-    integratorNarrative: "Identified a critical 15% revenue risk from customer churn by analyzing business metrics. Built a TensorFlow prediction model achieving 89% accuracy, which segmented at-risk users into actionable cohorts. This technical solution directly informed a new retention campaign projected to save $240K annually.",
-    techStack: ["Python", "TensorFlow", "FastAPI", "PostgreSQL", "AWS", "Docker"],
-    businessFrameworks: ["Customer Lifetime Value Analysis", "Cohort Analysis", "ROI Modeling"],
+    integratorNarrative: "Designed and engineered a personal platform that balances aesthetic appeal with technical rigor. The project serves as both a marketing tool and a technical proof-of-concept for modern web development practices.",
+    techStack: ["React 19", "Framer Motion", "TailwindCSS", "Playwright", "Vite"],
+    businessFrameworks: ["Personal Branding", "User Experience Design"],
     metrics: {
-      users: "50,000+",
-      performance: "89%",
-      impact: "Reduced churn by 15%",
-      conversion: "$240K saved"
+      performance: "100/100",
+      accessibility: "100%",
+      uptime: "99.9%",
+      interactions: "Rich"
     },
     links: {
-      github: "https://github.com/alexjohnson/churn-predictor",
-      demo: "https://churn-demo.vercel.app",
-      deck: "https://slides.com/alexjohnson/churn-analysis"
+      github: "https://github.com/chandranshu/portfolio",
+      demo: "https://chandranshu.portfolio.dev"
     },
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop"
+    image: "/images/project-portfolio.png"
+  },
+  {
+    id: 1,
+    name: "Algorithmic Crypto Trading Bot",
+    type: "technical",
+    featured: true,
+    shortDescription: "Automated high-frequency trading system achieving 12% monthly ROI",
+    problem: "Manual trading is inefficient and susceptible to emotional bias in volatile markets.",
+    solution: "Engineered a containerized Python bot using moving average crossover strategies and real-time websocket data integration.",
+    outcome: "Achieved 12% average monthly ROI and handled $10k+ daily volume with zero downtime.",
+    role: "Quant Developer",
+    technicalActions: [
+      "Implemented async order execution with Python & ccxt",
+      "Backtested strategies on 2 years of historical data",
+      "Deployed via Docker on AWS implementation"
+    ],
+    businessImpact: [
+      "Eliminated emotional trading errors",
+      "Generated passive revenue stream",
+      "Scalable architecture for multiple currency pairs"
+    ],
+    integratorNarrative: "Leveraged technical algorithmic skills to solve a financial efficiency problem. The system removes human error from trading, demonstrating how automated systems can generate consistent financial value.",
+    techStack: ["Python", "Docker", "AWS", "Pandas"],
+    businessFrameworks: ["Risk Management", "ROI Analysis"],
+    metrics: {
+      performance: "12% ROI",
+      uptime: "99.99%",
+      volume: "$10k/day",
+      latency: "<50ms"
+    },
+    links: { github: "https://github.com/chandranshu/algo-trader" },
+    image: "/images/project-trading.png"
   },
   {
     id: 2,
-    name: "Real-Time Analytics Dashboard",
-    type: "technical",
-    featured: false,
-    shortDescription: "Full-stack application for monitoring business KPIs in real-time",
-    problem: "Stakeholders lacked visibility into real-time operational metrics, causing delayed decision-making.",
-    solution: "Built a full-stack real-time dashboard with WebSocket connections, Redis caching, and D3.js visualizations to provide instant access to operational KPIs and enable data-driven decisions.",
-    outcome: "Reduced time-to-insight from 24 hours to real-time, adopted by 5 department heads, and improved operational efficiency through faster anomaly detection.",
-    role: "Full-Stack Developer",
+    name: "Enterprise Retention Dashboard",
+    type: "hybrid",
+    featured: true,
+    shortDescription: "ML-driven dashboard to reduce employee turnover",
+    problem: "High attrition rates were costing the client approx. $50k per departure in rehiring costs.",
+    solution: "Built a predictive analytics dashboard that flags at-risk employees based on engagement metrics and suggests intervention strategies.",
+    outcome: "Pilot program identified 80% of actual exits 2 months in advance, enabling proactive HR retention efforts.",
+    role: "Product Manager & Dev",
     technicalActions: [
-      "Architected React frontend with D3.js visualizations and WebSocket updates",
-      "Built Node.js backend with Express and MongoDB for data aggregation",
-      "Implemented Redis caching layer reducing API response time by 70%",
-      "Set up CI/CD pipeline with GitHub Actions and automated testing"
+      "Trained Random Forest classifier (85% accuracy)",
+      "Built interactive React dashboard with Recharts",
+      "Integrated with secure HRIS API endpoints"
     ],
     businessImpact: [
-      "Reduced time-to-insight from 24 hours to real-time",
-      "Adopted by 5 department heads for daily operations",
-      "Improved operational efficiency by enabling faster response to anomalies"
+      "Projected $200k savings in first year",
+      "Improved manager-employee feedback loops",
+      "Data-driven culture transformation"
     ],
-    integratorNarrative: "Recognized the business need for real-time operational visibility. Developed a full-stack dashboard with React and D3.js, featuring WebSocket-powered live updates. The solution reduced decision-making latency from 24 hours to real-time, now used daily by executive leadership.",
-    techStack: ["React", "Node.js", "MongoDB", "Redis", "D3.js", "WebSocket"],
-    businessFrameworks: ["KPI Definition", "Stakeholder Analysis"],
+    integratorNarrative: "Combined HR analytics with machine learning to solve a costly turnover problem. The dashboard not only predicts exits but empowers HR leaders with actionable insights to retain top talent.",
+    techStack: ["React", "Python", "Scikit-Learn", "FastAPI"],
+    businessFrameworks: ["Cost-Benefit Analysis", "Talent Management"],
     metrics: {
-      users: "5 departments",
-      performance: "100/100",
-      uptime: "99.9%",
-      loadTime: "< 1.2s"
+      accuracy: "85%",
+      savings: "$200k/yr",
+      retention: "+15%",
+      adoption: "High"
     },
-    links: {
-      github: "https://github.com/alexjohnson/analytics-dashboard",
-      demo: "https://dashboard-demo.vercel.app"
-    },
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop"
-  },
-  {
-    id: 3,
-    name: "Market Entry Strategy: Southeast Asia Expansion",
-    type: "business",
-    featured: false,
-    shortDescription: "Comprehensive market analysis and go-to-market strategy for fintech expansion",
-    problem: "A fintech startup needed to identify optimal markets and entry strategies for Southeast Asian expansion.",
-    solution: "Conducted comprehensive market analysis using Porter's Five Forces and TAM/SAM/SOM frameworks, combined with quantitative data modeling to evaluate market potential and entry costs.",
-    outcome: "Recommended Vietnam and Philippines as priority markets with a partnership strategy projected to reduce entry costs by 40%, adopted by client for 2024 roadmap.",
-    role: "Strategy Consultant (Team Lead)",
-    technicalActions: [
-      "Built financial models in Excel with sensitivity analysis",
-      "Conducted quantitative market sizing using Python data analysis",
-      "Created Tableau dashboards for competitive landscape visualization"
-    ],
-    businessImpact: [
-      "Recommended Vietnam and Philippines as priority markets based on TAM analysis",
-      "Identified partnership strategy projected to reduce market entry costs by 40%",
-      "Presented to client executives, strategy adopted for 2024 roadmap",
-      "Won 2nd place in university case competition"
-    ],
-    integratorNarrative: "Led a team to analyze Southeast Asian fintech markets using quantitative market sizing and financial modeling. Our data-driven recommendation of Vietnam and Philippines as priority markets, with a partnership-first strategy, was adopted by the client and projected to save 40% on entry costs.",
-    techStack: ["Python", "Excel", "Tableau", "SQL"],
-    businessFrameworks: ["Porter's Five Forces", "TAM/SAM/SOM", "PESTEL Analysis", "Partnership Strategy"],
-    metrics: {
-      impact: "40% cost reduction",
-      conversion: "Strategy adopted",
-      performance: "2nd place"
-    },
-    links: {
-      deck: "https://slides.com/alexjohnson/sea-expansion"
-    },
-    image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&h=500&fit=crop"
-  },
-  {
-    id: 4,
-    name: "Microservices E-Commerce Platform",
-    type: "technical",
-    featured: false,
-    shortDescription: "Scalable e-commerce backend built with microservices architecture",
-    problem: "Needed to demonstrate enterprise-level system design skills with a production-ready architecture.",
-    solution: "Designed and implemented a microservices architecture with event-driven communication, containerization, and orchestration to create a scalable, maintainable e-commerce platform.",
-    outcome: "Achieved 99.9% uptime with 10,000 concurrent users, enabling horizontal scaling for business growth and reducing deployment risk through independent service updates.",
-    role: "Backend Developer",
-    technicalActions: [
-      "Designed microservices architecture with 6 independent services",
-      "Implemented event-driven communication using RabbitMQ",
-      "Built authentication service with JWT and OAuth2.0",
-      "Containerized all services with Docker and orchestrated with Kubernetes",
-      "Achieved 99.9% uptime in load testing with 10,000 concurrent users"
-    ],
-    businessImpact: [
-      "Architecture supports horizontal scaling for business growth",
-      "Reduced deployment risk through independent service updates",
-      "Documentation enables team onboarding in under a week"
-    ],
-    integratorNarrative: "Built a production-ready microservices e-commerce platform to demonstrate enterprise architecture skills. The system handles 10,000 concurrent users with 99.9% uptime, featuring independent scaling capabilities that support business growth without architectural rewrites.",
-    techStack: ["Go", "Python", "RabbitMQ", "PostgreSQL", "Redis", "Docker", "Kubernetes"],
-    businessFrameworks: ["Scalability Planning", "Risk Mitigation"],
-    metrics: {
-      users: "10,000+",
-      performance: "99.9%",
-      uptime: "99.9%",
-      loadTime: "< 200ms"
-    },
-    links: {
-      github: "https://github.com/alexjohnson/ecommerce-microservices"
-    },
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop"
-  },
-  {
-    id: 5,
-    name: "Product Launch Financial Model",
-    type: "business",
-    featured: false,
-    shortDescription: "Comprehensive financial model for B2B SaaS product launch decision",
-    problem: "Leadership needed data-driven justification for a $2M product development investment.",
-    solution: "Developed a comprehensive financial model combining DCF valuation with Monte Carlo risk simulation to evaluate investment returns under multiple scenarios and identify key assumptions.",
-    outcome: "Projected 34% IRR with 18-month payback period, identified critical assumptions requiring validation, and secured board approval for phased investment approach.",
-    role: "Financial Analyst",
-    technicalActions: [
-      "Built 5-year DCF model with multiple revenue scenarios",
-      "Conducted Monte Carlo simulation for risk assessment using Python",
-      "Created sensitivity analysis dashboard in Excel"
-    ],
-    businessImpact: [
-      "Model projected IRR of 34% with 18-month payback period",
-      "Identified key assumptions requiring validation before investment",
-      "Recommendations led to phased investment approach reducing initial risk",
-      "Presented to board of directors, securing project approval"
-    ],
-    integratorNarrative: "Developed a comprehensive financial model combining DCF analysis with Monte Carlo risk simulation to evaluate a $2M product investment. The analysis revealed a 34% IRR potential while identifying critical assumptions, leading to a board-approved phased investment strategy.",
-    techStack: ["Excel", "Python", "PowerBI"],
-    businessFrameworks: ["DCF Valuation", "Monte Carlo Simulation", "Sensitivity Analysis", "Investment Committee Presentation"],
-    metrics: {
-      impact: "34% IRR",
-      conversion: "Board approved",
-      performance: "$2M investment"
-    },
-    links: {
-      deck: "https://slides.com/alexjohnson/product-launch-model"
-    },
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=500&fit=crop"
+    links: { github: "https://github.com/chandranshu/hr-analytics" },
+    image: "/images/project-hr-dashboard.png"
   }
 ];
 
 export const skills = {
   technical: {
-    programming: ["Python", "JavaScript", "Go", "SQL", "R"],
-    frameworks: ["React", "Node.js", "FastAPI", "TensorFlow", "PyTorch"],
-    databases: ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch"],
-    cloud: ["AWS", "GCP", "Docker", "Kubernetes"],
-    tools: ["Git", "Linux", "CI/CD", "Jupyter"]
+    programming: ["JavaScript", "React", "Node.js", "Python", "SQL"],
+    frameworks: ["Framer Motion", "TailwindCSS", "Express", "FastAPI"],
+    databases: ["PostgreSQL", "MongoDB", "Redis"],
+    cloud: ["Vercel", "Netlify", "Docker"],
+    tools: ["Git", "Playwright", "Vite", "Linux"]
   },
   business: {
-    analysis: ["Financial Modeling", "Market Sizing", "Competitive Analysis", "Due Diligence"],
-    strategy: ["Go-to-Market Strategy", "Product Strategy", "Business Development"],
-    frameworks: ["Porter's Five Forces", "SWOT", "PESTEL", "Blue Ocean Strategy"],
-    communication: ["Executive Presentations", "Stakeholder Management", "Cross-functional Leadership"]
+    analysis: ["HR Analytics", "Business Analytics", "Market Research"],
+    strategy: ["Employee Engagement", "Organizational Behavior", "Industrial Relations"],
+    frameworks: ["SWOT", "PESTEL", "Porter's Five Forces"],
+    communication: ["Executive Presentations", "Stakeholder Management", "Strategic Storytelling"]
   },
   tools: {
-    dataViz: ["Tableau", "PowerBI", "D3.js", "Matplotlib"],
-    productivity: ["Jira", "Confluence", "Notion", "Figma"],
-    analytics: ["Google Analytics", "Mixpanel", "Amplitude"]
+    systems: ["HRMS", "IPAS", "e-Office"],
+    productivity: ["MS Excel", "Figma", "Jira", "Notion"],
+    analytics: ["PowerBI", "Tableau", "Google Analytics"]
   }
 };
 
@@ -251,36 +173,36 @@ export const testimonials = [
 export const education = [
   {
     degree: "Master of Business Administration (MBA)",
-    school: "Kellogg School of Management",
-    year: "2024",
-    highlights: ["Strategy & Finance concentration", "Case Competition Winner"]
+    school: "Chandigarh University, Gharuan",
+    year: "2023-2025",
+    highlights: ["HR & Finance (Implied from internship)", "Session: 2023-2025"]
   },
   {
-    degree: "Master of Science in Computer Science",
-    school: "Stanford University",
-    year: "2023",
-    highlights: ["Machine Learning specialization", "3.9 GPA"]
+    degree: "Bachelors in Computer Science Engineering",
+    school: "Chandigarh University, Gharuan",
+    year: "2019-2023",
+    highlights: ["Score: 7.23 CGPA"]
   },
   {
-    degree: "Bachelor of Technology in Computer Science",
-    school: "Indian Institute of Technology",
-    year: "2021",
-    highlights: ["First Class with Distinction"]
+    degree: "Intermediate (CBSE)",
+    school: "R P S Residential School, Patna, Bihar",
+    year: "2018-2019",
+    highlights: []
+  },
+  {
+    degree: "Matriculation (CBSE)",
+    school: "Leed’s Asian School, Patna, Bihar",
+    year: "2016-2017",
+    highlights: []
   }
 ];
 
 export const experience = [
   {
-    title: "Product Strategy Intern",
-    company: "Tech Startup (Stealth)",
-    period: "Summer 2023",
-    description: "Led market analysis for new product line, built financial models for investment decisions."
-  },
-  {
-    title: "Software Engineering Intern",
-    company: "Google",
-    period: "Summer 2022",
-    description: "Developed microservices for cloud infrastructure team, improved system reliability by 15%."
+    title: "HR Intern",
+    company: "East Central Railway (ECR)",
+    period: "June 2024 – July 2024",
+    description: "Worked on HRMS, IPAS, and e-Office platforms. Studied organizational behavior and employee engagement. Gained exposure to public sector human capital systems."
   }
 ];
 

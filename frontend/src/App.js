@@ -4,28 +4,31 @@ import "./styles/premium.css"; // OKLCH colors & effects
 import "./styles/accessibility.css"; // Global accessibility overrides
 import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
-import TechnicalPortfolio from "./pages/TechnicalPortfolio";
-import BusinessPortfolio from "./pages/BusinessPortfolio";
-import IntegratedProjects from "./pages/IntegratedProjects";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
 import { ThemeProvider } from "./context/ThemeContext";
-import { useLenis } from "./hooks/useLenis";
+import { LenisProvider } from "./context/LenisContext";
 import SuspenseFallback from "./components/SuspenseFallback";
 import ReactErrorBoundary from "./components/ReactErrorBoundary";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { usePerformanceMonitoring } from "./hooks/usePerformanceMonitoring";
+import { Toaster } from "sonner";
 
-// Lazy load secondary routes/components for performance isolation
+// Lazy load all routes for optimal bundle splitting
+const Home = lazy(() => import("./pages/Home"));
+const TechnicalPortfolio = lazy(() => import("./pages/TechnicalPortfolio"));
+const BusinessPortfolio = lazy(() => import("./pages/BusinessPortfolio"));
+const IntegratedProjects = lazy(() => import("./pages/IntegratedProjects"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
 const CustomCursor = lazy(() => import("./components/CustomCursor"));
 const GateTest = lazy(() => import("./components/GateTest"));
 const MetaphorGallery = lazy(() => import("./pages/MetaphorGallery"));
 const SkillsGalaxyPage = lazy(() => import("./pages/SkillsGalaxyPage"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Root Layout Component for Data Router
 const RootLayout = () => {
-  useLenis(); // Initialize Lenis smooth scroll at root level
+  // LenisProvider now handles smooth scroll at provider level
 
   const [showEnhancements, setShowEnhancements] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
@@ -74,8 +77,6 @@ const RootLayout = () => {
   );
 };
 
-const NotFound = lazy(() => import("./pages/NotFound"));
-import ErrorBoundary from "./components/ErrorBoundary";
 
 // Define routes using Data Router configuration
 const router = createBrowserRouter([
@@ -105,7 +106,10 @@ const router = createBrowserRouter([
 function App() {
   return (
     <ThemeProvider>
-      <RouterProvider router={router} />
+      <LenisProvider>
+        <Toaster position="top-center" richColors />
+        <RouterProvider router={router} />
+      </LenisProvider>
     </ThemeProvider>
   );
 }

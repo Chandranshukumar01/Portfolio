@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import useIsReactSnap from './useIsReactSnap';
+import useAnimationPreference from './useAnimationPreference';
 
 const getForceCapability = () => {
     if (typeof window === 'undefined') {
@@ -15,15 +17,21 @@ const getForceCapability = () => {
     return null;
 };
 
+const THRESHOLDS = {
+    CORES: 6,
+    MEMORY: 4,
+    MIN_NETWORK: ['2g', 'slow-2g']
+};
+
 const evaluateGate = ({
     forceCapability,
-    prefersReducedMotion,
+    shouldAnimate,
     saveData,
     cores,
     memory,
     effectiveType,
 }) => {
-    if (prefersReducedMotion || saveData) {
+    if (!shouldAnimate || saveData) {
         return false;
     }
 
@@ -35,12 +43,13 @@ const evaluateGate = ({
         return true;
     }
 
-    const meetsCpu = Number.isFinite(cores) ? cores >= 6 : false;
-    const meetsMemory = typeof memory === 'number' ? memory >= 4 : true;
-    const meetsNetwork = effectiveType ? !['2g', 'slow-2g'].includes(effectiveType) : true;
+    const meetsCpu = Number.isFinite(cores) ? cores >= THRESHOLDS.CORES : false;
+    const meetsMemory = typeof memory === 'number' ? memory >= THRESHOLDS.MEMORY : true;
+    const meetsNetwork = effectiveType ? !THRESHOLDS.MIN_NETWORK.includes(effectiveType) : true;
 
     return meetsCpu && meetsMemory && meetsNetwork;
 };
+
 
 const getSystemMetrics = () => {
     if (typeof window === 'undefined') {
@@ -51,7 +60,8 @@ const getSystemMetrics = () => {
     const effectiveType = connection ? connection.effectiveType : null;
     const cores = Number.isFinite(navigator.hardwareConcurrency) ? navigator.hardwareConcurrency : null;
     const memory = typeof navigator.deviceMemory === 'number' ? navigator.deviceMemory : null;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Removed duplicate prefersReducedMotion check - passed from hook
     const saveData = Boolean(connection && connection.saveData);
     const webgl = (() => {
         try {
@@ -67,20 +77,23 @@ const getSystemMetrics = () => {
         memory,
         effectiveType,
         connection: effectiveType,
-        prefersReducedMotion,
         saveData,
         webgl,
     };
 };
 
 export const usePerformanceGate = () => {
-    const userAgent = typeof navigator !== 'undefined' && navigator.userAgent ? navigator.userAgent : '';
-    const isReactSnap = userAgent.includes('ReactSnap');
+    const isReactSnap = useIsReactSnap();
+    const { shouldAnimate } = useAnimationPreference();
 
     const [state, setState] = useState(() => {
+        // If SSR or ReactSnap, we are "done" immediately with defaults.
+        // If client, we are "loading" (calculating metrics).
+        const initialLoading = typeof window !== 'undefined' && !isReactSnap;
+
         return {
-            meetsThreshold: false,
-            isLoading: false,
+            meetsThreshold: false, // Default fail-safe
+            isLoading: initialLoading,
             systemMetrics: null,
         };
     });
@@ -99,20 +112,22 @@ export const usePerformanceGate = () => {
 
         const meetsThreshold = evaluateGate({
             forceCapability,
-            prefersReducedMotion: systemMetrics?.prefersReducedMotion ?? false,
+            shouldAnimate,
             saveData: systemMetrics?.saveData ?? false,
             cores: systemMetrics?.cores ?? null,
             memory: systemMetrics?.memory ?? null,
             effectiveType: systemMetrics?.effectiveType ?? null,
         });
 
-        setState({ meetsThreshold, isLoading: false, systemMetrics });
+        // Add reduced motion to system metrics for completeness
+        const completeMetrics = {
+            ...systemMetrics,
+            shouldAnimate
+        };
 
-        console.log('[PerformanceGate] Status:', {
-            meetsThreshold,
-            systemMetrics,
-        });
-    }, [isReactSnap]);
+        setState({ meetsThreshold, isLoading: false, systemMetrics: completeMetrics });
+
+    }, [isReactSnap, shouldAnimate]);
 
     return state;
 };

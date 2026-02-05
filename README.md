@@ -5,7 +5,7 @@
 ![Portfolio Status](https://img.shields.io/badge/Status-Production%20Ready-success)
 ![React](https://img.shields.io/badge/React-19.0.0-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
-![Phase](https://img.shields.io/badge/Phase-5%20Complete-purple)
+![Phase](https://img.shields.io/badge/Phase-16%20Complete-purple)
 
 ## 🎯 Project Philosophy
 
@@ -44,7 +44,7 @@ Historical and completed documentation has been moved to [`docs/archive/`](docs/
 
 | Feature | Tech Stack | Status |
 |---------|-----------|---------|
-| **Kinetic Hero Section** | GSAP, @gsap/react | ✅ Complete |
+| **Kinetic Hero Section** | GSAP + RAF, @gsap/react | ✅ Complete |
 | **3D Skills Galaxy** | Three.js, React Three Fiber | ✅ Complete |
 | **Scrollytelling Narratives** | GSAP ScrollTrigger | ✅ Complete |
 | **3D Tilt Cards** | react-parallax-tilt | ✅ Complete |
@@ -139,7 +139,11 @@ Portfolio Project/
 │   │       └── mock.js      # Project & skill data
 │   └── package.json
 ├── backend/                 # FastAPI server
-│   └── main.py
+│   ├── server.py            # Main application orchestration  
+│   ├── config.py            # Environment variables, DB connection
+│   ├── models.py            # Pydantic data models
+│   └── routes/
+│       └── status.py        # Status check API endpoints
 ├── docs/                    # Project documentation
 │   ├── VISUAL_INSPIRATION_REPORT.md
 │   └── screenshots/         # Verification screenshots
@@ -227,7 +231,7 @@ Backend runs on `http://localhost:8000`
 
 ### KineticHero
 
-Letter-by-letter text animation with cursor spotlight effect.
+Letter-by-letter text animation with cursor spotlight effect. Optimized with requestAnimationFrame for minimal re-renders.
 
 ```jsx
 import KineticHero from './components/KineticHero';
@@ -377,4 +381,5 @@ This project is licensed under the MIT License.
 
 **Built with ❤️ and an obsession for 60fps animations**
 
-*Last Updated: January 2026*
+*Last Updated: January 31,2026 — V6 Code Review Fixes Complete*
+

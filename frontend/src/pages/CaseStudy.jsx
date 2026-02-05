@@ -9,17 +9,9 @@ import { projects } from '../data/mock';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import useAnimationPreference from '../hooks/useAnimationPreference';
 
 gsap.registerPlugin(ScrollTrigger);
-
-// Check for reduced motion
-const useReducedMotion = () => {
-    const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
-    useEffect(() => {
-        setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
-    return prefersReducedMotion;
-};
 
 /**
  * CaseStudy - Full-page immersive project deep dive
@@ -28,7 +20,9 @@ const useReducedMotion = () => {
 const CaseStudy = () => {
     const { projectId } = useParams();
     const containerRef = useRef(null);
-    const reducedMotion = useReducedMotion();
+
+    // Use centralized animation preference hook
+    const { shouldAnimate } = useAnimationPreference();
 
     // Find the project
     const project = projects.find(p => p.id === parseInt(projectId));
@@ -45,7 +39,7 @@ const CaseStudy = () => {
 
     // GSAP animations
     useGSAP(() => {
-        if (reducedMotion || !containerRef.current) return;
+        if (!shouldAnimate || !containerRef.current) return;
 
         const sections = containerRef.current.querySelectorAll('.case-section');
 
@@ -70,7 +64,7 @@ const CaseStudy = () => {
         return () => {
             ScrollTrigger.getAll().forEach(t => t.kill());
         };
-    }, { scope: containerRef, dependencies: [projectId, reducedMotion] });
+    }, { scope: containerRef, dependencies: [projectId, shouldAnimate] });
 
     if (!project) {
         return (
@@ -144,7 +138,7 @@ const CaseStudy = () => {
                         </div>
                         <h2 className="text-3xl font-bold text-slate-900 dark:text-white">The Challenge</h2>
                     </div>
-                    <p className="text-xl text-slate-300 dark:text-slate-300 leading-relaxed">
+                    <p className="text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
                         {project.problem}
                     </p>
                 </div>
@@ -170,7 +164,7 @@ const CaseStudy = () => {
                                 </h3>
                                 <ul className="space-y-3">
                                     {project.technicalActions.map((action, idx) => (
-                                        <li key={idx} className="flex items-start gap-3 text-slate-300 dark:text-slate-300">
+                                        <li key={idx} className="flex items-start gap-3 text-slate-600 dark:text-slate-300">
                                             <CheckCircle2 className="w-5 h-5 text-teal-500 mt-0.5 flex-shrink-0" />
                                             <span>{action}</span>
                                         </li>
@@ -188,7 +182,7 @@ const CaseStudy = () => {
                                 </h3>
                                 <ul className="space-y-3">
                                     {project.businessImpact.map((impact, idx) => (
-                                        <li key={idx} className="flex items-start gap-3 text-slate-300 dark:text-slate-300">
+                                        <li key={idx} className="flex items-start gap-3 text-slate-600 dark:text-slate-300">
                                             <TrendingUp className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
                                             <span>{impact}</span>
                                         </li>
@@ -308,4 +302,4 @@ const CaseStudy = () => {
     );
 };
 
-export default CaseStudy;
+export default React.memo(CaseStudy);

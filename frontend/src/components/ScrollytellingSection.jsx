@@ -1,8 +1,9 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Badge } from './ui/badge';
+import useAnimationPreference from '../hooks/useAnimationPreference';
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
@@ -18,11 +19,8 @@ gsap.registerPlugin(ScrollTrigger);
 const ScrollytellingSection = ({ project, className = '' }) => {
     const containerRef = useRef(null);
 
-    // SSR-safe: Check reduced motion after hydration
-    const [reducedMotion, setReducedMotion] = useState(false);
-    useEffect(() => {
-        setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
+    // Use centralized animation preference hook
+    const { shouldAnimate } = useAnimationPreference();
 
     // Default narrative structure if not provided
     const narrative = project.narrative || {
@@ -49,7 +47,7 @@ const ScrollytellingSection = ({ project, className = '' }) => {
     };
 
     useGSAP(() => {
-        if (reducedMotion) return;
+        if (!shouldAnimate) return;
 
         const sections = containerRef.current.querySelectorAll('.scroll-section');
 
@@ -117,7 +115,7 @@ const ScrollytellingSection = ({ project, className = '' }) => {
         return () => {
             ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
         };
-    }, { scope: containerRef, dependencies: [narrative, reducedMotion] });
+    }, { scope: containerRef, dependencies: [narrative, shouldAnimate] });
 
     const visualClasses = {
         'gradient-teal': 'bg-gradient-to-br from-teal-500/10 to-teal-600/5',
@@ -173,7 +171,7 @@ const ScrollytellingSection = ({ project, className = '' }) => {
 
                             <div className="prose prose-slate max-w-none">
                                 {section.content.split('\n').map((line, i) => (
-                                    <p key={i} className="scroll-item text-slate-600 text-lg leading-relaxed mb-4">
+                                    <p key={i} className="scroll-item text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-4">
                                         {line}
                                     </p>
                                 ))}
@@ -187,7 +185,7 @@ const ScrollytellingSection = ({ project, className = '' }) => {
                                     <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-slate-700 to-slate-900 rounded-2xl flex items-center justify-center text-white text-3xl font-bold">
                                         {index + 1}
                                     </div>
-                                    <p className="text-slate-500 font-medium">
+                                    <p className="text-slate-600 dark:text-slate-400 font-medium">
                                         {section.title}
                                     </p>
                                 </div>
@@ -204,31 +202,44 @@ const ScrollytellingSection = ({ project, className = '' }) => {
                         Results That Matter
                     </h3>
                     <div className="grid md:grid-cols-3 gap-8 mt-12">
-                        {project.metrics?.map((metric, index) => (
-                            <div key={index} className="scroll-item">
-                                <div className="text-5xl font-bold text-teal-400 mb-2">
-                                    {metric.value}
+                        {Array.isArray(project.metrics) ? (
+                            project.metrics.map((metric, index) => (
+                                <div key={index} className="scroll-item">
+                                    <div className="text-5xl font-bold text-teal-400 mb-2">
+                                        {metric.value}
+                                    </div>
+                                    <div className="text-slate-300">
+                                        {metric.label}
+                                    </div>
                                 </div>
-                                <div className="text-slate-300">
-                                    {metric.label}
+                            ))
+                        ) : project.metrics && typeof project.metrics === 'object' ? (
+                            Object.entries(project.metrics).slice(0, 3).map(([label, value], index) => (
+                                <div key={index} className="scroll-item">
+                                    <div className="text-5xl font-bold text-teal-400 mb-2">
+                                        {value}
+                                    </div>
+                                    <div className="text-slate-300 capitalize">
+                                        {label.replace(/([A-Z])/g, ' $1').trim()}
+                                    </div>
                                 </div>
-                            </div>
-                        )) || (
-                                <>
-                                    <div className="scroll-item">
-                                        <div className="text-5xl font-bold text-teal-400 mb-2">89%</div>
-                                        <div className="text-slate-300">Accuracy</div>
-                                    </div>
-                                    <div className="scroll-item">
-                                        <div className="text-5xl font-bold text-amber-400 mb-2">$240K</div>
-                                        <div className="text-slate-300">Annual Savings</div>
-                                    </div>
-                                    <div className="scroll-item">
-                                        <div className="text-5xl font-bold text-indigo-400 mb-2">3</div>
-                                        <div className="text-slate-300">Key Insights</div>
-                                    </div>
-                                </>
-                            )}
+                            ))
+                        ) : (
+                            <>
+                                <div className="scroll-item">
+                                    <div className="text-5xl font-bold text-teal-400 mb-2">89%</div>
+                                    <div className="text-slate-300">Accuracy</div>
+                                </div>
+                                <div className="scroll-item">
+                                    <div className="text-5xl font-bold text-amber-400 mb-2">$240K</div>
+                                    <div className="text-slate-300">Annual Savings</div>
+                                </div>
+                                <div className="scroll-item">
+                                    <div className="text-5xl font-bold text-indigo-400 mb-2">3</div>
+                                    <div className="text-slate-300">Key Insights</div>
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
             </div>
@@ -236,4 +247,4 @@ const ScrollytellingSection = ({ project, className = '' }) => {
     );
 };
 
-export default ScrollytellingSection;
+export default React.memo(ScrollytellingSection);

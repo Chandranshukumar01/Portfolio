@@ -5,20 +5,7 @@ import reportWebVitals from "./reportWebVitals";
 
 import { hydrateRoot, createRoot } from "react-dom/client";
 
-if (!Array.prototype.at) {
-  Object.defineProperty(Array.prototype, "at", {
-    value: function (index) {
-      const len = this.length >>> 0;
-      let relativeIndex = Number(index) || 0;
-      if (relativeIndex < 0) relativeIndex += len;
-      if (relativeIndex < 0 || relativeIndex >= len) return undefined;
-      return this[relativeIndex];
-    },
-    writable: true,
-    enumerable: false,
-    configurable: true,
-  });
-}
+
 
 const container = document.getElementById("root");
 const hasHydratableContent = container && container.querySelector("*");
@@ -38,5 +25,5 @@ if (hasHydratableContent) {
 if (process.env.NODE_ENV === "development") {
   reportWebVitals(console.log);
 } else {
-  reportWebVitals(() => {});
+  reportWebVitals(() => { });
 }

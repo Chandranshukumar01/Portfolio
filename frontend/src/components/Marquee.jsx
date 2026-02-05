@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import OptimizedImage from './OptimizedImage';
+import useAnimationPreference from '../hooks/useAnimationPreference';
 
 /**
  * Marquee - Premium scrolling text banner
@@ -16,11 +17,8 @@ const Marquee = ({
 }) => {
     const animationDirection = direction === 'left' ? '-50%' : '50%';
 
-    // SSR-safe: Check for reduced motion after hydration
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-    useEffect(() => {
-        setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
+    // Use centralized animation preference hook
+    const { shouldAnimate } = useAnimationPreference();
 
     return (
         <div
@@ -36,7 +34,7 @@ const Marquee = ({
         >
             <motion.div
                 className="marquee-track flex whitespace-nowrap"
-                animate={prefersReducedMotion ? {} : { x: [0, animationDirection] }}
+                animate={!shouldAnimate ? {} : { x: [0, animationDirection] }}
                 transition={{
                     x: {
                         repeat: Infinity,
@@ -139,4 +137,10 @@ export const TextMarquee = ({
     </Marquee>
 );
 
-export default Marquee;
+Marquee.displayName = 'Marquee';
+MarqueeItem.displayName = 'MarqueeItem';
+TechMarquee.displayName = 'TechMarquee';
+LogoMarquee.displayName = 'LogoMarquee';
+TextMarquee.displayName = 'TextMarquee';
+
+export default React.memo(Marquee);

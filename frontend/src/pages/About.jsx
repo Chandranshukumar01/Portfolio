@@ -163,7 +163,7 @@ const About = () => {
                     <h2 className="text-xl font-bold text-slate-900">Skills & Expertise</h2>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid md:grid-cols-3 gap-6">
                     <div>
                       <div className="flex items-center gap-2 mb-3">
                         <Code2 className="w-4 h-4 text-teal-600" />
@@ -183,8 +183,21 @@ const About = () => {
                         <h3 className="font-semibold text-slate-700">Business</h3>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        {[...skills.business.analysis.slice(0, 3), ...skills.business.strategy.slice(0, 2)].map(skill => (
+                        {[...skills.business.analysis, ...skills.business.strategy.slice(0, 2)].map(skill => (
                           <Badge key={skill} variant="secondary" className="bg-amber-50 text-amber-700">
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <Briefcase className="w-4 h-4 text-indigo-600" />
+                        <h3 className="font-semibold text-slate-700">Tools & Systems</h3>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {[...skills.tools.systems, ...skills.tools.productivity.slice(0, 2)].map(skill => (
+                          <Badge key={skill} variant="secondary" className="bg-indigo-50 text-indigo-700">
                             {skill}
                           </Badge>
                         ))}

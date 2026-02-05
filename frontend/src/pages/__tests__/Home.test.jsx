@@ -1,85 +1,44 @@
+import React, { Suspense } from 'react';
 import { screen } from '@testing-library/react';
-import { renderWithProviders } from '../../utils/testUtils';
+import { renderWithProviders, mockMatchMedia } from '../../test-utils/mockProviders';
 import Home from '../Home';
-import { Suspense } from 'react';
 
-// Mock ThemeContext to avoid window.matchMedia dependency in tests
-jest.mock('../../context/ThemeContext', () => {
-  const React = require('react');
-  const ThemeContext = React.createContext({
-    theme: 'light',
-    setTheme: () => {},
-    toggleTheme: () => {},
-  });
-
-  const ThemeProvider = ({ children }) => (
-    <ThemeContext.Provider value={{ theme: 'light', setTheme: () => {}, toggleTheme: () => {} }}>
-      {children}
-    </ThemeContext.Provider>
-  );
-
-  const useTheme = () => React.useContext(ThemeContext);
-
-  return {
-    __esModule: true,
-    default: ThemeProvider,
-    ThemeProvider,
-    useTheme,
-  };
+// Setup global mocks
+beforeAll(() => {
+  mockMatchMedia();
 });
 
-// Mock KineticHero to avoid GSAP issues in tests
+// Mock dependencies
 jest.mock('../../components/KineticHero', () => ({
   __esModule: true,
   default: () => <div data-testid="kinetic-hero">Kinetic Hero</div>
 }));
 
-// Mock AuroraBackground (lazy-loaded component)
 jest.mock('../../components/AuroraBackground', () => ({
   __esModule: true,
   default: () => <div data-testid="aurora-background">Aurora Background</div>
 }));
 
-// Mock GatedLottie
 jest.mock('../../components/GatedLottie', () => ({
   __esModule: true,
   default: () => <div data-testid="gated-lottie" />
 }));
 
-// Mock TiltCard
 jest.mock('../../components/TiltCard', () => ({
   __esModule: true,
   default: ({ children }) => <div data-testid="tilt-card">{children}</div>
 }));
 
-// Mock Marquee components
 jest.mock('../../components/Marquee', () => ({
   TechMarquee: () => <div data-testid="tech-marquee" />,
   TextMarquee: () => <div data-testid="text-marquee" />
 }));
 
-// Mock OptimizedImage
 jest.mock('../../components/OptimizedImage', () => ({
   __esModule: true,
   default: ({ alt, ...props }) => <img data-testid="optimized-image" alt={alt} {...props} />
 }));
 
-// Mock StaticHero (defined in Home.jsx)
-jest.mock('../../pages/Home', () => {
-  const React = require('react');
-  const OriginalHome = jest.requireActual('../../pages/Home').default;
-  
-  // Extract StaticHero from the original module
-  const StaticHero = () => <div data-testid="static-hero">Static Hero</div>;
-  
-  return {
-    __esModule: true,
-    default: (props) => <OriginalHome {...props} StaticHero={StaticHero} />,
-    StaticHero,
-  };
-});
-
-// Mock HomeDeferredSections
 jest.mock('../../pages/HomeDeferredSections', () => ({
   __esModule: true,
   default: () => (
@@ -100,46 +59,49 @@ describe('Home', () => {
     window.cancelIdleCallback = jest.fn();
   });
 
-  it('renders KineticHero component', async () => {
+  it('renders StaticHero initially', async () => {
     renderWithProviders(
       <Suspense fallback={<div>Loading...</div>}>
         <Home />
       </Suspense>
     );
-    
-    // Check for StaticHero content since StaticHero is defined inline
+
+    // Check for StaticHero content (default fallback)
     expect(await screen.findByText(/Hi, I'm/i)).toBeInTheDocument();
-    expect(screen.getByText(/Alex/i)).toBeInTheDocument();
+    expect(screen.getByText(/Chandranshu/i)).toBeInTheDocument();
   });
 
-  it('renders pathway cards', () => {
+  it('renders pathway cards', async () => {
     renderWithProviders(
       <Suspense fallback={<div>Loading...</div>}>
         <Home />
       </Suspense>
     );
-    
+
     // Should render pathway cards (Technical, Business, Integrated)
-    expect(screen.getByText(/Technical Portfolio/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Technical Portfolio/i)).toBeInTheDocument();
     expect(screen.getByText(/Business Strategy Portfolio/i)).toBeInTheDocument();
     expect(screen.getByText(/Integrated Projects/i)).toBeInTheDocument();
   });
 
-  it('renders CTA buttons for pathways', () => {
+  it('renders CTA buttons for pathways', async () => {
     renderWithProviders(
       <Suspense fallback={<div>Loading...</div>}>
         <Home />
       </Suspense>
     );
-    
+
+    // Wait for content to load
+    await screen.findByText(/Technical Portfolio/i);
+
     // Should have links to different pathways
     const links = screen.getAllByRole('link');
-    const pathwayLinks = links.filter(link => 
+    const pathwayLinks = links.filter(link =>
       link.getAttribute('href')?.includes('/technical') ||
       link.getAttribute('href')?.includes('/business') ||
       link.getAttribute('href')?.includes('/integrated')
     );
-    
+
     expect(pathwayLinks.length).toBeGreaterThan(0);
   });
 });

@@ -1,5 +1,8 @@
-import React, { useEffect, useRef, useCallback, memo } from 'react';
+import React, { useEffect, useRef, useCallback, memo, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
+import useAnimationPreference from '../hooks/useAnimationPreference';
+import useIsTouchDevice from '../hooks/useIsTouchDevice';
+import useIsReactSnap from '../hooks/useIsReactSnap';
 
 /**
  * CustomCursor - Premium custom cursor with smooth following and hover effects
@@ -21,22 +24,12 @@ const CustomCursor = memo(() => {
     const cursorXSpring = useSpring(cursorX, springConfig);
     const cursorYSpring = useSpring(cursorY, springConfig);
 
-    // SSR-safe: Initialize as disabled, detect client capabilities after hydration
-    const [clientCapabilities, setClientCapabilities] = React.useState({
-        isTouchDevice: true, // Default to true to avoid flash
-        prefersReducedMotion: false,
-        isReactSnap: false,
-    });
+    // SSR-safe: Check capabilities
+    const { shouldAnimate } = useAnimationPreference();
+    const isTouchDevice = useIsTouchDevice();
+    const isReactSnap = useIsReactSnap();
 
-    React.useEffect(() => {
-        setClientCapabilities({
-            isTouchDevice: 'ontouchstart' in window || navigator.maxTouchPoints > 0,
-            prefersReducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-            isReactSnap: navigator.userAgent?.includes('ReactSnap') ?? false,
-        });
-    }, []);
-
-    const { isTouchDevice, prefersReducedMotion, isReactSnap } = clientCapabilities;
+    // Event listeners are attached in useEffect below
 
     // Memoized event handlers for better performance
     const moveCursor = useCallback((e) => {
@@ -46,15 +39,19 @@ const CustomCursor = memo(() => {
         dotY.set(e.clientY - 4);
     }, [cursorX, cursorY, dotX, dotY]);
 
+    const isHoveringRef = useRef(false);
+
     const handleMouseEnter = useCallback(() => {
-        if (cursorRef.current) {
+        if (cursorRef.current && !isHoveringRef.current) {
+            isHoveringRef.current = true;
             cursorRef.current.style.transform = 'scale(1.5)';
             cursorRef.current.style.borderColor = 'rgba(20, 184, 166, 0.8)';
         }
     }, []);
 
     const handleMouseLeave = useCallback(() => {
-        if (cursorRef.current) {
+        if (cursorRef.current && isHoveringRef.current) {
+            isHoveringRef.current = false;
             cursorRef.current.style.transform = 'scale(1)';
             cursorRef.current.style.borderColor = 'rgba(20, 184, 166, 0.5)';
         }
@@ -62,36 +59,47 @@ const CustomCursor = memo(() => {
 
     useEffect(() => {
         // Don't show custom cursor on touch devices or if reduced motion preferred
-        if (isTouchDevice || prefersReducedMotion) return;
+        if (isTouchDevice || !shouldAnimate) return;
 
-        // Add event listeners
+        // Add move listener
         window.addEventListener('mousemove', moveCursor, { passive: true });
 
-        // Add hover effects to interactive elements
-        const interactiveElements = document.querySelectorAll(
-            'a, button, [role="button"], input, textarea, select, [data-cursor-hover]'
-        );
+        // Event delegation for hover effects
+        // Instead of attaching listeners to every element, listen on body and check target
+        const handleMouseOver = (e) => {
+            const target = e.target.closest('a, button, [role="button"], input, textarea, select, [data-cursor-hover]');
+            if (target) {
+                handleMouseEnter();
+            } else {
+                handleMouseLeave();
+            }
+        };
 
-        interactiveElements.forEach((el) => {
-            el.addEventListener('mouseenter', handleMouseEnter);
-            el.addEventListener('mouseleave', handleMouseLeave);
-        });
+        const handleMouseOut = (e) => {
+            // Check if we moved to a non-interactive element or left the window
+            if (!e.relatedTarget || !e.relatedTarget.closest('a, button, [role="button"], input, textarea, select, [data-cursor-hover]')) {
+                handleMouseLeave();
+            }
+        };
+
+        document.body.addEventListener('mouseover', handleMouseOver, { passive: true });
+        document.body.addEventListener('mouseout', handleMouseOut, { passive: true });
+
 
         // Hide default cursor
         document.body.style.cursor = 'none';
 
         return () => {
             window.removeEventListener('mousemove', moveCursor);
-            interactiveElements.forEach((el) => {
-                el.removeEventListener('mouseenter', handleMouseEnter);
-                el.removeEventListener('mouseleave', handleMouseLeave);
-            });
+            document.body.removeEventListener('mouseover', handleMouseOver);
+            document.body.removeEventListener('mouseout', handleMouseOut);
+            // Cleanup cursor style
             document.body.style.cursor = 'auto';
         };
-    }, [isTouchDevice, prefersReducedMotion, moveCursor, handleMouseEnter, handleMouseLeave]);
+    }, [isTouchDevice, shouldAnimate, moveCursor, handleMouseEnter, handleMouseLeave]);
 
     // Don't render on touch devices or if reduced motion preferred
-    if (isTouchDevice || prefersReducedMotion || isReactSnap) return null;
+    if (isTouchDevice || !shouldAnimate || isReactSnap) return null;
 
     return (
         <>

@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'motion/react';
+import useAnimationPreference from '../hooks/useAnimationPreference';
 
 /**
  * HorizontalScroll - Premium horizontal scroll section
@@ -14,12 +15,8 @@ const HorizontalScroll = ({
     const scrollRef = useRef(null);
     const [scrollWidth, setScrollWidth] = useState(0);
     const [containerWidth, setContainerWidth] = useState(0);
-    // SSR-safe: Check for reduced motion after hydration
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-    useEffect(() => {
-        setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }, []);
+    // Use centralized animation preference hook
+    const { shouldAnimate } = useAnimationPreference();
 
     useEffect(() => {
         if (!scrollRef.current || !containerRef.current) return;
@@ -30,6 +27,18 @@ const HorizontalScroll = ({
         };
 
         updateDimensions();
+
+        // Use ResizeObserver for more robust dimension tracking
+        // (handles layout shifts, font loads, etc. that window resize misses)
+        if (typeof ResizeObserver !== 'undefined') {
+            const observer = new ResizeObserver(updateDimensions);
+            observer.observe(containerRef.current);
+            // Also observe scroll content for width changes
+            observer.observe(scrollRef.current);
+            return () => observer.disconnect();
+        }
+
+        // Fallback for older browsers
         window.addEventListener('resize', updateDimensions);
         return () => window.removeEventListener('resize', updateDimensions);
     }, []);
@@ -40,37 +49,47 @@ const HorizontalScroll = ({
     const smoothScroll = useSpring(scrollY, springConfig);
 
     // Transform scroll progress to horizontal movement
+    const travel = Math.max(0, scrollWidth - containerWidth);
     const x = useTransform(
         smoothScroll,
         [0, 1],
-        [0, -(scrollWidth - containerWidth)]
+        [0, -travel]
     );
 
     useEffect(() => {
-        if (prefersReducedMotion || !containerRef.current) return;
+        if (!shouldAnimate || !containerRef.current) return;
 
+        let rafId;
         const handleScroll = () => {
-            const container = containerRef.current;
-            if (!container) return;
+            if (rafId) return;
 
-            const rect = container.getBoundingClientRect();
-            const viewportHeight = window.innerHeight;
+            rafId = requestAnimationFrame(() => {
+                const container = containerRef.current;
+                if (!container) return;
 
-            // Calculate scroll progress (0 to 1)
-            const start = rect.top - viewportHeight;
-            const end = rect.bottom;
-            const total = end - start;
-            const current = -start;
-            const progress = Math.max(0, Math.min(1, current / total));
+                const rect = container.getBoundingClientRect();
+                const viewportHeight = window.innerHeight;
 
-            scrollY.set(progress * speed);
+                // Calculate scroll progress (0 to 1)
+                const start = rect.top - viewportHeight;
+                const end = rect.bottom;
+                const total = end - start;
+                const current = -start;
+                const progress = Math.max(0, Math.min(1, current / total));
+
+                scrollY.set(progress * speed);
+                rafId = null;
+            });
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [scrollY, speed, prefersReducedMotion]);
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            if (rafId) cancelAnimationFrame(rafId);
+        };
+    }, [scrollY, speed, shouldAnimate]);
 
-    if (prefersReducedMotion) {
+    if (!shouldAnimate) {
         // Fallback: regular horizontal scroll
         return (
             <div
@@ -85,18 +104,30 @@ const HorizontalScroll = ({
     }
 
     return (
-        <div
-            ref={containerRef}
-            className={`horizontal-scroll-container sticky top-0 h-screen overflow-hidden ${className}`}
-        >
-            <motion.div
-                ref={scrollRef}
-                className="horizontal-scroll-track flex h-full items-center"
-                style={{ x }}
+        <>
+            <a href="#after-horizontal-scroll" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white focus:text-teal-700">
+                Skip horizontal section
+            </a>
+            <div
+                ref={containerRef}
+                className={`horizontal-scroll-container sticky top-0 h-screen overflow-hidden ${className}`}
+                role="region"
+                aria-label="Horizontal Scroll Section"
             >
-                {children}
-            </motion.div>
-        </div>
+                <motion.div
+                    ref={scrollRef}
+                    className="horizontal-scroll-track flex h-full items-center"
+                    style={{ x }}
+                >
+                    {children}
+                </motion.div>
+            </div>
+            <div
+                id="after-horizontal-scroll"
+                tabIndex={-1}
+                className="outline-none"
+            />
+        </>
     );
 };
 
@@ -117,7 +148,7 @@ export const HorizontalScrollItem = ({
  * HorizontalScrollProgress - Progress indicator
  */
 export const HorizontalScrollProgress = ({ progress, className = '' }) => (
-    <div className={`horizontal-scroll-progress fixed bottom-8 left-1/2 -translate-x-1/2 z-50 ${className}`}>
+    <div className={`horizontal-scroll-progress fixed bottom-8 left-1/2 -translate-x-1/2 z-50 ${className}`} aria-live="polite" aria-atomic="true">
         <div className="w-48 h-1 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
             <motion.div
                 className="h-full bg-gradient-to-r from-teal-500 to-indigo-500 rounded-full"
@@ -127,4 +158,8 @@ export const HorizontalScrollProgress = ({ progress, className = '' }) => (
     </div>
 );
 
-export default HorizontalScroll;
+HorizontalScroll.displayName = 'HorizontalScroll';
+HorizontalScrollItem.displayName = 'HorizontalScrollItem';
+HorizontalScrollProgress.displayName = 'HorizontalScrollProgress';
+
+export default React.memo(HorizontalScroll);

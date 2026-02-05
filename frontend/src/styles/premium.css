@@ -326,31 +326,3 @@
     transform: translateX(-50%);
   }
 }
-
-/* ===== Reduced Motion ===== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    view-transition-name: none !important;
-  }
-
-  .scroll-reveal,
-  .scroll-scale,
-  .scroll-slide-left,
-  .scroll-slide-right {
-    opacity: 1;
-    transform: none;
-  }
-
-  .aurora-bg::before,
-  .blob,
-  .marquee-content {
-    animation: none;
-  }
-}

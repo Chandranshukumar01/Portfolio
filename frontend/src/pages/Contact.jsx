@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
+import emailjs from '@emailjs/browser';
 import { Mail, MapPin, Linkedin, Github, Send, CheckCircle, Calendar, Clock } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
@@ -7,6 +8,9 @@ import { Textarea } from '../components/ui/textarea';
 import { Label } from '../components/ui/label';
 import { Badge } from '../components/ui/badge';
 import { personalInfo } from '../data/mock';
+
+import { toast } from 'sonner';
+import env from '../config/env';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -19,21 +23,37 @@ const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (e) => {
+  const handleChange = useCallback((e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-  };
+  }, []);
+
+  const form = useRef();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission (mock)
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    setFormData({ name: '', email: '', company: '', subject: '', message: '' });
+
+    const { serviceId, templateId, publicKey } = env.emailJs;
+
+    if (!serviceId || !templateId || !publicKey) {
+      console.warn('EmailJS keys are missing. Check your .env file.');
+      toast.error('Contact form is currently disabled (configuration missing).');
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      await emailjs.sendForm(serviceId, templateId, form.current, publicKey);
+      setIsSubmitted(true);
+      toast.success('Message sent successfully!');
+      setFormData({ name: '', email: '', company: '', subject: '', message: '' });
+    } catch (error) {
+      console.error('EmailJS Error:', error);
+      toast.error('Failed to send message. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactMethods = [
@@ -108,19 +128,18 @@ const Contact = () => {
                   <div className="space-y-4">
                     {contactMethods.map(({ icon: Icon, label, value, href, color }) => (
                       <div key={label} className="flex items-start gap-4">
-                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                          color === 'teal' ? 'bg-teal-100 text-teal-700' :
+                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${color === 'teal' ? 'bg-teal-100 text-teal-700' :
                           color === 'blue' ? 'bg-blue-100 text-blue-700' :
-                          color === 'amber' ? 'bg-amber-100 text-amber-700' :
-                          'bg-slate-100 text-slate-700'
-                        }`}>
+                            color === 'amber' ? 'bg-amber-100 text-amber-700' :
+                              'bg-slate-100 text-slate-700'
+                          }`}>
                           <Icon className="w-5 h-5" />
                         </div>
                         <div>
                           <p className="text-sm font-medium text-slate-500">{label}</p>
                           {href ? (
-                            <a 
-                              href={href} 
+                            <a
+                              href={href}
                               target={href.startsWith('mailto') ? undefined : '_blank'}
                               rel="noopener noreferrer"
                               className="text-slate-900 hover:text-teal-600 transition-colors"
@@ -183,10 +202,10 @@ const Contact = () => {
                         <CheckCircle className="w-8 h-8 text-green-600" />
                       </div>
                       <h2 className="text-2xl font-bold text-slate-900 mb-2">Message Sent!</h2>
-                      <p className="text-slate-300 max-w-md mb-8">
+                      <p className="text-slate-600 dark:text-slate-300 max-w-md mb-8">
                         Thank you for reaching out. I&apos;ll get back to you within 24-48 hours.
                       </p>
-                      <Button 
+                      <Button
                         onClick={() => setIsSubmitted(false)}
                         variant="outline"
                       >
@@ -196,7 +215,7 @@ const Contact = () => {
                   ) : (
                     <>
                       <h2 className="text-xl font-bold text-slate-900 mb-6">Send a Message</h2>
-                      <form onSubmit={handleSubmit} className="space-y-6">
+                      <form ref={form} onSubmit={handleSubmit} className="space-y-6">
                         <div className="grid sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="name">Full Name *</Label>
@@ -265,8 +284,8 @@ const Contact = () => {
                           />
                         </div>
 
-                        <Button 
-                          type="submit" 
+                        <Button
+                          type="submit"
                           size="lg"
                           className="w-full sm:w-auto bg-teal-700 hover:bg-teal-800 text-white gap-2"
                           disabled={isSubmitting}
@@ -332,4 +351,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default React.memo(Contact);

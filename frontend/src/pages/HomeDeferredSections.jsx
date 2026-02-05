@@ -31,12 +31,13 @@ const HomeDeferredSections = () => {
 
             <Card className="overflow-hidden border-0 shadow-xl dark:bg-slate-800">
               <div className="grid lg:grid-cols-2">
-                <div className="relative h-64 lg:h-auto">
+                <div className="relative h-64 lg:h-auto overflow-hidden">
                   <OptimizedImage
                     src={featuredProject.image}
                     alt={featuredProject.name}
                     width={800}
                     height={600}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 </div>
@@ -46,7 +47,7 @@ const HomeDeferredSections = () => {
                     <Badge variant="outline" className="border-amber-500 text-amber-700 dark:text-amber-400">Business</Badge>
                   </div>
                   <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">{featuredProject.name}</h3>
-                  <p className="text-slate-300 dark:text-slate-300 mb-6">{featuredProject.integratorNarrative}</p>
+                  <p className="text-slate-600 dark:text-slate-300 mb-6">{featuredProject.integratorNarrative}</p>
 
                   <div className="flex flex-wrap gap-2 mb-6">
                     {featuredProject.techStack.slice(0, 5).map((tech) => (
@@ -80,7 +81,7 @@ const HomeDeferredSections = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
               Skills & Expertise
             </h2>
-            <p className="text-lg text-slate-300 dark:text-slate-300 max-w-2xl mx-auto">
+            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
               A unique combination of technical depth and business acumen
             </p>
           </div>
