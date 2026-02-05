@@ -11,14 +11,23 @@ interface Env {
  * Verifies Cloudflare Turnstile token and sends email via EmailJS (Server-side)
  * or forwards to a backend service.
  */
-export const POST = async ({ request, env }: { request: Request, env: any }) => {
+export const POST = async ({ request, locals }: { request: Request, locals: App.Locals }) => {
     try {
         const data = await request.json();
         const { token, ...formData } = data;
 
+        // Access Cloudflare runtime environment
+        const runtime = (locals as any).runtime;
+        const secretKey = runtime?.env?.TURNSTILE_SECRET_KEY || import.meta.env.TURNSTILE_SECRET_KEY;
+
+        if (!secretKey) {
+            console.error('TURNSTILE_SECRET_KEY is not configured');
+            return new Response(JSON.stringify({ error: 'Server misconfiguration' }), { status: 500 });
+        }
+
         // 1. Verify Cloudflare Turnstile Token
         const turnstileBody = new FormData();
-        turnstileBody.append('secret', import.meta.env.TURNSTILE_SECRET_KEY || env.TURNSTILE_SECRET_KEY);
+        turnstileBody.append('secret', secretKey);
         turnstileBody.append('response', token);
         turnstileBody.append('remoteip', request.headers.get('CF-Connecting-IP') || '');
 
