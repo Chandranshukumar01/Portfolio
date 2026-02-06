@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { Draggable } from 'gsap/draggable';
-import { InertiaPlugin } from 'gsap/InertiaPlugin';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GraduationCap, ArrowRight, Zap } from 'lucide-react';
 
-gsap.registerPlugin(Draggable, InertiaPlugin);
+// GSAP is client-only - lazy register plugins to avoid SSR issues
+let gsapCore = null;
+let Draggable = null;
+
 
 /**
  * EducationDial - The flagship interactive component of Phase 4.
@@ -22,31 +22,55 @@ const EducationDial = ({ education = [] }) => {
     const angleStep = 360 / Math.max(itemCount, 4); // Distribute or use fixed steps
 
     useEffect(() => {
-        if (!dialRef.current) return;
+        if (!dialRef.current || typeof window === 'undefined') return;
 
-        const draggable = Draggable.create(dialRef.current, {
-            type: "rotation",
-            inertia: true,
-            snap: (value) => {
-                const snapped = Math.round(value / angleStep) * angleStep;
-                return snapped;
-            },
-            onDrag: function () {
-                updateActiveIndex(this.rotation);
-            },
-            onThrowUpdate: function () {
-                updateActiveIndex(this.rotation);
-            },
-            onThrowComplete: function () {
-                // Trigger haptics on snap completion
-                triggerHaptic();
+        let draggableInstance = null;
+
+        // Dynamic import GSAP on client only to avoid SSR bundling issues
+        const initDraggable = async () => {
+            try {
+                const gsapModule = await import('gsap');
+                gsapCore = gsapModule.gsap;
+
+                // Use dynamic import for Draggable - note the capitalized path
+                const draggableModule = await import('gsap/Draggable');
+                Draggable = draggableModule.Draggable;
+
+                // Register the plugin
+                gsapCore.registerPlugin(Draggable);
+
+                // Create draggable instance
+                const instances = Draggable.create(dialRef.current, {
+                    type: "rotation",
+                    inertia: true,
+                    snap: (value) => {
+                        const snapped = Math.round(value / angleStep) * angleStep;
+                        return snapped;
+                    },
+                    onDrag: function () {
+                        updateActiveIndex(this.rotation);
+                    },
+                    onThrowUpdate: function () {
+                        updateActiveIndex(this.rotation);
+                    },
+                    onThrowComplete: function () {
+                        // Trigger haptics on snap completion
+                        triggerHaptic();
+                    }
+                });
+                draggableInstance = instances[0];
+            } catch (err) {
+                console.warn('GSAP Draggable failed to load:', err);
             }
-        });
+        };
+
+        initDraggable();
 
         return () => {
-            if (draggable[0]) draggable[0].kill();
+            if (draggableInstance) draggableInstance.kill();
         };
     }, [angleStep]);
+
 
     const updateActiveIndex = (rot) => {
         // Normalize rotation to positive 0-360
