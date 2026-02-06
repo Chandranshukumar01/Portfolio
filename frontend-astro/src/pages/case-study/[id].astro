@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import CaseStudyContent from '../../components/CaseStudyContent';
 import { projects } from '../../data/mock';
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   return projects.map((project) => ({
     params: { id: project.id.toString() },
