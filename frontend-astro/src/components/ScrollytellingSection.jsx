@@ -6,8 +6,10 @@ import { Badge } from './ui/badge';
 import useAnimationPreference from '../hooks/useAnimationPreference';
 import RationaleBlock from './RationaleBlock';
 
-// Register GSAP plugins
-gsap.registerPlugin(ScrollTrigger);
+// Register GSAP plugins (Client-side only)
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
 
 /**
  * ScrollytellingSection - Immersive scroll-driven narrative for project deep dives
