@@ -28,12 +28,12 @@ Use the following settings for the Astro build:
 
 You MUST set these variables in **Settings > Environment variables** for the contact form and analytics to work.
 
-| Variable Name | Description | Example / Note |
+| Variable Name | Where to FIND it | Where to SAVE it (Cloudflare) |
 | :--- | :--- | :--- |
-| `PUBLIC_EMAILJS_SERVICE_ID` | EmailJS Service ID | `service_xxxx` |
-| `PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS Template ID | `template_xxxx` |
-| `PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS Public Key | `public_key_xxxx` |
-| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile Secret | `0x4AAAA...` (Secret Key) |
+| `PUBLIC_EMAILJS_SERVICE_ID` | EmailJS > **Email Services** | Settings > Environment variables |
+| `PUBLIC_EMAILJS_TEMPLATE_ID` | EmailJS > **Email Templates** > Settings | Settings > Environment variables |
+| `PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS > **Account** > API Keys | Settings > Environment variables |
+| `TURNSTILE_SECRET_KEY` | Cloudflare > **Turnstile** > [Site Name] > **Secret Key** | Settings > Environment variables |
 
 > **Note**: The frontend `ContactForm.jsx` uses a dummy site key (`0x4AAAAAAAxgr0lX9q00405k`) for development. 
 > Update `src/components/ContactForm.jsx` with your **Production Site Key** before deploying if you want to use a real CAPTCHA.

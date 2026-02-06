@@ -1,6 +1,25 @@
 // Mock Data for CSE+MBA Portfolio - Edit these values to personalize
 
-export const personalInfo = {
+export interface Bios {
+  technologist: string;
+  strategist: string;
+  integrator: string;
+}
+
+export interface PersonalInfo {
+  name: string;
+  title: string;
+  tagline: string;
+  email: string;
+  linkedin: string;
+  github: string;
+  phone: string;
+  location: string;
+  photo: string;
+  bios: Bios;
+}
+
+export const personalInfo: PersonalInfo = {
   name: "Chandranshu Kumar",
   title: "CSE + MBA Graduate",
   tagline: "Bridging Technology & Business Strategy",
@@ -11,7 +30,7 @@ export const personalInfo = {
   location: "Patna, Bihar",
   photo: "/images/profile.jpg",
 
-  // Three bio variants (using Objective for now, varied slightly for context)
+  // Three bio variants
   bios: {
     technologist: "A Computer Science Engineering graduate seeking to apply technical background in emerging technologies to contribute to innovation and strategic decision making in fintech.",
     strategist: "MBA graduate (2023-2025) with a goal to obtain an entry-level position in tech-driven financial services, leveraging business analytics and strategic insights.",
@@ -19,7 +38,45 @@ export const personalInfo = {
   }
 };
 
-export const projects = [
+export interface Metrics {
+  performance?: string;
+  accessibility?: string;
+  uptime?: string;
+  interactions?: string;
+  volume?: string;
+  latency?: string;
+  accuracy?: string;
+  savings?: string;
+  retention?: string;
+  adoption?: string;
+}
+
+export interface Links {
+  github: string;
+  demo?: string;
+}
+
+export interface Project {
+  id: number;
+  name: string;
+  type: 'technical' | 'hybrid' | 'business'; // Enforcing union type
+  featured: boolean;
+  shortDescription: string;
+  problem: string;
+  solution: string;
+  outcome: string;
+  role: string;
+  technicalActions: string[];
+  businessImpact: string[];
+  integratorNarrative: string;
+  techStack: string[];
+  businessFrameworks: string[];
+  metrics: Metrics;
+  links: Links;
+  image: string;
+}
+
+export const projects: Project[] = [
   {
     id: 0, // Unique ID for the portfolio itself
     name: "Interactive Developer Portfolio",
@@ -122,7 +179,32 @@ export const projects = [
   }
 ];
 
-export const skills = {
+export interface TechnicalSkills {
+  programming: string[];
+  frameworks: string[];
+  databases: string[];
+  cloud: string[];
+  tools: string[];
+}
+
+export interface BusinessSkills {
+  analysis: string[];
+  strategy: string[];
+  frameworks: string[];
+  communication: string[];
+}
+
+export interface SkillSet {
+  technical: TechnicalSkills;
+  business: BusinessSkills;
+  tools: {
+    systems: string[];
+    productivity: string[];
+    analytics: string[];
+  }
+}
+
+export const skills: SkillSet = {
   technical: {
     programming: ["JavaScript", "React", "Node.js", "Python", "SQL"],
     frameworks: ["Framer Motion", "TailwindCSS", "Express", "FastAPI"],
@@ -143,10 +225,19 @@ export const skills = {
   }
 };
 
-export const testimonials = [
+export interface Testimonial {
+  id: number;
+  quote: string;
+  author: string;
+  title: string;
+  organization: string;
+  image: string;
+}
+
+export const testimonials: Testimonial[] = [
   {
     id: 1,
-    quote: "Alex demonstrates a rare ability to translate complex technical concepts into actionable business insights. Their work on the churn prediction project showed exceptional analytical rigor combined with strategic thinking.",
+    quote: "Chandranshu demonstrates a rare ability to translate complex technical concepts into actionable business insights. Their work on the churn prediction project showed exceptional analytical rigor combined with strategic thinking.",
     author: "Dr. Sarah Chen",
     title: "Professor of Computer Science",
     organization: "Stanford University",
@@ -154,7 +245,7 @@ export const testimonials = [
   },
   {
     id: 2,
-    quote: "One of the strongest analytical minds I've mentored. Alex's ability to build financial models while understanding the technical feasibility of solutions made them invaluable in our consulting projects.",
+    quote: "One of the strongest analytical minds I've mentored. Chandranshu's ability to build financial models while understanding the technical feasibility of solutions made them invaluable in our consulting projects.",
     author: "Michael Torres",
     title: "Adjunct Professor, Strategy",
     organization: "Kellogg School of Management",
@@ -162,7 +253,7 @@ export const testimonials = [
   },
   {
     id: 3,
-    quote: "Alex led our case competition team to a winning position by combining data-driven analysis with compelling storytelling. A true hybrid thinker who bridges the gap between engineering and business.",
+    quote: "Chandranshu led our case competition team to a winning position by combining data-driven analysis with compelling storytelling. A true hybrid thinker who bridges the gap between engineering and business.",
     author: "Jennifer Park",
     title: "Case Competition Coach",
     organization: "MBA Program",
@@ -170,7 +261,14 @@ export const testimonials = [
   }
 ];
 
-export const education = [
+export interface EducationItem {
+  degree: string;
+  school: string;
+  year: string;
+  highlights: string[];
+}
+
+export const education: EducationItem[] = [
   {
     degree: "Master of Business Administration (MBA)",
     school: "Chandigarh University, Gharuan",
@@ -197,7 +295,14 @@ export const education = [
   }
 ];
 
-export const experience = [
+export interface ExperienceItem {
+  title: string;
+  company: string;
+  period: string;
+  description: string;
+}
+
+export const experience: ExperienceItem[] = [
   {
     title: "HR Intern",
     company: "East Central Railway (ECR)",
@@ -206,7 +311,20 @@ export const experience = [
   }
 ];
 
-export const pathwayDescriptions = {
+export interface PathwayContent {
+  title: string;
+  subtitle: string;
+  description: string;
+  cta: string;
+}
+
+export interface PathwayDescriptions {
+  technical: PathwayContent;
+  business: PathwayContent;
+  integrated: PathwayContent;
+}
+
+export const pathwayDescriptions: PathwayDescriptions = {
   technical: {
     title: "Technical Portfolio",
     subtitle: "Software Engineering & Data Science",

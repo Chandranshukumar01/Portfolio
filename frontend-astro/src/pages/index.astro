@@ -6,6 +6,8 @@ import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import OptimizedImage from '../components/OptimizedImage';
+import ReactErrorBoundary from '../components/ReactErrorBoundary';
+import Testimonials from '../components/Testimonials';
 import { Code2, Briefcase, Layers, ChevronRight, ArrowRight, Quote, Download } from 'lucide-react';
 import { personalInfo, pathwayDescriptions, projects, skills, testimonials } from '../data/mock';
 
@@ -85,10 +87,12 @@ const getColorClasses = (color: string) => {
 };
 ---
 
-<Layout title={`${personalInfo.name} | Portfoliio`}>
+<Layout title={`${personalInfo.name} | Portfolio`}>
 	<main>
 		{/* Hero Section */}
-		<KineticHero client:load />
+		<ReactErrorBoundary client:load>
+			<KineticHero client:load />
+		</ReactErrorBoundary>
 
 		{/* Tech Marquee */}
 		<div class="py-4 bg-slate-50 dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800 overflow-hidden">
@@ -273,33 +277,8 @@ const getColorClasses = (color: string) => {
 					</p>
 				</div>
 
-				<div class="grid md:grid-cols-3 gap-6">
-					{testimonials.map((testimonial) => (
-						<Card class="bg-slate-800 border-slate-700">
-							<CardContent class="p-6">
-								<Quote class="w-8 h-8 text-teal-500 mb-4" />
-								<p class="text-slate-300 text-sm mb-6 leading-relaxed">
-									&ldquo;{testimonial.quote}&rdquo;
-								</p>
-								<div class="flex items-center gap-3">
-									<div class="w-12 h-12 rounded-full overflow-hidden">
-										<OptimizedImage
-											src={testimonial.image}
-											alt={testimonial.author}
-											width={48}
-											height={48}
-											client:visible
-											className="w-full h-full object-cover"
-										/>
-									</div>
-									<div>
-										<p class="font-semibold text-white">{testimonial.author}</p>
-										<p class="text-sm text-slate-400">{testimonial.title}</p>
-									</div>
-								</div>
-							</CardContent>
-						</Card>
-					))}
+				<div className="mt-8">
+					<Testimonials client:visible />
 				</div>
 			</div>
 		</section>

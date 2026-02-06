@@ -18,133 +18,29 @@ const KineticHero = () => {
   const [showAurora, setShowAurora] = useState(false);
 
   // Use centralized animation preference hook
-  const { shouldAnimate, isLighthouse } = useAnimationPreference();
+  const { shouldAnimate } = useAnimationPreference();
 
   // Use refs for animation state to avoid re-renders
   const requestRef = useRef(null);
   const mouseRef = useRef({ x: 50, y: 50 });
 
-  // Split text for letter animation
   const greeting = "Hi, I'm";
   const name = personalInfo.name.split(' ')[0];
 
-  // GSAP animations with LCP optimization
+  // Defer heavy interactivity (Aurora & Mouse Parallax) until idle
   useEffect(() => {
-    if (!shouldAnimate || isLighthouse) return;
+    if (!shouldAnimate) return;
 
-    let isCancelled = false;
-    let observer;
-    let idleId;
-
-    const startAnimations = async () => {
-      if (isCancelled) return;
-
-      const gsapModule = await import('gsap');
-      if (isCancelled) return;
-
-      const gsap = gsapModule.default;
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      tl.from('.hero-greeting .letter', {
-        y: 30,
-        stagger: 0.03,
-        duration: 0.8,
-      }, 0.1)
-        .from('.hero-name .letter', {
-          y: 35,
-          stagger: 0.05,
-          duration: 1,
-          ease: 'back.out(1.7)',
-        }, '-=0.4')
-        .from('.hero-tagline', {
-          y: 12,
-          duration: 0.6,
-        }, '-=0.3')
-        .from('.hero-buttons > *', {
-          y: 10,
-          stagger: 0.1,
-          duration: 0.4,
-        }, '-=0.2')
-        .from('.hero-social > *', {
-          scale: 0.98,
-          stagger: 0.1,
-          duration: 0.3,
-          ease: 'back.out(2)',
-        }, '-=0.2')
-        .from('.hero-floating-card', {
-          scale: 0.98,
-          duration: 0.5,
-          ease: 'back.out(2)',
-        }, '-=0.3');
-    };
-
-    const scheduleAnimations = () => {
-      if (isCancelled) return;
-      if (window.requestIdleCallback) {
-        idleId = window.requestIdleCallback(() => {
-          setTimeout(() => {
-            void startAnimations();
-          }, 100);
-        }, { timeout: 1000 });
-      } else {
-        setTimeout(() => {
-          void startAnimations();
-        }, 500);
-      }
-    };
-
-    if ('PerformanceObserver' in window) {
-      try {
-        observer = new PerformanceObserver((list) => {
-          const entries = list.getEntries();
-          const lastEntry = entries[entries.length - 1];
-          if (lastEntry && lastEntry.startTime) {
-            setTimeout(() => {
-              void startAnimations();
-            }, 50);
-            observer.disconnect();
-          }
-        });
-        observer.observe({ entryTypes: ['largest-contentful-paint'] });
-      } catch {
-        scheduleAnimations();
-      }
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => setShowAurora(true));
     } else {
-      scheduleAnimations();
+      setTimeout(() => setShowAurora(true), 2000);
     }
+  }, [shouldAnimate]);
 
-    return () => {
-      isCancelled = true;
-      if (observer) observer.disconnect();
-      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
-    };
-  }, [shouldAnimate, isLighthouse]);
-
+  // RAF-based mouse tracking (Only attaches AFTER load)
   useEffect(() => {
-    let started = false;
-    const start = () => {
-      if (started) return;
-      started = true;
-      setShowAurora(true);
-    };
-
-    if (typeof window === 'undefined') return;
-
-    const userEvents = ['mousedown', 'keydown', 'touchstart'];
-    userEvents.forEach((event) => {
-      window.addEventListener(event, start, { once: true, passive: true });
-    });
-
-    return () => {
-      userEvents.forEach((event) => {
-        window.removeEventListener(event, start);
-      });
-    };
-  }, []);
-
-  // RAF-based mouse tracking
-  useEffect(() => {
-    if (!shouldAnimate || !containerRef.current) return;
+    if (!shouldAnimate || !containerRef.current || !showAurora) return;
 
     const updatePosition = () => {
       const { x, y } = mouseRef.current;
@@ -194,14 +90,17 @@ const KineticHero = () => {
         cancelAnimationFrame(requestRef.current);
       }
     };
-  }, [shouldAnimate]);
+  }, [shouldAnimate, showAurora]);
 
-  const splitIntoLetters = (text, className = '') => {
+  const splitIntoLetters = (text, className = '', baseDelay = 0) => {
     return text.split('').map((letter, index) => (
       <span
         key={index}
-        className={`letter inline-block ${letter === ' ' ? 'w-3' : ''} ${className}`}
-        style={{ transformOrigin: 'bottom center' }}
+        className={`letter inline-block ${letter === ' ' ? 'w-3' : ''} ${className} animate-fly-up`}
+        style={{
+          transformOrigin: 'bottom center',
+          animationDelay: `${baseDelay + (index * 0.05)}s`
+        }}
       >
         {letter === ' ' ? '\u00A0' : letter}
       </span>
@@ -251,22 +150,22 @@ const KineticHero = () => {
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-tight overflow-hidden">
                 <span className="hero-greeting inline-block">
-                  {splitIntoLetters(greeting)}
+                  {splitIntoLetters(greeting, '', 0.1)}
                 </span>{' '}
                 <span className="hero-name inline-block text-teal-600 dark:text-teal-400">
-                  {splitIntoLetters(name)}
+                  {splitIntoLetters(name, '', 0.4)}
                 </span>
               </h1>
 
-              <p className="hero-tagline text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-medium">
+              <p className="hero-tagline text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-medium animate-fly-up delay-300">
                 {personalInfo.tagline}
               </p>
 
-              <p className="hero-bio text-lg text-slate-500 dark:text-slate-400 max-w-xl">
+              <p className="hero-bio text-lg text-slate-500 dark:text-slate-400 max-w-xl animate-fly-up delay-400">
                 {personalInfo.bios.integrator}
               </p>
 
-              <div className="hero-buttons flex flex-wrap gap-4 pt-4">
+              <div className="hero-buttons flex flex-wrap gap-4 pt-4 animate-fly-up delay-500">
                 <a href="/integrated">
                   <Button
                     size="lg"
@@ -286,7 +185,7 @@ const KineticHero = () => {
                 </Button>
               </div>
 
-              <div className="hero-social flex items-center gap-4 pt-4">
+              <div className="hero-social flex items-center gap-4 pt-4 animate-fly-up delay-600">
                 <a
                   href={personalInfo.github}
                   target="_blank"
@@ -308,12 +207,12 @@ const KineticHero = () => {
               </div>
             </div>
 
-            <div className="relative flex justify-center lg:justify-end order-1 lg:order-2">
+            <div className="relative flex justify-center lg:justify-end order-1 lg:order-2 animate-fly-up delay-200">
               <div
                 ref={imageContainerRef}
                 className="hero-image-container relative will-change-transform"
                 style={{
-                  transition: shouldAnimate ? 'transform 0.2s ease-out' : 'none'
+                  transition: shouldAnimate && showAurora ? 'transform 0.2s ease-out' : 'none'
                 }}
               >
                 <div className="w-60 h-60 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">

@@ -4,13 +4,23 @@ import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
+import sentry from '@sentry/astro';
+
+import { visualizer } from 'rollup-plugin-visualizer';
+
 // https://astro.build/config
 export default defineConfig({
   output: 'server',
   adapter: cloudflare(),
-  integrations: [react()],
+  integrations: [react(), sentry()],
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [
+      tailwindcss(),
+      visualizer({
+        emitFile: true,
+        filename: 'stats.html',
+      })
+    ]
   }
 });

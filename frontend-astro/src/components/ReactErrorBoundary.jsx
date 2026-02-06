@@ -25,7 +25,7 @@ class ReactErrorBoundary extends React.Component {
     }
 
     componentDidCatch(error, errorInfo) {
-        // Log error to console and error reporting service
+        // Log error to console always
         console.error('React Error Boundary caught an error:', error, errorInfo);
 
         this.setState({
@@ -33,8 +33,15 @@ class ReactErrorBoundary extends React.Component {
             errorInfo
         });
 
-        // In production, you would log this to an error reporting service
-        // Example: logErrorToService(error, errorInfo);
+        // In production, lazy load Sentry and report
+        if (import.meta.env.PROD && import.meta.env.PUBLIC_SENTRY_DSN) {
+            import('@sentry/react').then((Sentry) => {
+                Sentry.withScope((scope) => {
+                    scope.setExtras(errorInfo);
+                    Sentry.captureException(error);
+                });
+            }).catch(err => console.error('Failed to load Sentry:', err));
+        }
     }
 
     handleReset = () => {

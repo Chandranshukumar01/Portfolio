@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 
 /**
  * OptimizedImage Component
@@ -25,6 +25,14 @@ const OptimizedImage = ({
 }) => {
     const [isLoaded, setIsLoaded] = useState(priority);
     const [hasError, setHasError] = useState(false);
+    const imgRef = useRef(null);
+
+    // Fix for hydration mismatch with cached images
+    useEffect(() => {
+        if (imgRef.current && imgRef.current.complete) {
+            handleLoad();
+        }
+    }, []);
 
     // Generate srcset for responsive images
     const ensureUnsplashAutoFormat = (originalSrc) => {
@@ -136,6 +144,7 @@ const OptimizedImage = ({
                     alt={alt || 'Image'}
                     width={width}
                     height={height}
+                    ref={imgRef}
                     onLoad={handleLoad}
                     onError={handleError}
                     loading={priority ? 'eager' : 'lazy'}
