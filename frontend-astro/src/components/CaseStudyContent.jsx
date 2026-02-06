@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { ArrowLeft, ArrowRight, Github, ExternalLink, FileText, Users, Target, CheckCircle2, Lightbulb, TrendingUp, Code2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Github, ExternalLink, FileText, Users, Target, CheckCircle2, Lightbulb, TrendingUp, Code2, ShieldCheck } from 'lucide-react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Card, CardContent } from './ui/card';
