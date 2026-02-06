@@ -4,9 +4,10 @@ import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import BioTabs from '../components/BioTabs';
-import { Download, Github, Linkedin, Mail, MapPin, GraduationCap, Briefcase, Award, Code2, Target } from 'lucide-react';
-import { personalInfo, skills, education, experience, testimonials } from '../data/mock';
+import { Download, Github, Linkedin, Mail, MapPin, GraduationCap, Briefcase, Award, Code2, Target, Zap } from 'lucide-react';
+import { personalInfo, skills, education, experience } from '../data/mock';
 import OptimizedImage from '../components/OptimizedImage';
+import EducationContainer from '../components/EducationContainer';
 ---
 
 <Layout title="About Me | Chandranshu Kumar">
@@ -84,35 +85,7 @@ import OptimizedImage from '../components/OptimizedImage';
             </Card>
 
             {/* Education */}
-            <Card className="border-0 shadow-lg dark:bg-slate-900">
-              <CardContent className="p-6">
-                <div class="flex items-center gap-3 mb-6">
-                  <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center">
-                    <GraduationCap class="w-5 h-5 text-indigo-700 dark:text-indigo-400" />
-                  </div>
-                  <h3 class="text-xl font-bold text-slate-900 dark:text-white">Education</h3>
-                </div>
-                <div class="relative space-y-6 before:absolute before:left-2 before:top-2 before:bottom-0 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-800">
-                  {education.map((edu) => (
-                    <div class="relative pl-8">
-                      <div class="absolute left-0 top-1 w-4 h-4 rounded-full bg-white dark:bg-slate-900 border-4 border-indigo-500" />
-                      <div>
-                        <p class="font-semibold text-slate-900 dark:text-white">{edu.degree}</p>
-                        <p class="text-slate-600 dark:text-slate-400">{edu.school}</p>
-                        <p class="text-sm text-slate-500 mb-2">{edu.year}</p>
-                        <div class="flex flex-wrap gap-2">
-                          {edu.highlights.map((highlight) => (
-                            <Badge variant="secondary" className="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-xs">
-                              {highlight}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <EducationContainer education={education} client:load />
 
             {/* Experience */}
             <Card className="border-0 shadow-lg dark:bg-slate-900">
@@ -199,33 +172,58 @@ import OptimizedImage from '../components/OptimizedImage';
       </div>
     </section>
 
-    {/* Testimonials */}
-    <section class="py-16 bg-slate-900">
+    {/* Technical Deep Dives (Reasoning Evidence) */}
+    <section class="py-16 bg-slate-100/50 dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold text-white text-center mb-10">What Colleagues Say</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-          {testimonials.map((test) => (
-            <Card className="bg-slate-800 border-slate-700">
-              <CardContent className="p-6">
-                <p class="text-slate-300 text-sm mb-6 leading-relaxed italic">
-                  &ldquo;{test.quote}&rdquo;
-                </p>
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full overflow-hidden bg-slate-700">
-                    <img
-                      src={test.image}
-                      alt={test.author}
-                      class="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p class="font-semibold text-white text-sm">{test.author}</p>
-                    <p class="text-xs text-slate-400">{test.title}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-4">Technical Deep Dives</h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+            Instead of general testimonials, I provide specific examples of technical challenges where engineering judgment met real-world constraints.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          {/* Card 1: Hydration */}
+          <Card className="bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+            <CardContent className="p-6">
+              <div class="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center mb-6">
+                <Code2 class="w-6 h-6 text-teal-600 dark:text-teal-400" />
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Hydration Mastery</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Solved persistent React hydration mismatches in Astro by implementing strict `isMounted` checks and serializable data patterns, reducing initial layout shifts.
+              </p>
+              <Badge variant="outline" className="text-[10px] text-teal-600 border-teal-200 uppercase tracking-tighter">Technical Rigor</Badge>
+            </CardContent>
+          </Card>
+
+          {/* Card 2: Risk Engineering */}
+          <Card className="bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+            <CardContent className="p-6">
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center mb-6">
+                <Target class="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Risk Engineering</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Bridged algorithmic complexity with physical constraints in Algo-Trading, proving that 50ms of network latency creates more risk than sub-optimal strategy.
+              </p>
+              <Badge variant="outline" className="text-[10px] text-indigo-600 border-indigo-200 uppercase tracking-tighter">Business Alignment</Badge>
+            </CardContent>
+          </Card>
+
+          {/* Card 3: Performance Physics */}
+          <Card className="bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+            <CardContent className="p-6">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center mb-6">
+                <Zap class="w-6 h-6 text-amber-600 dark:text-amber-400" />
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Performance Physics</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Optimized 60fps GSAP interactions for low-end devices by offloading heavy math to worker-friendly patterns and deferring non-critical hydration.
+              </p>
+              <Badge variant="outline" className="text-[10px] text-amber-600 border-amber-200 uppercase tracking-tighter">User Experience</Badge>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
@@ -245,7 +243,7 @@ import OptimizedImage from '../components/OptimizedImage';
               Get in Touch
             </Button>
           </a>
-          <a href="/portfolio">
+          <a href="/integrated">
             <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
               View My Work
             </Button>

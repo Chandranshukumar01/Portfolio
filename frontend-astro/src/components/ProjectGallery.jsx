@@ -1,7 +1,5 @@
-import React, { useTransition, useDeferredValue, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import RoleFilter, { useRoleFilter } from './RoleFilter';
-import ProjectCard from './ProjectCard';
+import { useStore } from '@nanostores/react';
+import { $fastScanMode } from '../store/fastScanStore';
 
 /**
  * ProjectGallery - Generic island for displaying and filtering projects
@@ -16,6 +14,7 @@ const ProjectGallery = ({
     initialRole = 'all',
     showFilter = true
 }) => {
+    const isFastScan = useStore($fastScanMode);
     const { activeRole, setActiveRole, filterProjects } = useRoleFilter(initialRole);
     const [isPending, startTransition] = useTransition();
 
@@ -35,7 +34,7 @@ const ProjectGallery = ({
     return (
         <div className="space-y-10">
             {showFilter && (
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                <div className={`flex flex-col md:flex-row md:items-center justify-between gap-6 ${isFastScan ? 'mb-6' : 'mb-10'}`}>
                     <div>
                         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Featured Work</h2>
                         <p className="text-slate-500 dark:text-slate-400 mt-1">
@@ -59,22 +58,22 @@ const ProjectGallery = ({
             )}
 
             {/* Projects Grid/List */}
-            <div className={`space-y-12 transition-opacity duration-300 ${isPending ? 'opacity-50' : 'opacity-100'}`}>
+            <div className={`${isFastScan ? 'space-y-4' : 'space-y-12'} transition-opacity duration-300 ${isPending ? 'opacity-50' : 'opacity-100'}`}>
                 <AnimatePresence mode="popLayout">
                     {displayedProjects.map((project, index) => (
                         <motion.div
                             key={project.id}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={isFastScan ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            transition={{
+                            exit={isFastScan ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+                            transition={isFastScan ? { duration: 0 } : {
                                 duration: 0.4,
                                 delay: index * 0.1,
                                 ease: [0.22, 1, 0.36, 1]
                             }}
-                            layout
+                            layout={!isFastScan}
                         >
-                            <ProjectCard project={project} />
+                            <ProjectCard project={project} isCondensed={isFastScan} />
                         </motion.div>
                     ))}
                 </AnimatePresence>

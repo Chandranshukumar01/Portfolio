@@ -1,7 +1,18 @@
-import React from 'react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
+import { useStore } from '@nanostores/react';
+import { $fastScanMode } from '../store/fastScanStore';
 
 const BioTabs = ({ bios }) => {
+    const isFastScan = useStore($fastScanMode);
+
+    if (isFastScan) {
+        return (
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed italic border-l-4 border-teal-500 pl-4 bg-teal-50/30 dark:bg-teal-900/10 py-3 rounded-r-lg">
+                "{bios.integrator}"
+            </p>
+        );
+    }
+
     return (
         <Tabs defaultValue="integrator" className="w-full">
             <TabsList className="grid w-full grid-cols-3 mb-4 bg-slate-100 dark:bg-slate-800">

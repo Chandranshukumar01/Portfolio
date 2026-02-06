@@ -8,6 +8,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { projects } from '../data/mock';
+import TechBusinessBridge from './TechBusinessBridge';
+import RationaleBlock from './RationaleBlock';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
@@ -165,6 +167,46 @@ const CaseStudyContent = ({ project }) => {
                             </CardContent>
                         </Card>
                     </div>
+
+                    {/* Ambiguity & Assumptions - THE SENIOR SIGNAL */}
+                    {(project.ambiguity || project.assumptions) && (
+                        <div className="mt-12 grid md:grid-cols-3 gap-8">
+                            <div className="md:col-span-2 p-8 bg-amber-50/50 dark:bg-amber-900/10 border border-amber-100 dark:border-amber-900/30 rounded-2xl">
+                                <h4 className="text-sm font-bold text-amber-700 dark:text-amber-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                                    <ShieldCheck className="w-4 h-4" />
+                                    Ambiguity Handling
+                                </h4>
+                                <p className="text-slate-700 dark:text-slate-300 italic leading-relaxed">
+                                    "{project.ambiguity}"
+                                </p>
+                            </div>
+                            <div className="p-8 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl">
+                                <h4 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">
+                                    Strategic Assumptions
+                                </h4>
+                                <ul className="space-y-3">
+                                    {project.assumptions?.map((assumption, idx) => (
+                                        <li key={idx} className="text-xs text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                                            <span className="text-indigo-500 font-bold">•</span>
+                                            {assumption}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </section>
+
+            {/* Technical-Business Alignment (The Bridge) */}
+            <section className="case-section py-20 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-12">
+                        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Value Alignment</h2>
+                        <p className="text-slate-500 dark:text-slate-400">Mapping specific engineering achievements to strategic organizational outcomes.</p>
+                    </div>
+
+                    <TechBusinessBridge mappings={project.bridgeMappings} />
                 </div>
             </section>
 
@@ -182,7 +224,7 @@ const CaseStudyContent = ({ project }) => {
             {/* Tech Stack & Frameworks */}
             <section className="case-section py-20 bg-white dark:bg-slate-900">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid md:grid-cols-2 gap-12">
+                    <div className="grid md:grid-cols-2 gap-12">
                         <div>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
                                 <Code2 className="w-5 h-5 text-teal-500" />
@@ -251,7 +293,7 @@ const CaseStudyContent = ({ project }) => {
                                 </span>
                                 <h4 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400">{prevProject.name}</h4>
                             </a>
-                        ) : <div class="hidden sm:block" />}
+                        ) : <div className="hidden sm:block" />}
 
                         {nextProject ? (
                             <a href={`/case-study/${nextProject.id}`} className="group w-full sm:w-auto p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 hover:bg-teal-50 dark:hover:bg-teal-900/20 transition-all border border-transparent hover:border-teal-200 text-right">
@@ -261,7 +303,7 @@ const CaseStudyContent = ({ project }) => {
                                 </span>
                                 <h4 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400">{nextProject.name}</h4>
                             </a>
-                        ) : <div class="hidden sm:block" />}
+                        ) : <div className="hidden sm:block" />}
                     </div>
                 </div>
             </section>

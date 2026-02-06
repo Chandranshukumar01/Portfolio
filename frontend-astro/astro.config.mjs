@@ -15,6 +15,9 @@ export default defineConfig({
   integrations: [react(), sentry()],
 
   vite: {
+    ssr: {
+      noExternal: ['framer-motion', 'gsap', 'lucide-react']
+    },
     plugins: [
       tailwindcss(),
       visualizer({

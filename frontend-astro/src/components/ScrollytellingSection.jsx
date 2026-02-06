@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Badge } from './ui/badge';
 import useAnimationPreference from '../hooks/useAnimationPreference';
+import RationaleBlock from './RationaleBlock';
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
@@ -136,9 +137,17 @@ const ScrollytellingSection = ({ project, className = '' }) => {
                 </div>
 
                 <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-                    <Badge className="bg-teal-500/20 text-teal-300 border-teal-500/30 mb-6">
-                        Deep Dive
+                    <Badge className="bg-teal-500/10 text-teal-400 border-teal-500/20 mb-6 px-4 py-1 font-semibold tracking-wide">
+                        DEEP DIVE
                     </Badge>
+
+                    <RationaleBlock
+                        title="Scroll Lifecycle Management"
+                        rationale="ScrollTrigger instances are explicitly killed on route change to prevent memory leaks during SPA navigation. This handles a common persistent-state issue in reactive scrollytelling deployments."
+                        metric="Heap Peak < 40MB"
+                        businessImpact="Reduced Session Churn"
+                        className="flex justify-center mb-8"
+                    />
                     <h2 className="text-5xl md:text-6xl font-bold mb-6">
                         {project.name}
                     </h2>

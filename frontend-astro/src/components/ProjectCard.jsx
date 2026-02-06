@@ -18,8 +18,48 @@ const ProjectCard = memo(({
     project,
     index = 0,
     tiltAmount = 5,
-    spotlightColor = "rgba(20, 184, 166, 0.1)"
+    spotlightColor = "rgba(20, 184, 166, 0.1)",
+    isCondensed = false
 }) => {
+    // If condensed, disable heavy motion and simplify layout
+    if (isCondensed) {
+        return (
+            <Card className="overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500/50 transition-colors duration-200">
+                <CardContent className="p-4 flex items-center justify-between gap-4">
+                    <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-3 mb-1">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white truncate">
+                                {project.name}
+                            </h3>
+                            <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5 border-slate-200 dark:border-slate-700">
+                                {project.type}
+                            </Badge>
+                        </div>
+                        <p className="text-sm text-slate-600 dark:text-slate-400 truncate">
+                            {project.shortDescription}
+                        </p>
+                    </div>
+
+                    <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
+                        {project.techStack?.slice(0, 3).map(tech => (
+                            <span key={tech} className="text-[10px] font-medium text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
+                                {tech}
+                            </span>
+                        ))}
+                    </div>
+
+                    <a
+                        href={`/case-study/${project.id}`}
+                        className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-teal-600 dark:text-teal-400 transition-colors"
+                        aria-label="View Details"
+                    >
+                        <ArrowRight className="w-5 h-5" />
+                    </a>
+                </CardContent>
+            </Card>
+        );
+    }
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -143,10 +183,11 @@ const ProjectCard = memo(({
         </motion.div>
     );
 }, (prevProps, nextProps) => {
-    // Custom comparison: only re-render if project data changes
+    // Custom comparison: only re-render if project data or condensed state changes
     return prevProps.project.id === nextProps.project.id &&
         prevProps.project.name === nextProps.project.name &&
-        prevProps.index === nextProps.index;
+        prevProps.index === nextProps.index &&
+        prevProps.isCondensed === nextProps.isCondensed;
 });
 
 ProjectCard.displayName = 'ProjectCard';

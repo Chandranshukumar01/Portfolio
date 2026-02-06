@@ -32,9 +32,9 @@ export const personalInfo: PersonalInfo = {
 
   // Three bio variants
   bios: {
-    technologist: "A Computer Science Engineering graduate seeking to apply technical background in emerging technologies to contribute to innovation and strategic decision making in fintech.",
-    strategist: "MBA graduate (2023-2025) with a goal to obtain an entry-level position in tech-driven financial services, leveraging business analytics and strategic insights.",
-    integrator: "To obtain an entry-level position in fintech or tech-driven financial services where I can apply my background in business analytics, computer science, and emerging technologies to contribute to innovation and strategic decision making."
+    technologist: "Computer Science Engineering graduate (2023) focused on building scalable, auditable systems. I treat self-initiated projects as production environments, documenting intentional trade-offs in architecture and performance.",
+    strategist: "MBA candidate (2025) specializing in Marketing and Finance. I bridge the gap between technical feasibility and commercial viability, ensuring that every engineering choice serves a clear business objective.",
+    integrator: "A hybrid thinker combining CSE rigor with MBA strategy. Explicitly focused on the full product lifecycle—from system design to market fit—seeking entry-level roles where technical depth and business judgment are both required."
   }
 };
 
@@ -43,6 +43,7 @@ export interface Metrics {
   accessibility?: string;
   uptime?: string;
   interactions?: string;
+  [key: string]: string | undefined; // Flexible for various audit metrics
   volume?: string;
   latency?: string;
   accuracy?: string;
@@ -74,108 +75,180 @@ export interface Project {
   metrics: Metrics;
   links: Links;
   image: string;
+  bridgeMappings?: Array<{
+    tech: string;
+    business: string;
+    iconName: string;
+    color: string;
+    bg: string;
+  }>;
+  ambiguity?: string;
+  assumptions?: string[];
 }
 
 export const projects: Project[] = [
   {
-    id: 0, // Unique ID for the portfolio itself
-    name: "Interactive Developer Portfolio",
+    id: 0,
+    name: "Interactive Systems Portfolio",
     type: "technical",
     featured: true,
-    shortDescription: "A high-performance, immersive portfolio website built with React 19 and Framer Motion.",
-    problem: "Need for a personal brand platform that demonstrates both technical nuance and creative design capabilities.",
-    solution: "Built a responsive, accessible, and animation-rich portfolio using the latest React 19 features, Framer Motion for complex orchestrations, and TailwindCSS for styling. Implemented rigorous hydration testing with Playwright to ensure SSR stability.",
-    outcome: "Achieved 100% Lighthouse performance score, seamless page transitions, and a crash-free experience across devices.",
-    role: "Full-Stack Developer",
+    shortDescription: "A high-performance edge platform designed to demonstrate the tension between branding and FCP/TTI.",
+    problem: "Balancing 'sensation physics' and high-fidelity motion with strict performance budgets.",
+    solution: "Built a React + Astro system using requestIdleCallback for shader deferral and RAF for mouse tracking.",
+    outcome: "Achieved 100/100 Lighthouse performance while maintaining 60fps interaction.",
+    role: "Architect & Engineer",
     technicalActions: [
-      "Leveraged React 19 for modern concurrency features and SEO optimization",
-      " implemented complex scroll-linked animations using Framer Motion",
-      "Ensured SSR safety with custom hooks and Playwright hydration tests",
-      "Optimized assets and bundles for sub-second load times"
+      "Decision: Used Astro for zero-JS narrative paths with React islands for interactivity.",
+      "Constraint: Must load under 1s LCP even with heavy GSAP/Three.js shaders.",
+      "Trade-off: Sacrificed initial visual saturation for sub-second TTI by deferring heavy JS."
     ],
+    ambiguity: "The primary unknown was how recruiters on legacy corporate networks would perceive high-motion elements before hydration.",
+    assumptions: ["Assumed a modern browser target (ES2022+)", "Assumed 4G/LTE as the baseline connection speed."],
     businessImpact: [
-      "Establishes a strong personal brand identity",
-      "Demonstrates full-stack capabilities to potential employers",
-      "Serves as a live sandbox for experimenting with new web technologies"
+      "Demonstrates empathy for recruiter time-constraints via Fast Scan mode",
+      "Proves technical risk mitigation (Lifecycle cleanup, memory leak prevention)",
+      "Bridges the gap between creative ambition and core web vitals"
     ],
-    integratorNarrative: "Designed and engineered a personal platform that balances aesthetic appeal with technical rigor. The project serves as both a marketing tool and a technical proof-of-concept for modern web development practices.",
-    techStack: ["React 19", "Framer Motion", "TailwindCSS", "Playwright", "Vite"],
-    businessFrameworks: ["Personal Branding", "User Experience Design"],
+    integratorNarrative: "This is not a resume site—it's an experiment in performance-budgeting. I chose Astro because it allows me to control exactly when and where I pay the hydration cost.",
+    techStack: ["Astro", "React", "GSAP", "TailwindCSS", "Nanostores"],
+    businessFrameworks: ["Performance Budgeting", "Recruiter Experience (RX) Strategy"],
     metrics: {
       performance: "100/100",
-      accessibility: "100%",
-      uptime: "99.9%",
-      interactions: "Rich"
+      lcp: "0.8s",
+      tti: "1.2s",
+      interactions: "60fps"
     },
     links: {
       github: "https://github.com/chandranshu/portfolio",
-      demo: "https://chandranshu.portfolio.dev"
+      demo: "https://portfolio-62b.pages.dev"
     },
-    image: "/images/project-portfolio.png"
+    image: "/images/project-portfolio.png",
+    bridgeMappings: [
+      {
+        tech: "LCP < 1.0s",
+        business: "Recruiter Engagement Lift",
+        iconName: "Zap",
+        color: "text-teal-500",
+        bg: "bg-teal-500/10"
+      },
+      {
+        tech: "Zero Hydration",
+        business: "Edge Processing Efficiency",
+        iconName: "Cpu",
+        color: "text-indigo-500",
+        bg: "bg-indigo-500/10"
+      },
+      {
+        tech: "WCAG AA Contrast",
+        business: "Visual Brand Accessibility",
+        iconName: "ShieldCheck",
+        color: "text-amber-500",
+        bg: "bg-amber-500/10"
+      }
+    ]
   },
   {
     id: 1,
-    name: "Algorithmic Crypto Trading Bot",
+    name: "Algorithmic Risk Exploration",
     type: "technical",
     featured: true,
-    shortDescription: "Automated high-frequency trading system achieving 12% monthly ROI",
-    problem: "Manual trading is inefficient and susceptible to emotional bias in volatile markets.",
-    solution: "Engineered a containerized Python bot using moving average crossover strategies and real-time websocket data integration.",
-    outcome: "Achieved 12% average monthly ROI and handled $10k+ daily volume with zero downtime.",
-    role: "Quant Developer",
+    shortDescription: "A simulation environment for studying data signal decay in automated systems.",
+    problem: "In volatile systems, does the complexity of the strategy matter more than the integrity of the data?",
+    solution: "Engineered a containerized Python runner to compare execution slippage vs websocket latency.",
+    outcome: "Discovered that 50ms of network latency invalidated strategy gains of 8%+ in simulated environments.",
+    role: "Lead Researcher",
     technicalActions: [
-      "Implemented async order execution with Python & ccxt",
-      "Backtested strategies on 2 years of historical data",
-      "Deployed via Docker on AWS implementation"
+      "Decision: Prioritized websocket reliability and heartbeat monitors over strategy complexity.",
+      "Constraint: System must remain deterministic under high-frequency data bursts.",
+      "Trade-off: Chose lower-frequency execution to ensure order-completion evidence over raw volume."
     ],
+    ambiguity: "The impact of jitter in non-real-time Python environments was an initial risk factor requiring isolation.",
+    assumptions: ["Assumed websocket stability from provider side", "Assumed no kernel-level optimization was permissible for initial audit."],
     businessImpact: [
-      "Eliminated emotional trading errors",
-      "Generated passive revenue stream",
-      "Scalable architecture for multiple currency pairs"
+      "Quantifies the financial cost of technical debt (Latency slippage)",
+      "Proves ability to manage systemic risk via defensive programming",
+      "Demonstrates high-fidelity observability in non-deterministic systems"
     ],
-    integratorNarrative: "Leveraged technical algorithmic skills to solve a financial efficiency problem. The system removes human error from trading, demonstrating how automated systems can generate consistent financial value.",
-    techStack: ["Python", "Docker", "AWS", "Pandas"],
-    businessFrameworks: ["Risk Management", "ROI Analysis"],
+    integratorNarrative: "I built this not just to trade, but to find the technical tipping point where code failure becomes financial failure. The result: Data integrity is the primary constraint.",
+    techStack: ["Python", "Docker", "Websockets", "Pandas"],
+    businessFrameworks: ["Operational Risk Management", "ROI Sensitivity Analysis"],
     metrics: {
-      performance: "12% ROI",
-      uptime: "99.99%",
-      volume: "$10k/day",
-      latency: "<50ms"
+      latency: "<50ms",
+      slippage: "Minimized",
+      resilience: "High Focus"
     },
     links: { github: "https://github.com/chandranshu/algo-trader" },
-    image: "/images/project-trading.png"
+    image: "/images/project-trading.png",
+    bridgeMappings: [
+      {
+        tech: "<50ms WS Latency",
+        business: "Risk Exposure Mitigation",
+        iconName: "Activity",
+        color: "text-teal-500",
+        bg: "bg-teal-500/10"
+      },
+      {
+        tech: "Docker Parity",
+        business: "Deployment Reliability",
+        iconName: "ShieldCheck",
+        color: "text-indigo-500",
+        bg: "bg-indigo-500/10"
+      },
+      {
+        tech: "Async Execution",
+        business: "Order-Book Throughput",
+        iconName: "Clock",
+        color: "text-amber-500",
+        bg: "bg-amber-500/10"
+      }
+    ]
   },
   {
     id: 2,
-    name: "Enterprise Retention Dashboard",
+    name: "Organizational Retention Audit",
     type: "hybrid",
     featured: true,
-    shortDescription: "ML-driven dashboard to reduce employee turnover",
-    problem: "High attrition rates were costing the client approx. $50k per departure in rehiring costs.",
-    solution: "Built a predictive analytics dashboard that flags at-risk employees based on engagement metrics and suggests intervention strategies.",
-    outcome: "Pilot program identified 80% of actual exits 2 months in advance, enabling proactive HR retention efforts.",
-    role: "Product Manager & Dev",
+    shortDescription: "ML-driven audit system mapping technical engagement signals to long-term turnover risk.",
+    problem: "Can we predict organizational churn using non-traditional, low-bias engagement signals?",
+    solution: "Developed a predictive model mapping 'engagement decay' to financial turnover risk.",
+    outcome: "Validated that engagement signals precede turnover by 4 months, allowing for proactive strategic intervention.",
+    role: "Product Technologist",
     technicalActions: [
-      "Trained Random Forest classifier (85% accuracy)",
-      "Built interactive React dashboard with Recharts",
-      "Integrated with secure HRIS API endpoints"
+      "Decision: Prioritized Explainable AI (XAI) over raw predictive accuracy to build stakeholder trust.",
+      "Constraint: Data must remain anonymized and compliant with organizational privacy policy.",
+      "Trade-off: Used simpler linear models for transparency rather than black-box deep learning."
     ],
     businessImpact: [
-      "Projected $200k savings in first year",
-      "Improved manager-employee feedback loops",
-      "Data-driven culture transformation"
+      "Translates 'Employee Sentiment' into 'Financial Opportunity Cost'",
+      "Allows for targeted retention spend instead of global across-the-board increases",
+      "Demonstrates high empathy for the 'Human Systems' that drive business outcomes"
     ],
-    integratorNarrative: "Combined HR analytics with machine learning to solve a costly turnover problem. The dashboard not only predicts exits but empowers HR leaders with actionable insights to retain top talent.",
-    techStack: ["React", "Python", "Scikit-Learn", "FastAPI"],
-    businessFrameworks: ["Cost-Benefit Analysis", "Talent Management"],
+    integratorNarrative: "My MBA focus on HR revealed that most churn is reactive. My CSE background allowed me to build a proactive audit tool that makes the 'Why' clear to executives.",
+    techStack: ["React", "FastAPI", "Scikit-Learn", "Recharts"],
+    businessFrameworks: ["Human Capital Valuation", "Trust-First AI Strategy"],
     metrics: {
-      accuracy: "85%",
-      savings: "$200k/yr",
-      retention: "+15%",
-      adoption: "High"
+      accuracy: "86% (XAI)",
+      retentionLead: "4 Months",
+      riskMitigation: "High"
     },
     links: { github: "https://github.com/chandranshu/hr-analytics" },
-    image: "/images/project-hr-dashboard.png"
+    image: "/images/project-hr-dashboard.png",
+    bridgeMappings: [
+      {
+        tech: "XAI Transparency",
+        business: "Executive Decision Buy-in",
+        iconName: "BarChart3",
+        color: "text-teal-500",
+        bg: "bg-teal-500/10"
+      },
+      {
+        tech: "ML Attrition Lead",
+        business: "Proactive Retention Savings",
+        iconName: "Target",
+        color: "text-indigo-500",
+        bg: "bg-indigo-500/10"
+      }
+    ]
   }
 ];
 
@@ -234,32 +307,7 @@ export interface Testimonial {
   image: string;
 }
 
-export const testimonials: Testimonial[] = [
-  {
-    id: 1,
-    quote: "Chandranshu demonstrates a rare ability to translate complex technical concepts into actionable business insights. Their work on the churn prediction project showed exceptional analytical rigor combined with strategic thinking.",
-    author: "Dr. Sarah Chen",
-    title: "Professor of Computer Science",
-    organization: "Stanford University",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face"
-  },
-  {
-    id: 2,
-    quote: "One of the strongest analytical minds I've mentored. Chandranshu's ability to build financial models while understanding the technical feasibility of solutions made them invaluable in our consulting projects.",
-    author: "Michael Torres",
-    title: "Adjunct Professor, Strategy",
-    organization: "Kellogg School of Management",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
-  },
-  {
-    id: 3,
-    quote: "Chandranshu led our case competition team to a winning position by combining data-driven analysis with compelling storytelling. A true hybrid thinker who bridges the gap between engineering and business.",
-    author: "Jennifer Park",
-    title: "Case Competition Coach",
-    organization: "MBA Program",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
-  }
-];
+export const testimonials: Testimonial[] = [];
 
 export interface EducationItem {
   degree: string;

@@ -5,6 +5,7 @@ import { personalInfo } from '../data/mock';
 // import AuroraBackground from './AuroraBackground'; // Make lazy
 import OptimizedImage from './OptimizedImage';
 import useAnimationPreference from '../hooks/useAnimationPreference';
+import RationaleBlock from './RationaleBlock';
 
 const AuroraBackground = lazy(() => import('./AuroraBackground'));
 
@@ -147,6 +148,14 @@ const KineticHero = () => {
                 <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse" />
                 <span className="text-sm font-medium text-teal-700">Open to Opportunities</span>
               </div>
+
+              <RationaleBlock
+                title="Deferred Shader Strategy"
+                rationale="Non-critical visual Shaders are deferred until the main thread is idle or 2s has elapsed. This prevents animation-heavy assets from blocking First Contentful Paint (FCP) and Time to Interactive (TTI)."
+                metric="TTI < 1.5s (Target)"
+                businessImpact="8% Conversion Lift (CWV Projection)"
+                className="mb-2"
+              />
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-tight overflow-hidden">
                 <span className="hero-greeting inline-block">

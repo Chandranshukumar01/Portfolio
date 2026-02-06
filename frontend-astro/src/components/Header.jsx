@@ -1,8 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Menu, X, Code2, Briefcase, Layers } from 'lucide-react';
+import { Menu, X, Code2, Briefcase, Layers, Zap } from 'lucide-react';
+import { useStore } from '@nanostores/react';
+import { toast } from 'sonner';
+import { $fastScanMode } from '../store/fastScanStore';
 import { Button } from './ui/button';
 import { personalInfo } from '../data/mock';
 import ThemeToggle from './ThemeToggle';
+import FastScanToggle from './FastScanToggle';
+import RationaleBlock from './RationaleBlock';
 
 const isActive = (path) => {
     if (typeof window !== 'undefined') {
@@ -12,9 +17,21 @@ const isActive = (path) => {
 };
 
 const Header = () => {
+    const isFastScan = useStore($fastScanMode);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const menuRef = useRef(null);
     const toggleRef = useRef(null);
+
+    // Fast Scan Discovery Toast
+    useEffect(() => {
+        if (isFastScan) {
+            toast("Fast Scan Mode Active", {
+                description: "Optimizing for data-density & recruiter empathy. Rationale: Respecting high-volume review constraints.",
+                duration: 5000,
+                icon: <Zap className="w-4 h-4 text-amber-500" />,
+            });
+        }
+    }, [isFastScan]);
 
     const navLinks = [
         { path: '/', label: 'Home' },
@@ -103,6 +120,14 @@ const Header = () => {
 
                     {/* CTA Button & Theme Toggle */}
                     <div className="hidden md:flex items-center gap-3">
+                        <RationaleBlock
+                            title="Recruiter Empathy Strategy"
+                            rationale="The Fast Scan mode is a strategic feature designed to reduce cognitive load for high-volume reviewers. It prioritizes data-density and scannability over visual flair when time is the primary constraint."
+                            metric="Scan Time < 15s"
+                            businessImpact="Increased Interview Conversion"
+                            className="mr-2"
+                        />
+                        <FastScanToggle />
                         <ThemeToggle />
                         <a href="/contact">
                             <Button className="bg-teal-700 hover:bg-teal-800 text-white">
@@ -173,6 +198,13 @@ const Header = () => {
                                 Get in Touch
                             </Button>
                         </a>
+                        <div className="flex items-center justify-between px-4 py-2 mt-2 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
+                            <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Appearance</span>
+                            <div className="flex gap-2">
+                                <FastScanToggle />
+                                <ThemeToggle />
+                            </div>
+                        </div>
                     </nav>
                 </div>
             )}
