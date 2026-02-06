@@ -38,6 +38,7 @@ const Header = () => {
         { path: '/technical', label: 'Technical', icon: Code2 },
         { path: '/business', label: 'Business', icon: Briefcase },
         { path: '/integrated', label: 'Integrated', icon: Layers },
+        { path: '/systems', label: 'Systems', icon: Zap },
         { path: '/about', label: 'About' },
     ];
 
