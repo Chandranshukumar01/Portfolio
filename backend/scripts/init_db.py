@@ -6,7 +6,8 @@ Usage: python scripts/init_db.py
 import asyncio
 import logging
 import sys
-sys.path.insert(0, '..')
+from pathlib import Path
+sys.path.append(str(Path(__file__).parent.parent))
 
 from config import db
 

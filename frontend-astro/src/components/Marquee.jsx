@@ -143,4 +143,12 @@ TechMarquee.displayName = 'TechMarquee';
 LogoMarquee.displayName = 'LogoMarquee';
 TextMarquee.displayName = 'TextMarquee';
 
-export default React.memo(Marquee);
+import ErrorBoundary from './ErrorBoundary';
+
+const MarqueeWithBoundary = (props) => (
+    <ErrorBoundary>
+        <Marquee {...props} />
+    </ErrorBoundary>
+);
+
+export default React.memo(MarqueeWithBoundary);

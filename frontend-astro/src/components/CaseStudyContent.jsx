@@ -11,9 +11,6 @@ import { projects } from '../data/mock';
 import TechBusinessBridge from './TechBusinessBridge';
 import RationaleBlock from './RationaleBlock';
 
-if (typeof window !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-}
 
 const CaseStudyContent = ({ project }) => {
     const containerRef = useRef(null);
@@ -24,6 +21,7 @@ const CaseStudyContent = ({ project }) => {
     const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
 
     useGSAP(() => {
+        gsap.registerPlugin(ScrollTrigger);
         if (!containerRef.current) return;
 
         const sections = containerRef.current.querySelectorAll('.case-section');

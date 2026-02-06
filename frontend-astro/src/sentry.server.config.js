@@ -2,5 +2,5 @@ import * as Sentry from "@sentry/astro";
 
 Sentry.init({
     dsn: import.meta.env.PUBLIC_SENTRY_DSN,
-    tracesSampleRate: 1.0,
+    tracesSampleRate: import.meta.env.PROD ? 0.1 : 1.0,
 });

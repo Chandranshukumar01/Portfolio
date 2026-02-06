@@ -21,6 +21,9 @@ export default defineConfig({
         client: true,
         server: false,
       },
+      sourceMapsUploadOptions: {
+        enabled: !!process.env.SENTRY_AUTH_TOKEN,
+      },
     }),
   ],
 

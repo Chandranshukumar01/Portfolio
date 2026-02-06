@@ -23,11 +23,11 @@ export const personalInfo: PersonalInfo = {
   name: "Chandranshu Kumar",
   title: "CSE + MBA Graduate",
   tagline: "Bridging Technology & Business Strategy",
-  email: "Chandranshukumar01@gmail.com",
-  linkedin: "https://www.linkedin.com/in/chandranshu-kumar-4754a7200",
-  github: "https://github.com/chandranshu", // Placeholder
-  phone: "+91 7764898657",
-  location: "Patna, Bihar",
+  email: import.meta.env.PUBLIC_CONTACT_EMAIL || "contact@example.com",
+  linkedin: "https://linkedin.com/in/chandranshu-kumar",
+  github: "https://github.com/chandranshu", // Updated
+  phone: import.meta.env.PUBLIC_CONTACT_PHONE || "+91 (Placeholder)",
+  location: "Bangalore, India",
   photo: "/images/profile.jpg",
 
   // Three bio variants

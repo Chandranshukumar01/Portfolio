@@ -25,8 +25,10 @@ CORS_ORIGINS = os.environ.get('CORS_ORIGINS', 'http://localhost:3000').split(','
 # Set REDIS_URL in .env for production multi-worker deployments
 REDIS_URL = os.environ.get('REDIS_URL', None)
 
+from typing import Optional
+
 class Database:
-    client: AsyncIOMotorClient = None
+    client: Optional[AsyncIOMotorClient] = None
     db = None
 
     async def connect(self):

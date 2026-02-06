@@ -8,44 +8,49 @@
  * @see https://web.dev/articles/optimize-inp
  */
 
-import { unstable_scheduleCallback as scheduleCallback } from 'scheduler';
-
-// Priority constants (React scheduler internal values)
-// IdlePriority = 5, NormalPriority = 3 (from React source)
-const IdlePriority = 5;
-const NormalPriority = 3;
+// Priority levels for scheduling (lower = higher priority)
+const PRIORITY = {
+  IDLE: 'background',
+  NORMAL: 'user-visible'
+};
 
 /**
  * Schedules a heavy task with priority to avoid blocking the main thread
+ * Uses browser-native APIs with proper fallbacks
  * @param {Function} task - The task function to execute
  * @param {string} priority - Priority level ('idle' | 'normal')
  * @returns {Object} - Task handle for cancellation
  */
-export const scheduleHeavyTask = (task, priority = 'idle') => {
-  const priorityLevel = priority === 'normal' ? NormalPriority : IdlePriority;
-  
-  try {
-    return scheduleCallback(priorityLevel, task);
-  } catch (error) {
-    // Fallback for browsers without scheduler support
-    console.warn('[taskScheduler] Scheduler not available, using requestIdleCallback fallback', error);
-    if ('requestIdleCallback' in window) {
-      const id = requestIdleCallback(task, { timeout: 2000 });
-      return { cancel: () => cancelIdleCallback(id) };
-    }
-    // Last resort: setTimeout
-    const id = setTimeout(task, 0);
-    return { cancel: () => clearTimeout(id) };
+export const scheduleTask = (priority, callback) => {
+  // Check for native scheduler support
+  if ('scheduler' in globalThis && 'postTask' in globalThis.scheduler) {
+    const priorityLevel = priority === 'normal' ? PRIORITY.NORMAL : PRIORITY.IDLE;
+    const controller = new AbortController();
+    globalThis.scheduler.postTask(callback, {
+      priority: priorityLevel,
+      signal: controller.signal
+    });
+    return { cancel: () => controller.abort() };
   }
+
+  // Fallback: requestIdleCallback for idle priority
+  if (priority === 'idle' && 'requestIdleCallback' in globalThis) {
+    const id = requestIdleCallback(callback, { timeout: 2000 });
+    return { cancel: () => cancelIdleCallback(id) };
+  }
+
+  // Last resort: setTimeout
+  const id = setTimeout(callback, 0);
+  return { cancel: () => clearTimeout(id) };
 };
 
 /**
  * Cancels a scheduled task
- * @param {Object} taskHandle - Task handle returned from scheduleHeavyTask
+ * @param {Object} taskHandle - Task handle returned from scheduleTask
  */
 export const cancelScheduledTask = (taskHandle) => {
   if (!taskHandle) return;
-  
+
   if (typeof taskHandle.cancel === 'function') {
     taskHandle.cancel();
   } else if (typeof taskHandle === 'function') {
@@ -62,9 +67,9 @@ export const cancelScheduledTask = (taskHandle) => {
 export const yieldToBrowser = () => {
   return new Promise((resolve) => {
     // Use scheduler.postTask if available (Chrome 94+)
-    if ('scheduler' in window && 'postTask' in window.scheduler) {
-      window.scheduler.postTask(() => resolve(), { priority: 'user-blocking' });
-    } else if ('requestIdleCallback' in window) {
+    if ('scheduler' in globalThis && 'postTask' in globalThis.scheduler) {
+      globalThis.scheduler.postTask(() => resolve(), { priority: 'user-blocking' });
+    } else if ('requestIdleCallback' in globalThis) {
       requestIdleCallback(() => resolve(), { timeout: 2000 });
     } else {
       // Fallback: use setTimeout with 0 delay
@@ -83,21 +88,21 @@ export const yieldToBrowser = () => {
  */
 export const processInChunks = async (task, chunkSize, items, onProgress) => {
   const results = [];
-  
+
   for (let i = 0; i < items.length; i += chunkSize) {
     const chunk = items.slice(i, i + chunkSize);
     const chunkResults = await task(chunk);
     results.push(...chunkResults);
-    
+
     // Yield to browser between chunks
     await yieldToBrowser();
-    
+
     // Report progress if callback provided
     if (onProgress) {
       onProgress(i + chunk.length, items.length);
     }
   }
-  
+
   return results;
 };
 

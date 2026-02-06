@@ -6,9 +6,9 @@ Sentry.init({
         Sentry.browserTracingIntegration(),
         Sentry.replayIntegration(),
     ],
-    // Performance Monitoring
-    tracesSampleRate: 1.0, // Capture 100% of the transactions
-    // Session Replay
-    replaysSessionSampleRate: 0.1, // This sets the sample rate at 10%.
-    replaysOnErrorSampleRate: 1.0, // If you're not already sampling the entire session, change the sample rate to 100% when sampling sessions where errors occur.
+    // Performance Monitoring - reduce sampling in production
+    tracesSampleRate: import.meta.env.PROD ? 0.1 : 1.0,
+    // Session Replay - reduce sampling in production
+    replaysSessionSampleRate: import.meta.env.PROD ? 0.05 : 0.1,
+    replaysOnErrorSampleRate: 1.0, // Always capture sessions with errors
 });

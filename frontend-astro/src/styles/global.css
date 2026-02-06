@@ -16,15 +16,6 @@ code {
         source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
-/*
-@layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-...
-    }
-}
-*/
 
 @layer base {
     [data-debug-wrapper="true"] {
@@ -54,6 +45,7 @@ code {
     }
 
     [data-debug-wrapper="true"]>* {
+        border-style: inherit;
         margin-left: inherit;
         margin-right: inherit;
         margin-top: inherit;
@@ -69,17 +61,9 @@ code {
         border-right-width: inherit;
         border-top-width: inherit;
         border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
         border-left-color: inherit;
         border-right-color: inherit;
         border-top-color: inherit;
         border-bottom-color: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
     }
 }

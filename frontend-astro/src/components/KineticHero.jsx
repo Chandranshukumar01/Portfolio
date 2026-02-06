@@ -184,14 +184,16 @@ const KineticHero = () => {
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </a>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="gap-2 border-slate-300 hover:bg-slate-100 hover:border-slate-400 transition-all duration-300"
-                >
-                  <Download className="w-4 h-4" />
-                  Download Resume
-                </Button>
+                <a href="/resume.pdf" download>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="gap-2 border-slate-300 hover:bg-slate-100 hover:border-slate-400 transition-all duration-300"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download Resume
+                  </Button>
+                </a>
               </div>
 
               <div className="hero-social flex items-center gap-4 pt-4 animate-fly-up delay-600">

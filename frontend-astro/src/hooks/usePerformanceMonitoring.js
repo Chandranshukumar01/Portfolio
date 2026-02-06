@@ -1,5 +1,6 @@
 /**
- * Performance Monitoring Hook  * Tracks Core Web Vitals including INP (2026)
+ * Performance Monitoring Hook
+ * Tracks Core Web Vitals including INP (2026)
  * Monitors long tasks and reports performance metrics
  * 
  * @see https://web.dev/articles/vitals
@@ -29,8 +30,8 @@ const logMetric = (metric, sampleRate = 1) => {
 
   // Send to analytics with sampling (PostHog, GA4, etc.)
   // Only send a percentage of events to prevent spam
-  if (typeof posthog !== 'undefined' && Math.random() < sampleRate) {
-    posthog.capture('web_vital', {
+  if (typeof window !== 'undefined' && window.posthog && Math.random() < sampleRate) {
+    window.posthog.capture('web_vital', {
       metric_name: name,
       value,
       rating,
@@ -63,8 +64,8 @@ const monitorLongTasks = () => {
           );
 
           // Send to analytics with 10% sampling to prevent spam
-          if (typeof posthog !== 'undefined' && Math.random() < 0.1) {
-            posthog.capture('long_task', {
+          if (window.posthog && Math.random() < 0.1) {
+            window.posthog.capture('long_task', {
               duration: entry.duration,
               start_time: entry.startTime,
             });
@@ -92,13 +93,13 @@ const monitorLongTasks = () => {
 export const usePerformanceMonitoring = (options = {}) => {
   const {
     reportLongTasks = true,
-    logToConsole = process.env.NODE_ENV === 'development',
+    logToConsole = import.meta.env.DEV,
     enableInProduction = false,
   } = options;
 
   useEffect(() => {
     if (!logToConsole) return;
-    if (process.env.NODE_ENV === 'production' && !enableInProduction) return;
+    if (import.meta.env.PROD && !enableInProduction) return;
 
     let cancelled = false;
 
@@ -123,7 +124,7 @@ export const usePerformanceMonitoring = (options = {}) => {
         onTTFB(logMetric);
       })
       .catch((err) => {
-        if (process.env.NODE_ENV === 'development') {
+        if (import.meta.env.DEV) {
           console.error('[Performance Monitor] Failed to load web-vitals:', err);
         }
       });
@@ -139,7 +140,7 @@ export const usePerformanceMonitoring = (options = {}) => {
 
   useEffect(() => {
     if (!reportLongTasks) return;
-    if (process.env.NODE_ENV === 'production' && !enableInProduction) return;
+    if (import.meta.env.PROD && !enableInProduction) return;
 
     const cleanup = monitorLongTasks();
     return cleanup;

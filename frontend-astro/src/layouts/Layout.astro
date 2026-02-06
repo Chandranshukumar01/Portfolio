@@ -18,7 +18,7 @@ const { title } = Astro.props;
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Portfolio" />
+		<meta name="description" content="Software Engineer portfolio showcasing full-stack development, system design, and performance engineering projects." />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
@@ -26,9 +26,8 @@ const { title } = Astro.props;
 		<script is:inline>
 			// Theme Guard: Apply dark class immediately to prevent flash
 			(function() {
-				const theme = localStorage.getItem('theme-storage') 
-					? JSON.parse(localStorage.getItem('theme-storage')).state.theme 
-					: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				const theme = localStorage.getItem('portfolio-theme') 
+					|| (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 				
 				if (theme === 'dark') {
 					document.documentElement.classList.add('dark');
@@ -40,6 +39,9 @@ const { title } = Astro.props;
 		<ClientRouter />
 	</head>
 	<body class="bg-slate-50 dark:bg-slate-900 min-h-screen flex flex-col">
+		<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white focus:text-black">
+			Skip to content
+		</a>
 		<Header client:load />
 		<main id="main-content" class="flex-1">
 			<slot />
@@ -91,8 +93,6 @@ const { title } = Astro.props;
 				ScrollTrigger.getAll().forEach(trigger => trigger.kill());
 			}
 
-			// Initialize on first load
-			document.addEventListener('DOMContentLoaded', initLenis);
 
 			// Re-initialize after Astro page transitions
 			document.addEventListener('astro:page-load', () => {

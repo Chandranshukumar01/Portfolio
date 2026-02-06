@@ -9,12 +9,6 @@ import ThemeToggle from './ThemeToggle';
 import FastScanToggle from './FastScanToggle';
 import RationaleBlock from './RationaleBlock';
 
-const isActive = (path) => {
-    if (typeof window !== 'undefined') {
-        return window.location.pathname === path;
-    }
-    return false;
-};
 
 const Header = () => {
     const isFastScan = useStore($fastScanMode);
@@ -89,6 +83,14 @@ const Header = () => {
         document.addEventListener("keydown", handleKeyDown);
         return () => document.removeEventListener("keydown", handleKeyDown);
     }, [mobileMenuOpen]);
+
+    const [currentPath, setCurrentPath] = useState('');
+
+    useEffect(() => {
+        setCurrentPath(window.location.pathname);
+    }, []);
+
+    const isActive = (path) => currentPath === path;
 
     return (
         <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">

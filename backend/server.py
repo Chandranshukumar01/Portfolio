@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, APIRouter, Request
 from fastapi.responses import JSONResponse
 from starlette.middleware.cors import CORSMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
@@ -9,7 +10,7 @@ import logging
 import logging.config
 import os
 import json
-from config import db, CORS_ORIGINS
+from config import db, CORS_ORIGINS, REDIS_URL
 from routes import status
 
 # Configure logging with structured JSON format for production
@@ -42,16 +43,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Rate limiter for DoS protection
-# Uses Redis storage in production for multi-worker deployments
-from config import REDIS_URL
-
-if REDIS_URL:
-    limiter = Limiter(key_func=get_remote_address, storage_uri=REDIS_URL)
-    logger.info(f"Rate limiter configured with Redis storage")
-else:
-    limiter = Limiter(key_func=get_remote_address)
-    logger.info("Rate limiter configured with in-memory storage (use REDIS_URL for production)")
+from rate_limiter import limiter
 
 # Lifespan context manager (modern pattern replacing on_event)
 @asynccontextmanager
@@ -89,7 +81,6 @@ app.add_middleware(
 )
 
 # Security headers middleware (OWASP recommendations)
-from starlette.middleware.base import BaseHTTPMiddleware
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):

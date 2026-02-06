@@ -27,8 +27,23 @@ const AuroraBackground = ({
     const gradient2X = useTransform(smoothX, [0, 1], ['70%', '90%']);
     const gradient2Y = useTransform(smoothY, [0, 1], ['60%', '80%']);
 
+    // Check for reduced motion
+    // Check for reduced motion (Client-side only to prevent hydration mismatch)
+    const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
+
     useEffect(() => {
-        if (!interactive || !containerRef.current) return;
+        if (typeof window !== 'undefined') {
+            const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            setPrefersReducedMotion(mediaQuery.matches);
+
+            const handler = (e) => setPrefersReducedMotion(e.matches);
+            mediaQuery.addEventListener('change', handler);
+            return () => mediaQuery.removeEventListener('change', handler);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (!interactive || !containerRef.current || prefersReducedMotion) return;
 
         // Capture ref value to use in cleanup
         const container = containerRef.current;
@@ -45,7 +60,17 @@ const AuroraBackground = ({
         return () => {
             container.removeEventListener('mousemove', handleMouseMove);
         };
-    }, [interactive, mouseX, mouseY]);
+    }, [interactive, mouseX, mouseY, prefersReducedMotion]);
+
+    // Force strict static mode if reduced motion
+    if (prefersReducedMotion) {
+        return (
+            <div className={`aurora-container relative overflow-hidden ${className} bg-slate-900`}>
+                <div className="absolute inset-0 bg-gradient-to-br from-teal-900/20 to-indigo-900/20" />
+                <div className="relative z-10">{children}</div>
+            </div>
+        );
+    }
 
     // Intensity settings
     const intensityMap = {

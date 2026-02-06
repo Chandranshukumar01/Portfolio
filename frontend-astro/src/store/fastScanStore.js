@@ -1,4 +1,4 @@
-import { atom } from 'nanostores';
+import { atom, onMount } from 'nanostores';
 
 /**
  * fastScanMode store - Manages the 'High Density / No Animation' state.
@@ -14,13 +14,16 @@ export function toggleFastScan() {
 }
 
 // Client-side initialization for persistence
-if (typeof window !== 'undefined') {
+onMount($fastScanMode, () => {
+    if (typeof window === 'undefined') return;
+
     const saved = localStorage.getItem('portfolio-fast-scan');
     if (saved === 'true') {
         $fastScanMode.set(true);
     }
 
-    $fastScanMode.subscribe((value) => {
+    // Subscribe to changes
+    const unsubscribe = $fastScanMode.subscribe((value) => {
         localStorage.setItem('portfolio-fast-scan', String(value));
 
         // Apply class to document for global CSS overrides
@@ -33,4 +36,8 @@ if (typeof window !== 'undefined') {
             document.documentElement.style.setProperty('--reduced-motion', '0');
         }
     });
-}
+
+    return () => {
+        unsubscribe();
+    };
+});

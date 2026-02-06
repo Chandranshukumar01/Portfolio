@@ -1,0 +1,30 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: '**/package-lock.json'
+
+      - name: Install dependencies (Astro)
+        working-directory: frontend-astro
+        run: npm ci
+
+      - name: Lint Astro
+        working-directory: frontend-astro
+        # Checks .js, .jsx, .ts, .astro files
+        run: npx eslint . --ext .js,.jsx,.ts,.astro
+

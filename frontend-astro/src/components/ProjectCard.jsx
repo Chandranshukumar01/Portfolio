@@ -146,9 +146,9 @@ const ProjectCard = memo(({
 
                             {/* Actions */}
                             <div className="flex gap-3 mt-auto">
-                                {project.github && (
+                                {project.links?.github && (
                                     <a
-                                        href={project.github}
+                                        href={project.links.github}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
@@ -157,9 +157,9 @@ const ProjectCard = memo(({
                                         <span className="text-sm font-medium">Code</span>
                                     </a>
                                 )}
-                                {project.demo && (
+                                {project.links?.demo && (
                                     <a
-                                        href={project.demo}
+                                        href={project.links.demo}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
