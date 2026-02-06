@@ -12,7 +12,17 @@ import { visualizer } from 'rollup-plugin-visualizer';
 export default defineConfig({
   output: 'server',
   adapter: cloudflare(),
-  integrations: [react(), sentry()],
+  integrations: [
+    react(),
+    sentry({
+      // Disable server-side instrumentation for Cloudflare Workers compatibility
+      // @sentry/node uses Node.js built-ins that don't exist in Workers runtime
+      enabled: {
+        client: true,
+        server: false,
+      },
+    }),
+  ],
 
   vite: {
     ssr: {
