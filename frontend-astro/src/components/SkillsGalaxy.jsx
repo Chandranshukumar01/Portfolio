@@ -1,15 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { PCFSoftShadowMap } from 'three';
-import ParticleField from './ParticleField';
-import NebulaShader from './NebulaShader';
 import { usePerformanceGate } from '../hooks/usePerformanceGate';
 import FPSMonitor from './FPSMonitor';
 import useIsReactSnap from '../hooks/useIsReactSnap';
-import SkillsGalaxyScene from './skills-galaxy/SkillsGalaxyScene';
 import SkillsList from './skills-galaxy/SkillsList';
 
 import { TitleOverlay, Legend, SelectedSkillOverlay, RendererBadge, ControlsHint } from './skills-galaxy/Overlays';
+
+// Lazy load heavy 3D components
+const SkillsGalaxyScene = lazy(() => import('./skills-galaxy/SkillsGalaxyScene'));
+const ParticleField = lazy(() => import('./ParticleField'));
+const NebulaShader = lazy(() => import('./NebulaShader'));
 
 /**
  * SkillsGalaxy - Main component with Canvas wrapper
@@ -143,29 +145,31 @@ const SkillsGalaxy = ({ className = '' }) => {
                         <color attach="background" args={['#020617']} />
                         <fog attach="fog" args={['#020617', 10, 30]} />
 
-                        {/* Nebula Shader Background (performance-gated) */}
-                        {enableParticles && (
-                            <NebulaShader
-                                position={[0, 0, -5]}
-                                intensity={0.4}
-                                speed={0.5}
-                                color1="#14b8a6"
-                                color2="#6366f1"
-                            />
-                        )}
+                        <Suspense fallback={null}>
+                            {/* Nebula Shader Background (performance-gated) */}
+                            {enableParticles && (
+                                <NebulaShader
+                                    position={[0, 0, -5]}
+                                    intensity={0.4}
+                                    speed={0.5}
+                                    color1="#14b8a6"
+                                    color2="#6366f1"
+                                />
+                            )}
 
-                        {/* Advanced Particle Field (performance-gated) */}
-                        {enableParticles && (
-                            <ParticleField
-                                count={3000}
-                                color="#14b8a6"
-                                size={0.03}
-                                animated={true}
-                                speed={0.8}
-                            />
-                        )}
+                            {/* Advanced Particle Field (performance-gated) */}
+                            {enableParticles && (
+                                <ParticleField
+                                    count={3000}
+                                    color="#14b8a6"
+                                    size={0.03}
+                                    animated={true}
+                                    speed={0.8}
+                                />
+                            )}
 
-                        <SkillsGalaxyScene onSkillClick={handleSkillClick} onFPSUpdate={setFpsData} />
+                            <SkillsGalaxyScene onSkillClick={handleSkillClick} onFPSUpdate={setFpsData} />
+                        </Suspense>
                     </Canvas>
 
                     {/* FPS Monitor Overlay */}
@@ -177,5 +181,7 @@ const SkillsGalaxy = ({ className = '' }) => {
         </div>
     );
 };
+
+
 
 export default SkillsGalaxy;

@@ -66,4 +66,58 @@ code {
         border-top-color: inherit;
         border-bottom-color: inherit;
     }
+
+    /* Accessibility: High Contrast Mode */
+    @media (prefers-contrast: more) {
+        * {
+            --opacity: 1 !important;
+            text-shadow: none !important;
+        }
+
+        .text-slate-400,
+        .text-slate-500,
+        .text-slate-600 {
+            color: black !important;
+        }
+
+        .dark .text-slate-400,
+        .dark .text-slate-500,
+        .dark .text-slate-600 {
+            color: white !important;
+        }
+    }
+
+    /* Accessibility: Touch Targets (Mobile) */
+    @media (pointer: coarse) {
+
+        button,
+        a[role="button"],
+        input[type="submit"],
+        input[type="button"] {
+            min-height: 44px;
+            min-width: 44px;
+        }
+    }
+
+    /* Print Styles */
+    @media print {
+
+        header,
+        footer,
+        .aurora-container,
+        .particle-field,
+        button {
+            display: none !important;
+        }
+
+        body {
+            background: white !important;
+            color: black !important;
+        }
+
+        a {
+            text-decoration: underline;
+            color: black !important;
+        }
+    }
 }
