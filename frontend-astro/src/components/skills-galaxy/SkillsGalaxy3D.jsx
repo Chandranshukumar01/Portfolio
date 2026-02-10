@@ -3,12 +3,12 @@ import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 
 // Import 3D scene components
-import SkillsGalaxyScene from './SkillsGalaxyScene';
-import ParticleField from '../ParticleField';
-import NebulaShader from '../NebulaShader';
-import FPSMonitor from '../FPSMonitor';
+import SkillsGalaxyScene from './SkillsGalaxyScene.jsx';
+import ParticleField from '../ParticleField.jsx';
+import NebulaShader from '../NebulaShader.jsx';
+import FPSMonitor from '../FPSMonitor.jsx';
 
-import { TitleOverlay, Legend, SelectedSkillOverlay, RendererBadge, ControlsHint } from './Overlays';
+import { TitleOverlay, Legend, SelectedSkillOverlay, RendererBadge, ControlsHint } from './Overlays.jsx';
 
 /**
  * SkillsGalaxy3D - The 3D Canvas wrapper with all Three.js dependencies
