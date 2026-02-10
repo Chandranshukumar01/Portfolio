@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm';
 import { Badge } from '../components/ui/badge';
 import { Card, CardContent } from '../components/ui/card';
 import { Mail, MapPin, Linkedin, Github, Clock, Calendar } from 'lucide-react';
@@ -142,32 +143,12 @@ const opportunities = [
             </Card>
           </div>
 
-          {/* Contact CTA */}
+          {/* Contact Form */}
           <div class="lg:col-span-2">
             <Card className="border-0 shadow-lg dark:bg-slate-900">
-              <CardContent className="p-6 lg:p-8 text-center">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Let's Work Together</h3>
-                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-md mx-auto">
-                  I'm currently open to new opportunities in Business Analysis, Data Analytics, and Product Strategy roles.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a 
-                    href={`mailto:${personalInfo.email}`}
-                    class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-teal-700 hover:bg-teal-800 text-white font-medium rounded-lg transition-colors"
-                  >
-                    <Mail class="w-5 h-5" />
-                    Email Me Directly
-                  </a>
-                  <a 
-                    href={personalInfo.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-medium rounded-lg transition-colors"
-                  >
-                    <Linkedin class="w-5 h-5" />
-                    Connect on LinkedIn
-                  </a>
-                </div>
+              <CardContent className="p-6 lg:p-8">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Send a Message</h3>
+                <ContactForm client:load />
               </CardContent>
             </Card>
           </div>
