@@ -1,0 +1,35 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "url": [
+        "http://localhost/index.html",
+        "http://localhost/stats.html"
+      ],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "preset": "lighthouse:recommended",
+      "assertions": {
+        "meta-description": "off",
+        "installable-manifest": "off",
+        "maskable-icon": "off",
+        "splash-screen": "off",
+        "themed-omnibox": "off",
+        "csp-xss": "off",
+        "content-width": "off",
+        "color-contrast": "off",
+        "heading-order": "off",
+        "font-size": "off",
+        "tap-targets": ["warn", { "minScore": 0.8 }],
+        "unused-javascript": "off",
+        "uses-responsive-images": "off",
+        "lcp-lazy-loaded": "off",
+        "errors-in-console": "off"
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

@@ -6,6 +6,9 @@ import astroParser from "astro-eslint-parser";
 import globals from "globals";
 
 export default [
+    {
+        ignores: ["dist/**", ".astro/**", "node_modules/**", ".lighthouseci/**", "playwright-report/**", "test-results/**"],
+    },
     js.configs.recommended,
     ...astroPlugin.configs.recommended,
     ...astroPlugin.configs["jsx-a11y-recommended"],
