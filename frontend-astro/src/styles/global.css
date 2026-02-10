@@ -67,7 +67,7 @@ code {
         border-bottom-color: inherit;
     }
 
-    /* Accessibility: High Contrast Mode */
+    /* High contrast mode - ensure all text is readable */
     @media (prefers-contrast: more) {
         * {
             --opacity: 1 !important;
@@ -76,14 +76,28 @@ code {
 
         .text-slate-400,
         .text-slate-500,
-        .text-slate-600 {
+        .text-slate-600,
+        .text-muted,
+        .text-secondary {
             color: black !important;
         }
 
         .dark .text-slate-400,
         .dark .text-slate-500,
-        .dark .text-slate-600 {
+        .dark .text-slate-600,
+        .dark .text-muted,
+        .dark .text-secondary {
             color: white !important;
+        }
+        
+        /* Ensure links are visible */
+        a {
+            color: #0066cc !important;
+            text-decoration: underline !important;
+        }
+        
+        .dark a {
+            color: #66b3ff !important;
         }
     }
 
