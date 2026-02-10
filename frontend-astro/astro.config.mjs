@@ -9,6 +9,7 @@ import sentry from '@sentry/astro';
 import { visualizer } from 'rollup-plugin-visualizer';
 
 // https://astro.build/config
+// CI Test: Trigger workflow run
 export default defineConfig({
   output: 'static',
   adapter: cloudflare(),
