@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, cloneElement, useId, isValidElement } from 'react';
+import React, { useState, useRef, cloneElement, useId, isValidElement } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     useFloating,

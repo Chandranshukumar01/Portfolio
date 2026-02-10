@@ -26,9 +26,16 @@ const ogImage = image || "/images/og-portfolio.png";
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="manifest" href="/manifest.json" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description || defaultDescription} />
-		<meta name="theme-color" content="#0f172a" />
+		<meta name="theme-color" content="#0ea5e9" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="Portfolio" />
+		<link rel="apple-touch-icon" href="/images/icon-192x192.png" />
+		<link rel="apple-touch-startup-image" href="/images/splash-screen.png" />
+		<meta name="mobile-web-app-capable" content="yes" />
 		
 		<SEO
 			title={title}

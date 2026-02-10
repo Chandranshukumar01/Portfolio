@@ -27,8 +27,6 @@ const ContactForm = () => {
         setMounted(true);
     }, []);
 
-    // ... existing code ...
-
     const handleChange = useCallback((e) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));

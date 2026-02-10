@@ -1,7 +1,7 @@
 import js from "@eslint/js";
 import reactPlugin from "eslint-plugin-react";
 import astroPlugin from "eslint-plugin-astro";
-import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
+// import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
 import astroParser from "astro-eslint-parser";
 import globals from "globals";
 

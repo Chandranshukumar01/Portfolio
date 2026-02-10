@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback, memo, useState } from 'react';
+import React, { useEffect, useRef, useCallback, memo } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import useAnimationPreference from '../hooks/useAnimationPreference';
 import useIsTouchDevice from '../hooks/useIsTouchDevice';
