@@ -24,7 +24,10 @@
 |----------|-------------|------|
 | **Current Status** | **Single source of truth** for status, metrics, and gaps | [CURRENT_STATUS.md](docs/CURRENT_STATUS.md) |
 | **📖 Project Overview** | **START HERE** — Complete project guide for AI & users | [PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) |
-| **Feature Re-Enablement** | Guide to re-enable disabled features | [FEATURE_RE_ENABLEMENT_GUIDE.md](docs/FEATURE_RE_ENABLEMENT_GUIDE.md) |
+| **Assistant Task List** | Tracking of the recent identity pivot and overhaul | [.gemini/brain/task.md](.gemini/brain/task.md) |
+| **Implementation Plan** | Detailed technical plan for the BA transition | [.gemini/brain/implementation_plan.md](.gemini/brain/implementation_plan.md) |
+| **Overhaul Walkthrough**| Proof of work and bug fixes for the latest version | [.gemini/brain/walkthrough.md](.gemini/brain/walkthrough.md) |
+| **Feature Re-Enablement**| Guide to re-enable disabled features | [docs/FEATURE_RE_ENABLEMENT_GUIDE.md](docs/FEATURE_RE_ENABLEMENT_GUIDE.md) |
 | **Quick Checklist** | One-page re-enablement reference | [RE_ENABLEMENT_QUICK_CHECKLIST.md](docs/RE_ENABLEMENT_QUICK_CHECKLIST.md) |
 | **Task Tracker** | Complete feature checklist and status | [TASK_TRACKER.md](docs/TASK_TRACKER.md) |
 | **Roadmap** | Feature development timeline | [PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md) |
