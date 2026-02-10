@@ -28,11 +28,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Build Astro site
+        run: npm run build
+
       - name: Install Playwright browsers
         run: npx playwright install --with-deps ${{ matrix.browser }}
 
-      - name: Run heavy guard checks
-        run: npm run guard:heavy -- --project=${{ matrix.browser }}
+      - name: Start static server and run tests
+        run: |
+          npx serve dist -l 4321 &
+          SERVER_PID=$!
+          sleep 3
+          npm run guard:heavy -- --project=${{ matrix.browser }}
+          kill $SERVER_PID
 
       - name: Generate ESLint report
         if: always()
