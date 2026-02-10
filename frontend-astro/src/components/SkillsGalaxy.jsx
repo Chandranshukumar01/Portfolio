@@ -1,18 +1,17 @@
 /* eslint-disable react/no-unknown-property */
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { PCFSoftShadowMap } from 'three';
 import { usePerformanceGate } from '../hooks/usePerformanceGate';
-import FPSMonitor from './FPSMonitor';
 import useIsReactSnap from '../hooks/useIsReactSnap';
 import SkillsList from './skills-galaxy/SkillsList';
 
 import { TitleOverlay, Legend, SelectedSkillOverlay, RendererBadge, ControlsHint } from './skills-galaxy/Overlays';
 
-// Lazy load heavy 3D components
+// Lazy load heavy 3D components and FPS monitor
 const SkillsGalaxyScene = lazy(() => import('./skills-galaxy/SkillsGalaxyScene'));
 const ParticleField = lazy(() => import('./ParticleField'));
 const NebulaShader = lazy(() => import('./NebulaShader'));
+const FPSMonitor = lazy(() => import('./FPSMonitor'));
 
 /**
  * SkillsGalaxy - Main component with Canvas wrapper
@@ -140,7 +139,7 @@ const SkillsGalaxy = ({ className = '' }) => {
                         shadows // Enable default shadow map
                         onCreated={({ gl }) => {
                             gl.shadowMap.enabled = true;
-                            gl.shadowMap.type = PCFSoftShadowMap;
+                            gl.shadowMap.type = 2; // PCFSoftShadowMap constant
                         }}
                     >
                         <color attach="background" args={['#020617']} />
@@ -174,7 +173,9 @@ const SkillsGalaxy = ({ className = '' }) => {
                     </Canvas>
 
                     {/* FPS Monitor Overlay */}
-                    <FPSMonitor fps={fpsData.fps} averageFps={fpsData.averageFps} />
+                    <Suspense fallback={null}>
+                        <FPSMonitor fps={fpsData.fps} averageFps={fpsData.averageFps} />
+                    </Suspense>
 
                     <ControlsHint />
                 </>

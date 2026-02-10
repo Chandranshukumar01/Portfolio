@@ -32,6 +32,18 @@ export default defineConfig({
     ssr: {
       noExternal: ['framer-motion', 'gsap', 'lucide-react']
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'three-core': ['three'],
+            'react-three': ['@react-three/fiber', '@react-three/drei'],
+            'skills-galaxy': ['./src/components/skills-galaxy/SkillsGalaxyScene.jsx'],
+            'particles': ['./src/components/ParticleField.jsx', './src/components/NebulaShader.jsx']
+          }
+        }
+      }
+    },
     plugins: [
       tailwindcss(),
       visualizer({
