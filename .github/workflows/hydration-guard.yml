@@ -32,7 +32,7 @@ jobs:
         run: npm run build
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Start static server and run tests
         run: |
