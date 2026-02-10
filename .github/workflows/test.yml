@@ -48,6 +48,17 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Build site
+        run: npm run build
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
       - name: Run Tests
-        # Assuming typical test command, can be updated later
-        run: npm run test --if-present
+        # Assuming typical test command, can be started after building
+        run: |
+          npx serve dist -l 4321 &
+          SERVER_PID=$!
+          sleep 3
+          npm run test --if-present
+          kill $SERVER_PID
