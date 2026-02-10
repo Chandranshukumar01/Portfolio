@@ -1,20 +1,20 @@
-# Portfolio — "Wow Within Guardrails"
+# Portfolio — Business Analyst with Engineering DNA
 
-> A high-performance, dual-perspective portfolio showcasing technical expertise and business acumen with premium visual effects and strict performance guardrails.
+> A high-performance portfolio showcasing strategic Business Analysis expertise, data-driven decision making, and an engineering-grade technical foundation.
 
 ![Portfolio Status](https://img.shields.io/badge/Status-Production%20Ready-success)
 ![React](https://img.shields.io/badge/React-19.0.0-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
-![Phase](https://img.shields.io/badge/Phase-16%20Complete-purple)
+![Astro](https://img.shields.io/badge/Astro-5.0-orange)
+![Phase](https://img.shields.io/badge/Phase-BA%20Pivot%20Complete-purple)
 
 ## 🎯 Project Philosophy
 
-**"Wow Within Guardrails"** — Deliver a premium, visually stunning experience while maintaining strict performance and accessibility standards:
+**"Strategic Clarity, Technical Depth"** — Bridging the gap between complex systems and business value:
 
-- **Performance-First**: 60fps animations, code splitting, performance gating
-- **Accessibility**: Full `prefers-reduced-motion` support, ARIA labels, keyboard navigation
-- **Dual Perspective**: "Why Before What" — Technical depth meets business impact
-- **Progressive Disclosure**: Let users choose their level of engagement
+- **BA-First Perspective**: Clear focus on ROI, stakeholder impact, and process optimization.
+- **Engineering DNA**: Leveraging a CSE background for deep technical auditing and data analysis.
+- **Performance-First**: 60fps animations, code splitting, and sub-second load times.
+- **Progressive Disclosure**: Content depth tailored to the user's engagement level.
 
 ## 📚 Documentation
 
@@ -336,17 +336,17 @@ import { BusinessTooltip } from './components/AnimatedTooltip';
 
 ## 🎓 What Makes This Portfolio Unique
 
-### 1. Dual Perspective Architecture
+### 1. BA-First Information Architecture
 
-Users experience projects through their preferred lens:
+The portfolio is structured to prioritize strategic outcomes and process analysis:
 
-- **Technical**: Deep dives into architecture, tech stack, challenges
-- **Business**: ROI, stakeholder impact, strategic outcomes
-- **Integrated**: The full story — how technical decisions drove business value
+- **Business Hub**: Dedicated mapping of technical skills to business value.
+- **Unified Work Page**: Interactive filtering allowing users to toggle between Technical, Business, and Integrated views of the same projects.
+- **Audit-Driven**: Narratives built around identifying bottlenecks and proposing data-backed solutions.
 
-### 2. Performance-Gated Features
+### 2. Performance-Gated Strategic Content
 
-Unlike portfolios that crash on low-end devices, this one detects hardware capabilities and adapts:
+Unlike portfolios that crash on low-end devices, this one detects hardware capabilities and adapts, ensuring accessibility during high-stakes reviews:
 
 ```javascript
 // Checks WebGL, CPU cores, memory, connection
@@ -357,13 +357,13 @@ if (device.canHandle3D) {
 }
 ```
 
-### 3. "Why Before What" Philosophy
+### 3. "Strategic Translation" Philosophy
 
-Every technical term includes a business translation:
+Every technical achievement is translated into strategic impact:
 
-- **GSAP ScrollTrigger** → *"Creates immersive storytelling"*
-- **React Three Fiber** → *"Enables interactive 3D experiences"*
-- **Performance Gating** → *"Ensures fast load on all devices"*
+- **GSAP ScrollTrigger** → *"Immersive storytelling for process visualization"*
+- **Unified Work Page** → *"Strategic disclosure of technical versatility"*
+- **Performance Gating** → *"Guaranteed accessibility across stakeholder devices"*
 
 ## 📸 Screenshots
 

@@ -21,20 +21,20 @@ export interface PersonalInfo {
 
 export const personalInfo: PersonalInfo = {
   name: "Chandranshu Kumar",
-  title: "CSE + MBA Graduate",
-  tagline: "Bridging Technology & Business Strategy",
-  email: import.meta.env.PUBLIC_CONTACT_EMAIL || "contact@example.com",
+  title: "Business Analyst with Engineering DNA",
+  tagline: "CSE + MBA · Turning Data into Strategy & Strategy into Systems",
+  email: import.meta.env.PUBLIC_CONTACT_EMAIL || "chandranshukumar01@gmail.com",
   linkedin: "https://linkedin.com/in/chandranshu-kumar",
-  github: "https://github.com/chandranshu", // Updated
+  github: "https://github.com/Chandranshukumar01",
   phone: import.meta.env.PUBLIC_CONTACT_PHONE || "+91 (Placeholder)",
   location: "Bangalore, India",
   photo: "/images/profile.jpg",
 
   // Three bio variants
   bios: {
-    technologist: "Computer Science Engineering graduate (2023) focused on building scalable, auditable systems. I treat self-initiated projects as production environments, documenting intentional trade-offs in architecture and performance.",
-    strategist: "MBA candidate (2025) specializing in Marketing and Finance. I bridge the gap between technical feasibility and commercial viability, ensuring that every engineering choice serves a clear business objective.",
-    integrator: "A hybrid thinker combining CSE rigor with MBA strategy. Explicitly focused on the full product lifecycle—from system design to market fit—seeking entry-level roles where technical depth and business judgment are both required."
+    technologist: "Computer Science Engineering graduate (2023) with hands-on experience building full-stack applications, ML pipelines, and scalable systems. I bring engineering precision to every analytical challenge.",
+    strategist: "MBA graduate (2025) specializing in Marketing and Finance. I combine quantitative rigor with strategic thinking to turn data into actionable business insights and measurable outcomes.",
+    integrator: "CSE graduate with an MBA in Marketing & Finance. I build solutions where technical depth meets business clarity."
   }
 };
 
@@ -279,15 +279,15 @@ export interface SkillSet {
 
 export const skills: SkillSet = {
   technical: {
-    programming: ["JavaScript", "React", "Node.js", "Python", "SQL"],
-    frameworks: ["Framer Motion", "TailwindCSS", "Express", "FastAPI"],
+    programming: ["Python", "SQL", "JavaScript", "React", "Node.js"],
+    frameworks: ["FastAPI", "Express", "TailwindCSS", "Framer Motion"],
     databases: ["PostgreSQL", "MongoDB", "Redis"],
     cloud: ["Vercel", "Netlify", "Docker"],
     tools: ["Git", "Playwright", "Vite", "Linux"]
   },
   business: {
-    analysis: ["HR Analytics", "Business Analytics", "Market Research"],
-    strategy: ["Employee Engagement", "Organizational Behavior", "Industrial Relations"],
+    analysis: ["Business Analytics", "Data Analysis", "Market Research", "SQL"],
+    strategy: ["Financial Modeling", "Competitive Analysis", "Strategic Planning"],
     frameworks: ["SWOT", "PESTEL", "Porter's Five Forces"],
     communication: ["Executive Presentations", "Stakeholder Management", "Strategic Storytelling"]
   },
@@ -321,7 +321,7 @@ export const education: EducationItem[] = [
     degree: "Master of Business Administration (MBA)",
     school: "Chandigarh University, Gharuan",
     year: "2023-2025",
-    highlights: ["HR & Finance (Implied from internship)", "Session: 2023-2025"]
+    highlights: ["Specialization: Marketing & Finance", "Session: 2023-2025"]
   },
   {
     degree: "Bachelors in Computer Science Engineering",
@@ -352,10 +352,10 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
-    title: "HR Intern",
-    company: "East Central Railway (ECR)",
+    title: "Enterprise Systems Intern",
+    company: "East Central Railway (Indian Railways)",
     period: "June 2024 – July 2024",
-    description: "Worked on HRMS, IPAS, and e-Office platforms. Studied organizational behavior and employee engagement. Gained exposure to public sector human capital systems."
+    description: "Analyzed enterprise HRMS, IPAS, and e-Office systems serving 1.2M+ employees. Evaluated data workflows across attendance tracking, digital governance, and organizational processes. This experience with large-scale human systems directly inspired the Organizational Retention Audit project."
   }
 ];
 

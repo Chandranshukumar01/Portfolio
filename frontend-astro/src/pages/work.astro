@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectGallery from '../components/ProjectGallery';
+import { personalInfo, projects } from '../data/mock';
+---
+
+<Layout title={`Work | ${personalInfo.name}`}>
+  <main class="pt-24 pb-20 bg-slate-50 dark:bg-slate-950 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Hero -->
+      <div class="mb-16 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+          My Work
+        </h1>
+        <p class="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+          Projects spanning business analysis, full-stack development, and everything in between. Each one bridges a gap between technical capability and business impact.
+        </p>
+      </div>
+
+      <!-- Project Gallery with filters -->
+      <ProjectGallery
+        projects={projects}
+        initialRole="all"
+        showFilter={true}
+        client:load
+      />
+
+      <!-- CTA -->
+      <div class="mt-20 text-center p-10 bg-gradient-to-br from-teal-700 to-teal-900 rounded-3xl text-white">
+        <h2 class="text-2xl font-bold mb-3">Like what you see?</h2>
+        <p class="text-teal-100 mb-6 max-w-md mx-auto">
+          I'm always open to discussing business analysis challenges, data-driven projects, or technical collaborations.
+        </p>
+        <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-teal-800 font-semibold rounded-lg hover:bg-teal-50 transition-colors">
+          Let's Talk
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>

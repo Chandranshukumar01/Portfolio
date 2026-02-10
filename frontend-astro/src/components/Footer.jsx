@@ -18,7 +18,7 @@ const Footer = () => {
                             <span className="font-semibold text-white">{personalInfo.name}</span>
                         </div>
                         <p className="text-slate-400 text-sm max-w-md mb-4">
-                            {personalInfo.tagline}. Combining technical expertise with business acumen to build solutions that drive real impact.
+                            {personalInfo.tagline}. Engineering precision meets business strategy.
                         </p>
                         <div className="flex gap-4">
                             <a
@@ -28,7 +28,7 @@ const Footer = () => {
                                 aria-label="Visit GitHub Profile"
                                 className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-teal-600 transition-colors focus:ring-2 focus:ring-teal-500 focus:outline-none"
                             >
-                                <Github className="w-5 h-5" aria-hidden="true" />
+                                <Github className="w-5 h-5 text-slate-200" aria-hidden="true" />
                             </a>
                             <a
                                 href={personalInfo.linkedin}
@@ -37,14 +37,14 @@ const Footer = () => {
                                 aria-label="Visit LinkedIn Profile"
                                 className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-teal-600 transition-colors focus:ring-2 focus:ring-teal-500 focus:outline-none"
                             >
-                                <Linkedin className="w-5 h-5" aria-hidden="true" />
+                                <Linkedin className="w-5 h-5 text-slate-200" aria-hidden="true" />
                             </a>
                             <a
                                 href={`mailto:${personalInfo.email}`}
                                 aria-label="Send Email"
                                 className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-teal-600 transition-colors focus:ring-2 focus:ring-teal-500 focus:outline-none"
                             >
-                                <Mail className="w-5 h-5" aria-hidden="true" />
+                                <Mail className="w-5 h-5 text-slate-200" aria-hidden="true" />
                             </a>
                         </div>
                     </div>
@@ -53,11 +53,9 @@ const Footer = () => {
                     <div>
                         <h2 className="text-white font-semibold mb-4 text-lg">Portfolio</h2>
                         <ul className="space-y-2 text-sm">
-                            <li><a href="/technical" className="text-slate-400 hover:text-teal-400 transition-colors">Technical Work</a></li>
-                            <li><a href="/business" className="text-slate-400 hover:text-teal-400 transition-colors">Business Strategy</a></li>
-                            <li><a href="/integrated" className="text-slate-400 hover:text-teal-400 transition-colors">Integrated Projects</a></li>
+                            <li><a href="/work" className="text-slate-400 hover:text-teal-400 transition-colors">My Work</a></li>
                             <li><a href="/about" className="text-slate-400 hover:text-teal-400 transition-colors">About Me</a></li>
-                            <li><a href="/systems" className="text-slate-400 hover:text-teal-400 transition-colors font-medium border-t border-slate-800 pt-2 mt-2 inline-block w-full">Systems Audit</a></li>
+                            <li><a href="/contact" className="text-slate-400 hover:text-teal-400 transition-colors">Contact</a></li>
                         </ul>
                     </div>
 

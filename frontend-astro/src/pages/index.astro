@@ -10,19 +10,19 @@ import ReactErrorBoundary from '../components/ReactErrorBoundary';
 import { Code2, Briefcase, Layers, ChevronRight, ArrowRight, Download } from 'lucide-react';
 import { personalInfo, pathwayDescriptions, projects, skills } from '../data/mock';
 
-const featuredProject = projects.find((project) => project.featured);
+const featuredProject = projects.find((project) => project.featured && project.type === 'hybrid') || projects.find((project) => project.featured);
 
 const TECH_STACK = [
-  { name: 'Python', icon: '🐍' },
-  { name: 'React', icon: '⚛️' },
-  { name: 'TypeScript', icon: '📘' },
-  { name: 'AWS', icon: '☁️' },
-  { name: 'Machine Learning', icon: '🤖' },
-  { name: 'Data Analytics', icon: '📊' },
-  { name: 'Go', icon: '🔵' },
-  { name: 'PostgreSQL', icon: '🐘' },
-  { name: 'Docker', icon: '🐋' },
-  { name: 'Strategy', icon: '🎯' },
+  { name: 'Python', icon: '▸' },
+  { name: 'SQL', icon: '▸' },
+  { name: 'React', icon: '▸' },
+  { name: 'Data Analytics', icon: '▸' },
+  { name: 'Machine Learning', icon: '▸' },
+  { name: 'TypeScript', icon: '▸' },
+  { name: 'PostgreSQL', icon: '▸' },
+  { name: 'Docker', icon: '▸' },
+  { name: 'Financial Modeling', icon: '▸' },
+  { name: 'Strategy', icon: '▸' },
 ];
 
 const pathways = [
@@ -30,7 +30,7 @@ const pathways = [
     key: 'technical',
     icon: Code2,
     color: 'teal',
-    link: '/technical',
+    link: '/work?filter=technical',
     spotlightColor: 'rgba(20, 184, 166, 0.2)',
     ...pathwayDescriptions.technical
   },
@@ -38,7 +38,7 @@ const pathways = [
     key: 'business',
     icon: Briefcase,
     color: 'amber',
-    link: '/business',
+    link: '/work?filter=business',
     spotlightColor: 'rgba(245, 158, 11, 0.2)',
     ...pathwayDescriptions.business
   },
@@ -46,7 +46,7 @@ const pathways = [
     key: 'integrated',
     icon: Layers,
     color: 'indigo',
-    link: '/integrated',
+    link: '/work?filter=integrated',
     spotlightColor: 'rgba(99, 102, 241, 0.2)',
     ...pathwayDescriptions.integrated
   }
@@ -109,7 +109,7 @@ const getColorClasses = (color: string) => {
 						const colorClasses = getColorClasses(pathway.color);
 						const Icon = pathway.icon;
 						return (
-							<a href={pathway.link} class="group block outline-none rounded-2xl">
+							<a href={pathway.link} class="group block outline-none rounded-2xl h-full">
 								<Card class={`h-full border-2 ${colorClasses.border} dark:bg-slate-900 transition-all duration-300 overflow-hidden group-hover:border-teal-400`}>
 									<CardContent class="p-6 relative">
 										<div class={`relative w-14 h-14 rounded-xl ${colorClasses.icon} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
@@ -140,7 +140,7 @@ const getColorClasses = (color: string) => {
 							<Badge class="bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300 mb-2">Featured Project</Badge>
 							<h2 class="text-3xl font-bold text-slate-900 dark:text-white">Signature Work</h2>
 						</div>
-						<a href="/integrated" class="text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 font-medium flex items-center gap-1">
+						<a href="/work" class="text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 font-medium flex items-center gap-1">
 							View All <ChevronRight class="w-4 h-4" />
 						</a>
 					</div>
@@ -153,7 +153,8 @@ const getColorClasses = (color: string) => {
 									alt={featuredProject.name}
 									width={800}
 									height={600}
-									client:visible
+									client:load
+									priority={true}
 									className="absolute inset-0 w-full h-full object-cover"
 								/>
 							</div>
@@ -173,7 +174,7 @@ const getColorClasses = (color: string) => {
 									))}
 								</div>
 
-								<a href="/integrated">
+								<a href="/work">
 									<Button class="bg-teal-700 hover:bg-teal-800 text-white gap-2">
 										View Case Study
 										<ArrowRight class="w-4 h-4" />
@@ -267,7 +268,7 @@ const getColorClasses = (color: string) => {
 					Let's Build Something Together
 				</h2>
 				<p class="text-lg text-teal-100 mb-8 max-w-2xl mx-auto">
-					I'm currently open to opportunities in Product Management, Technical Consulting, and roles that bridge technology and business strategy.
+					I bring engineering precision to business decisions. Looking for Business Analysis, Data Analytics, and roles where technical depth creates real value.
 				</p>
 				<div class="flex flex-wrap justify-center gap-4">
 					<a href="/contact">

@@ -123,6 +123,7 @@ const OptimizedImage = ({
                     style={{ opacity: isLoaded ? 0 : 1 }}
                     width={width}
                     height={height}
+                    suppressHydrationWarning
                 />
             )}
 

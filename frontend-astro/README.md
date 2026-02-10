@@ -1,6 +1,6 @@
-# Portfolio 2026 — Astro Edition
+# Portfolio: Business Analyst Core
 
-This is the high-performance, static-site optimized migration of the portfolio. Built with Astro 5, it balances rich animations with industry-leading load times.
+The technical foundation for a professional portfolio focused on Business Analysis, strategic consulting, and data driving systems auditing. Built with Astro 5, it bridges high-performance metrics with strategic communication.
 
 ## 🚀 Key Features
 

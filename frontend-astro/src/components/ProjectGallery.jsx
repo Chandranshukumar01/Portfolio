@@ -1,5 +1,9 @@
+import React, { useMemo, useTransition, useDeferredValue } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '@nanostores/react';
 import { $fastScanMode } from '../store/fastScanStore';
+import RoleFilter, { useRoleFilter } from './RoleFilter';
+import ProjectCard from './ProjectCard';
 
 /**
  * ProjectGallery - Generic island for displaying and filtering projects

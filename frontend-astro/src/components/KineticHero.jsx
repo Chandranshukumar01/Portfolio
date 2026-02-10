@@ -2,10 +2,8 @@ import React, { useRef, useState, useEffect, Suspense, lazy } from 'react';
 import { ArrowRight, Download, Github, Linkedin, Star } from 'lucide-react';
 import { Button } from './ui/button';
 import { personalInfo } from '../data/mock';
-// import AuroraBackground from './AuroraBackground'; // Make lazy
 import OptimizedImage from './OptimizedImage';
 import useAnimationPreference from '../hooks/useAnimationPreference';
-import RationaleBlock from './RationaleBlock';
 
 const AuroraBackground = lazy(() => import('./AuroraBackground'));
 
@@ -109,7 +107,7 @@ const KineticHero = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-slate-50 dark:bg-slate-950">
+    <div className="relative min-h-[85vh] w-full overflow-hidden bg-slate-50 dark:bg-slate-950">
       {showAurora ? (
         <Suspense fallback={<div className="absolute inset-0 bg-gradient-to-br from-teal-50/50 to-indigo-50/50 dark:from-slate-900 dark:to-slate-800" />}>
           <AuroraBackground
@@ -144,18 +142,6 @@ const KineticHero = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-teal-50 border border-teal-200 rounded-full">
-                <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse" />
-                <span className="text-sm font-medium text-teal-700">Open to Opportunities</span>
-              </div>
-
-              <RationaleBlock
-                title="Deferred Shader Strategy"
-                rationale="Non-critical visual Shaders are deferred until the main thread is idle or 2s has elapsed. This prevents animation-heavy assets from blocking First Contentful Paint (FCP) and Time to Interactive (TTI)."
-                metric="TTI < 1.5s (Target)"
-                businessImpact="8% Conversion Lift (CWV Projection)"
-                className="mb-2"
-              />
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-tight overflow-hidden">
                 <span className="hero-greeting inline-block">
@@ -175,7 +161,7 @@ const KineticHero = () => {
               </p>
 
               <div className="hero-buttons flex flex-wrap gap-4 pt-4 animate-fly-up delay-500">
-                <a href="/integrated">
+                <a href="/work">
                   <Button
                     size="lg"
                     className="bg-teal-700 hover:bg-teal-800 text-white gap-2 group transition-all duration-300 hover:shadow-lg hover:shadow-teal-200"

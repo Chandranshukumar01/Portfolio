@@ -20,12 +20,21 @@ const ContactForm = () => {
     const [token, setToken] = useState(null);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const form = useRef();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    // ... existing code ...
 
     const handleChange = useCallback((e) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
     }, []);
+
+
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -113,11 +122,13 @@ const ContactForm = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 items-center">
-                <Turnstile
-                    sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
-                    onVerify={(t) => setToken(t)}
-                    theme="auto"
-                />
+                {mounted && (
+                    <Turnstile
+                        sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+                        onVerify={(t) => setToken(t)}
+                        theme="auto"
+                    />
+                )}
                 <Button type="submit" size="lg" className="w-full sm:w-auto bg-teal-700 hover:bg-teal-800 text-white gap-2" disabled={isSubmitting}>
                     {isSubmitting ? 'Sending...' : <>Send Message <Send className="w-4 h-4" /></>}
                 </Button>
