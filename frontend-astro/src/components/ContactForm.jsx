@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
 import { Send, CheckCircle } from 'lucide-react';
 import Turnstile from 'react-turnstile';
@@ -21,6 +21,7 @@ const ContactForm = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [mounted, setMounted] = useState(false);
+    const form = useRef(null);
 
     useEffect(() => {
         setMounted(true);
@@ -83,7 +84,7 @@ const ContactForm = () => {
                 </div>
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Message Sent!</h2>
                 <p className="text-slate-600 dark:text-slate-400 text-sm max-w-sm mx-auto mb-6">
-                    We've received your inquiry. If you don't see a confirmation in your inbox shortly, please peek into your spam folder.
+                    We&apos;ve received your inquiry. If you don&apos;t see a confirmation in your inbox shortly, please peek into your spam folder.
                 </p>
                 <Button onClick={() => setIsSubmitted(false)} variant="outline" className="mt-4">
                     Send Another Message

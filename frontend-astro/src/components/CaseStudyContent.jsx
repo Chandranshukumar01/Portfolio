@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { ArrowLeft, ArrowRight, Github, ExternalLink, FileText, Users, Target, CheckCircle2, Lightbulb, TrendingUp, Code2, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Github, ExternalLink, Users, Target, CheckCircle2, Lightbulb, TrendingUp, Code2, ShieldCheck } from 'lucide-react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Card, CardContent } from './ui/card';
@@ -9,7 +9,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { projects } from '../data/mock';
 import TechBusinessBridge from './TechBusinessBridge';
-import RationaleBlock from './RationaleBlock';
 
 
 const CaseStudyContent = ({ project }) => {
@@ -109,7 +108,7 @@ const CaseStudyContent = ({ project }) => {
                         <h2 className="text-3xl font-bold text-slate-900 dark:text-white">The Challenge</h2>
                     </div>
                     <p className="text-xl text-slate-600 dark:text-slate-300 leading-relaxed italic">
-                        "{project.problem}"
+                        &ldquo;{project.problem}&rdquo;
                     </p>
                 </div>
             </section>
@@ -175,7 +174,7 @@ const CaseStudyContent = ({ project }) => {
                                     Ambiguity Handling
                                 </h4>
                                 <p className="text-slate-700 dark:text-slate-300 italic leading-relaxed">
-                                    "{project.ambiguity}"
+                                    &ldquo;{project.ambiguity}&rdquo;
                                 </p>
                             </div>
                             <div className="p-8 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl">
@@ -214,7 +213,7 @@ const CaseStudyContent = ({ project }) => {
                 <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-2xl font-bold text-slate-400 uppercase tracking-widest mb-8">Integrated Narrative</h2>
                     <p className="text-2xl md:text-3xl text-white font-medium leading-relaxed italic">
-                        "{project.integratorNarrative}"
+                        &ldquo;{project.integratorNarrative}&rdquo;
                     </p>
                 </div>
             </section>

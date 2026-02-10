@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unknown-property */
 import React, { useRef, useMemo } from 'react';
 import { createSeededRandom } from '../../utils/seededRandom';
 

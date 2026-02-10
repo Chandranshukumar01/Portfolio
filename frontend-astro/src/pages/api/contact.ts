@@ -9,6 +9,15 @@ interface Env {
     EMAILJS_PUBLIC_KEY: string;
 }
 
+// App namespace for Cloudflare Workers
+namespace App {
+    export interface Locals {
+        runtime: {
+            env: Env;
+        };
+    }
+}
+
 /**
  * Contact API Route (Server-Side)
  * 1. Verifies Cloudflare Turnstile CAPTCHA

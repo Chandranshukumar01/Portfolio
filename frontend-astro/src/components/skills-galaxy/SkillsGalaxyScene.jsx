@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unknown-property */
 import React, { useMemo, useEffect, useRef } from 'react';
 import { OrbitControls } from '@react-three/drei';
 import { skills } from '../../data/mock';
