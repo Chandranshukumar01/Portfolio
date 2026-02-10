@@ -1,22 +1,63 @@
 # Portfolio Visual Upgrade — Task Tracker
 
-## Project Status: ✅ **CI/CD PIPELINE GREEN - ALL CHECKS PASSING**
+## Project Status: 🟡 **CI/CD GREEN - CONTENT PHASES PENDING**
 
 ---
 
-## ✅ Phase 1-5: All Features Complete
+## ✅ Phase 5: CI/CD Fixes (Complete)
 
 | Phase | Items | Status |
 |-------|-------|--------|
-| **Phase 1** | Performance gating, code splitting, web vitals | ✅ |
-| **Phase 2** | Kinetic Hero, Bento Grid, TiltCard, Tooltips | ✅ |
-| **Phase 3** | TL;DR, Role Filter, Scrollytelling, Skills Galaxy | ✅ |
-| **Phase 4** | Theme switching, Custom cursor, Page transitions, SVG icons | ✅ |
-| **Phase 5** | CI/CD fixes, Lighthouse CI, Playwright tests, ESLint | ✅ |
+| **Phase 1** | Content & Personalization | ⬜ Not started |
+| **Phase 2** | SEO & Meta Identity | ⬜ Not started |
+| **Phase 3** | Functional Polish | ⬜ Not started |
+| **Phase 4** | Performance & Deployment | 🟡 Partial (CI done, Lighthouse 95+ pending) |
+| **Phase 5** | CI/CD fixes, ESLint, Playwright, Lighthouse CI | ✅ Complete |
 
 ---
 
-## ✅ Polish Items Complete
+## 🟡 Phase 1: Content & Personalization (NOT STARTED)
+
+From PHASE2_ROADMAP.md - Replace "Alex Johnson" placeholder data:
+- [ ] **Migrate `src/data/mock.js`**:
+    - [ ] `personalInfo` (Bio, Links, Contact)
+    - [ ] `projects` (Real case studies: "Customer Churn", "Market Entry", BharatMarket AI)
+    - [ ] `experience` (Work history)
+    - [ ] `education` (Degrees)
+- [ ] **Asset Replacement**: Replace Unsplash placeholder images
+    - [ ] Author photo (`personalInfo.photo`)
+    - [ ] Project screenshots (`projects[].image`)
+
+## 🟡 Phase 2: SEO & Meta Identity (NOT STARTED)
+
+- [ ] **Update `public/index.html`**:
+    - [ ] Change `<title>` tag from "Alex Johnson"
+    - [ ] Update `<meta name="description">`
+    - [ ] Update Open Graph (OG) tags
+    - [ ] Update structured data (JSON-LD)
+- [ ] **PostHog Analytics**: Confirm/remove integration
+
+## 🟡 Phase 3: Functional Polish (NOT STARTED)
+
+- [ ] **Contact Form**: Verify EmailJS configuration
+- [ ] **Broken Link Check**: Test all project links
+- [ ] **Testimonials**: Replace fake testimonials or hide section
+
+## 🟡 Phase 4: Performance & Deployment (PARTIAL)
+
+- [x] CI/CD Pipeline (ESLint, Playwright, Lighthouse CI)
+- [x] Bundle optimization (Three.js split 887→7.9kB)
+- [x] LCP optimization (client:visible)
+- [ ] Lighthouse 95+ score (currently ~64-79)
+- [ ] 39 npm vulnerabilities (10 low, 9 moderate, 17 high, 3 critical)
+- [ ] Backend tests (currently 0 tests)
+
+## ✅ Phase 5: CI/CD Infrastructure (COMPLETE)
+
+- [x] ESLint 0 errors
+- [x] Playwright hydration tests passing all browsers
+- [x] Lighthouse CI running without 404 errors
+- [x] Build succeeding
 
 ### Accessibility Audit ✅
 - [x] Skip to main content link added
