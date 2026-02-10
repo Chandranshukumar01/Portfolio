@@ -82,9 +82,9 @@ const getColorClasses = (color: string) => {
 
 <Layout title={`${personalInfo.name} | Portfolio`}>
 	<main>
-		{/* Hero Section */}
+		{/* Hero Section - Load immediately but defer heavy effects */}
 		<ReactErrorBoundary client:load>
-			<KineticHero client:load />
+			<KineticHero client:visible />
 		</ReactErrorBoundary>
 
 		{/* Tech Marquee */}
@@ -153,8 +153,8 @@ const getColorClasses = (color: string) => {
 									alt={featuredProject.name}
 									width={800}
 									height={600}
-									client:load
-									priority={true}
+									client:visible
+									priority={false}
 									className="absolute inset-0 w-full h-full object-cover"
 								/>
 							</div>
