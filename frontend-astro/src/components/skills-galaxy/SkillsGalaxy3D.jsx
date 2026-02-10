@@ -2,13 +2,13 @@
 import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 
-// Import 3D scene components (these are already lazy loaded in parent)
-import SkillsGalaxyScene from './skills-galaxy/SkillsGalaxyScene';
+// Import 3D scene components
+import SkillsGalaxyScene from './SkillsGalaxyScene';
 import ParticleField from '../ParticleField';
 import NebulaShader from '../NebulaShader';
 import FPSMonitor from '../FPSMonitor';
 
-import { TitleOverlay, Legend, SelectedSkillOverlay, RendererBadge, ControlsHint } from './skills-galaxy/Overlays';
+import { TitleOverlay, Legend, SelectedSkillOverlay, RendererBadge, ControlsHint } from './Overlays';
 
 /**
  * SkillsGalaxy3D - The 3D Canvas wrapper with all Three.js dependencies
@@ -33,7 +33,7 @@ const SkillsGalaxy3D = ({
                 gl={{
                     antialias: true,
                     alpha: true,
-                    powerPreference: 'high-performance',
+                    powerPreference: 'high-performance'
                 }}
                 dpr={[1, 2]}
                 shadows
