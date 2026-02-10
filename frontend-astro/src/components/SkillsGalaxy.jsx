@@ -1,17 +1,11 @@
 /* eslint-disable react/no-unknown-property */
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { Canvas } from '@react-three/fiber';
 import { usePerformanceGate } from '../hooks/usePerformanceGate';
 import useIsReactSnap from '../hooks/useIsReactSnap';
 import SkillsList from './skills-galaxy/SkillsList';
 
-import { TitleOverlay, Legend, SelectedSkillOverlay, RendererBadge, ControlsHint } from './skills-galaxy/Overlays';
-
-// Lazy load heavy 3D components and FPS monitor
-const SkillsGalaxyScene = lazy(() => import('./skills-galaxy/SkillsGalaxyScene'));
-const ParticleField = lazy(() => import('./ParticleField'));
-const NebulaShader = lazy(() => import('./NebulaShader'));
-const FPSMonitor = lazy(() => import('./FPSMonitor'));
+// Lazy load the entire 3D section (contains Three.js)
+const SkillsGalaxy3D = lazy(() => import('./skills-galaxy/SkillsGalaxy3D'));
 
 /**
  * SkillsGalaxy - Main component with Canvas wrapper
@@ -120,65 +114,19 @@ const SkillsGalaxy = ({ className = '' }) => {
             {isListView ? (
                 <SkillsList />
             ) : (
-                <>
-                    <TitleOverlay />
-                    <Legend />
-                    <SelectedSkillOverlay skill={selectedSkill} />
-                    <RendererBadge rendererType={rendererType} />
-
-                    {/* 3D Canvas with WebGPU support */}
-                    <Canvas
-                        camera={{ position: [0, 0, 10], fov: 60 }}
-                        gl={{
-                            antialias: true,
-                            alpha: true,
-                            powerPreference: 'high-performance',
-                            // Note: R3F handles pixel ratio automatically, but we can clamp it
-                        }}
-                        dpr={[1, 2]} // Device pixel ratio range (clamped to 2)
-                        shadows // Enable default shadow map
-                        onCreated={({ gl }) => {
-                            gl.shadowMap.enabled = true;
-                            gl.shadowMap.type = 2; // PCFSoftShadowMap constant
-                        }}
-                    >
-                        <color attach="background" args={['#020617']} />
-                        <fog attach="fog" args={['#020617', 10, 30]} />
-
-                        <Suspense fallback={null}>
-                            {/* Nebula Shader Background (performance-gated) */}
-                            {enableParticles && (
-                                <NebulaShader
-                                    position={[0, 0, -5]}
-                                    intensity={0.4}
-                                    speed={0.5}
-                                    color1="#14b8a6"
-                                    color2="#6366f1"
-                                />
-                            )}
-
-                            {/* Advanced Particle Field (performance-gated) */}
-                            {enableParticles && (
-                                <ParticleField
-                                    count={3000}
-                                    color="#14b8a6"
-                                    size={0.03}
-                                    animated={true}
-                                    speed={0.8}
-                                />
-                            )}
-
-                            <SkillsGalaxyScene onSkillClick={handleSkillClick} onFPSUpdate={setFpsData} />
-                        </Suspense>
-                    </Canvas>
-
-                    {/* FPS Monitor Overlay */}
-                    <Suspense fallback={null}>
-                        <FPSMonitor fps={fpsData.fps} averageFps={fpsData.averageFps} />
-                    </Suspense>
-
-                    <ControlsHint />
-                </>
+                <Suspense fallback={
+                    <div className="flex items-center justify-center h-full">
+                        <div className="text-slate-400">Loading 3D Galaxy...</div>
+                    </div>
+                }>
+                    <SkillsGalaxy3D 
+                        enableParticles={enableParticles}
+                        handleSkillClick={handleSkillClick}
+                        fpsData={fpsData}
+                        rendererType={rendererType}
+                        setFpsData={setFpsData}
+                    />
+                </Suspense>
             )}
         </div>
     );
