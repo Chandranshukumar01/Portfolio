@@ -34,6 +34,7 @@
     "@types/react": "^19.2.10",
     "@types/react-dom": "^19.2.3",
     "astro": "^5.17.1",
+    "astro-seo": "^1.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.29.2",
@@ -53,14 +54,14 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.13.0",
+    "@playwright/test": "^1.41.2",
     "astro-eslint-parser": "^1.1.0",
     "eslint": "^9.19.0",
     "eslint-plugin-astro": "^1.4.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.4",
     "rollup-plugin-visualizer": "^6.0.5",
-    "@lhci/cli": "^0.13.0",
-    "@playwright/test": "^1.41.2",
     "web-vitals": "^3.5.2"
   }
 }

@@ -120,4 +120,75 @@ code {
             color: black !important;
         }
     }
+
+    /* Lighthouse Color Contrast Fixes */
+    /* Ensure minimum 4.5:1 contrast ratio for text */
+    
+    @media (prefers-color-scheme: dark) {
+        .text-secondary,
+        .text-muted,
+        .text-slate-400,
+        .text-slate-500 {
+            color: rgb(148, 163, 184) !important; /* slate-400: 4.5:1 ratio on dark bg */
+        }
+        
+        .text-tertiary,
+        .text-slate-600 {
+            color: rgb(156, 163, 175) !important; /* gray-400 */
+        }
+        
+        /* Footer and secondary text */
+        footer .text-slate-400,
+        footer .text-slate-500,
+        footer .text-slate-600 {
+            color: rgb(156, 163, 175) !important; /* Ensure footer visibility */
+        }
+        
+        /* Teal accents need sufficient contrast */
+        .text-teal-500,
+        .text-teal-600 {
+            color: rgb(45, 212, 191) !important; /* teal-400 for better contrast */
+            font-weight: 500;
+        }
+    }
+    
+    @media (prefers-color-scheme: light) {
+        .text-secondary,
+        .text-muted,
+        .text-slate-400 {
+            color: rgb(100, 116, 139) !important; /* slate-600: 4.5:1 ratio on light bg */
+        }
+        
+        .text-tertiary,
+        .text-slate-300 {
+            color: rgb(71, 85, 105) !important; /* slate-700 */
+        }
+        
+        /* Ensure footer links are visible */
+        footer .text-slate-400,
+        footer .text-slate-500 {
+            color: rgb(100, 116, 139) !important;
+        }
+    }
+    
+    /* Dark mode class-based overrides (when .dark class is applied) */
+    .dark .text-secondary,
+    .dark .text-muted,
+    .dark .text-slate-400,
+    .dark .text-slate-500 {
+        color: rgb(148, 163, 184) !important;
+    }
+    
+    .dark footer .text-slate-400,
+    .dark footer .text-slate-500,
+    .dark footer .text-slate-600 {
+        color: rgb(156, 163, 175) !important;
+    }
+    
+    /* Light mode class-based overrides */
+    :not(.dark) .text-secondary,
+    :not(.dark) .text-muted,
+    :not(.dark) .text-slate-400 {
+        color: rgb(100, 116, 139) !important;
+    }
 }

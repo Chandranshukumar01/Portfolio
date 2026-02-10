@@ -3,37 +3,57 @@ import '../styles/global.css';
 import '../styles/premium.css';
 import '../styles/accessibility.css';
 import { ClientRouter } from 'astro:transitions';
+import { SEO } from 'astro-seo';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Toaster } from 'sonner';
 
 interface Props {
 	title: string;
+	description?: string;
+	image?: string;
 }
 
-const { title } = Astro.props;
+const { title, description, image } = Astro.props;
+
+const defaultDescription = "Chandranshu Kumar — AI-Enabled Business Analyst with Engineering DNA. CSE + MBA graduate specializing in AI-powered business analysis, data-driven decision making, and technical strategy.";
+const ogImage = image || "/images/og-portfolio.png";
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Chandranshu Kumar — Business Analyst with Engineering DNA. CSE + MBA portfolio showcasing data-driven business analysis, full-stack development, and strategic consulting projects." />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		
+		<SEO
+			title={title}
+			description={description || defaultDescription}
+			openGraph={{
+				basic: {
+					title: title,
+					type: "website",
+					image: ogImage,
+				}
+			}}
+			twitter={{
+				card: "summary_large_image",
+				title: title,
+				description: description || defaultDescription,
+				image: ogImage,
+			}}
+			extend={{
+				link: [{ rel: "canonical", href: Astro.url.href }],
+				meta: [
+					{ name: "author", content: "Chandranshu Kumar" },
+					{ name: "keywords", content: "Business Analyst, Data Analyst, CSE MBA, AI, Python, SQL, Portfolio" },
+					{ name: "robots", content: "index, follow" },
+				],
+			}}
+		/>
 
-		<!-- Open Graph -->
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content="Business Analyst with Engineering DNA — CSE + MBA Portfolio" />
-		<meta property="og:type" content="website" />
-		<meta property="og:locale" content="en_IN" />
-
-		<!-- Twitter Card -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content="Business Analyst with Engineering DNA — CSE + MBA Portfolio" />
 		<script is:inline>
 			// Theme Guard: Apply dark class immediately to prevent flash
 			(function() {

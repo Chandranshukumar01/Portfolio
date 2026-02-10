@@ -89,59 +89,63 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 0,
-    name: "Interactive Systems Portfolio",
-    type: "technical",
+    name: "BharatMarket AI",
+    type: "hybrid",
     featured: true,
-    shortDescription: "A high-performance edge platform designed to demonstrate the tension between branding and FCP/TTI.",
-    problem: "Balancing 'sensation physics' and high-fidelity motion with strict performance budgets.",
-    solution: "Built a React + Astro system using requestIdleCallback for shader deferral and RAF for mouse tracking.",
-    outcome: "Achieved 100/100 Lighthouse performance while maintaining 60fps interaction.",
-    role: "Architect & Engineer",
+    shortDescription: "AI-powered marketing campaign platform with cultural intelligence for Indian SMEs—generating localized campaigns in <2 seconds with ROI predictions.",
+    problem: "Indian SMEs lose market share to competitors with dedicated marketing teams. Creating culturally-relevant campaigns requires manual research on local customs, language nuances, and festival timing—2-3 days per campaign with high rejection risk.",
+    solution: "Built a 4-agent AI workflow (LangGraph) that mimics a human marketing team: Analyzer extracts requirements, Researcher retrieves cultural intelligence, Creator generates content, Validator checks cultural safety.",
+    outcome: "Campaign generation time: 2-3 days → <2 seconds. Cultural accuracy validated by 4-agent pipeline. ROI predictions based on historical data (350% Diwali uplift for Jaipur jewelry sector).",
+    role: "Solo Developer & Product Strategist",
     technicalActions: [
-      "Decision: Used Astro for zero-JS narrative paths with React islands for interactivity.",
-      "Constraint: Must load under 1s LCP even with heavy GSAP/Three.js shaders.",
-      "Trade-off: Sacrificed initial visual saturation for sub-second TTI by deferring heavy JS."
+      "Decision: LangGraph 4-agent workflow over simple LLM for explainability and debugging",
+      "Constraint: Must run on $0/month infrastructure (SME budget constraint)",
+      "Trade-off: YAML knowledge base vs vector DB for transparency and version control"
     ],
-    ambiguity: "The primary unknown was how recruiters on legacy corporate networks would perceive high-motion elements before hydration.",
-    assumptions: ["Assumed a modern browser target (ES2022+)", "Assumed 4G/LTE as the baseline connection speed."],
+    ambiguity: "Initial uncertainty around LLM reliability for culturally-sensitive content—solved with multi-agent validation pipeline and fallback mechanisms.",
+    assumptions: [
+      "Assume SME owners prefer speed over pixel-perfect creative assets",
+      "Assume festival-based campaigns drive 80% of annual SME marketing ROI"
+    ],
     businessImpact: [
-      "Demonstrates empathy for recruiter time-constraints via Fast Scan mode",
-      "Proves technical risk mitigation (Lifecycle cleanup, memory leak prevention)",
-      "Bridges the gap between creative ambition and core web vitals"
+      "Reduces campaign creation time by 99% (2-3 days → <2 seconds)",
+      "Democratizes cultural marketing expertise for tier-2/3 city SMEs",
+      "ROI prediction engine enables data-driven budget allocation"
     ],
-    integratorNarrative: "This is not a resume site—it's an experiment in performance-budgeting. I chose Astro because it allows me to control exactly when and where I pay the hydration cost.",
-    techStack: ["Astro", "React", "GSAP", "TailwindCSS", "Nanostores"],
-    businessFrameworks: ["Performance Budgeting", "Recruiter Experience (RX) Strategy"],
+    integratorNarrative: "Where most AI projects focus on technology, I focused on cultural nuance. BharatMarket AI isn't just an LLM wrapper—it's a business intelligence platform that understands Jaipur's jewelry market celebrates Diwali differently than Mumbai's finance sector.",
+    techStack: ["Next.js 15", "FastAPI", "LangGraph", "Gemini", "Supabase", "Clerk"],
+    businessFrameworks: ["Product Strategy", "Go-to-Market", "ROI Modeling", "Cultural Localization"],
     metrics: {
-      performance: "100/100",
-      lcp: "0.8s",
-      tti: "1.2s",
-      interactions: "60fps"
+      generationTime: "<2 seconds",
+      citiesSupported: "4 (Jaipur, Mumbai, Lucknow, Surat)",
+      culturalAccuracy: "4-agent validation",
+      infrastructureCost: "$0/month",
+      roiPrediction: "350% Diwali uplift (Jaipur jewelry)"
     },
     links: {
-      github: "https://github.com/chandranshu/portfolio",
-      demo: "https://portfolio-62b.pages.dev"
+      github: "https://github.com/Chandranshukumar01/bharatmarket-ai",
+      demo: "https://bharatmarket-ai.vercel.app"
     },
-    image: "/images/project-portfolio.png",
+    image: "/images/project-bharatmarket.png",
     bridgeMappings: [
       {
-        tech: "LCP < 1.0s",
-        business: "Recruiter Engagement Lift",
-        iconName: "Zap",
+        tech: "4-Agent AI Workflow",
+        business: "Explainable Campaign Decisions",
+        iconName: "Brain",
         color: "text-teal-500",
         bg: "bg-teal-500/10"
       },
       {
-        tech: "Zero Hydration",
-        business: "Edge Processing Efficiency",
-        iconName: "Cpu",
+        tech: "Cultural YAML KB",
+        business: "Localized Market Intelligence",
+        iconName: "Globe",
         color: "text-indigo-500",
         bg: "bg-indigo-500/10"
       },
       {
-        tech: "WCAG AA Contrast",
-        business: "Visual Brand Accessibility",
-        iconName: "ShieldCheck",
+        tech: "Zero-Cost Stack",
+        business: "SME-Affordable Solution",
+        iconName: "Wallet",
         color: "text-amber-500",
         bg: "bg-amber-500/10"
       }
@@ -149,62 +153,6 @@ export const projects: Project[] = [
   },
   {
     id: 1,
-    name: "Algorithmic Risk Exploration",
-    type: "technical",
-    featured: true,
-    shortDescription: "A simulation environment for studying data signal decay in automated systems.",
-    problem: "In volatile systems, does the complexity of the strategy matter more than the integrity of the data?",
-    solution: "Engineered a containerized Python runner to compare execution slippage vs websocket latency.",
-    outcome: "Discovered that 50ms of network latency invalidated strategy gains of 8%+ in simulated environments.",
-    role: "Lead Researcher",
-    technicalActions: [
-      "Decision: Prioritized websocket reliability and heartbeat monitors over strategy complexity.",
-      "Constraint: System must remain deterministic under high-frequency data bursts.",
-      "Trade-off: Chose lower-frequency execution to ensure order-completion evidence over raw volume."
-    ],
-    ambiguity: "The impact of jitter in non-real-time Python environments was an initial risk factor requiring isolation.",
-    assumptions: ["Assumed websocket stability from provider side", "Assumed no kernel-level optimization was permissible for initial audit."],
-    businessImpact: [
-      "Quantifies the financial cost of technical debt (Latency slippage)",
-      "Proves ability to manage systemic risk via defensive programming",
-      "Demonstrates high-fidelity observability in non-deterministic systems"
-    ],
-    integratorNarrative: "I built this not just to trade, but to find the technical tipping point where code failure becomes financial failure. The result: Data integrity is the primary constraint.",
-    techStack: ["Python", "Docker", "Websockets", "Pandas"],
-    businessFrameworks: ["Operational Risk Management", "ROI Sensitivity Analysis"],
-    metrics: {
-      latency: "<50ms",
-      slippage: "Minimized",
-      resilience: "High Focus"
-    },
-    links: { github: "https://github.com/chandranshu/algo-trader" },
-    image: "/images/project-trading.png",
-    bridgeMappings: [
-      {
-        tech: "<50ms WS Latency",
-        business: "Risk Exposure Mitigation",
-        iconName: "Activity",
-        color: "text-teal-500",
-        bg: "bg-teal-500/10"
-      },
-      {
-        tech: "Docker Parity",
-        business: "Deployment Reliability",
-        iconName: "ShieldCheck",
-        color: "text-indigo-500",
-        bg: "bg-indigo-500/10"
-      },
-      {
-        tech: "Async Execution",
-        business: "Order-Book Throughput",
-        iconName: "Clock",
-        color: "text-amber-500",
-        bg: "bg-amber-500/10"
-      }
-    ]
-  },
-  {
-    id: 2,
     name: "Organizational Retention Audit",
     type: "hybrid",
     featured: true,
@@ -218,6 +166,8 @@ export const projects: Project[] = [
       "Constraint: Data must remain anonymized and compliant with organizational privacy policy.",
       "Trade-off: Used simpler linear models for transparency rather than black-box deep learning."
     ],
+    ambiguity: "The primary challenge was validating engagement signal causality vs correlation in turnover prediction.",
+    assumptions: ["Assumed engagement signals correlate with turnover intent", "Assumed XAI increases stakeholder trust vs black-box models"],
     businessImpact: [
       "Translates 'Employee Sentiment' into 'Financial Opportunity Cost'",
       "Allows for targeted retention spend instead of global across-the-board increases",
@@ -245,6 +195,48 @@ export const projects: Project[] = [
         tech: "ML Attrition Lead",
         business: "Proactive Retention Savings",
         iconName: "Target",
+        color: "text-indigo-500",
+        bg: "bg-indigo-500/10"
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: "Interactive Systems Portfolio",
+    type: "technical",
+    featured: false,
+    shortDescription: "A high-performance edge platform demonstrating the balance between branding and performance.",
+    problem: "Balancing 'sensation physics' and high-fidelity motion with strict performance budgets.",
+    solution: "Built an Astro system using requestIdleCallback for shader deferral and RAF for mouse tracking.",
+    outcome: "Achieved strong Lighthouse performance while maintaining 60fps interaction.",
+    role: "Architect & Engineer",
+    technicalActions: [
+      "Decision: Used Astro for zero-JS narrative paths with React islands for interactivity.",
+      "Constraint: Must load under 1s LCP even with heavy GSAP/Three.js shaders.",
+      "Trade-off: Sacrificed initial visual saturation for sub-second TTI by deferring heavy JS."
+    ],
+    businessImpact: [
+      "Demonstrates empathy for recruiter time-constraints via Fast Scan mode",
+      "Proves technical risk mitigation (Lifecycle cleanup, memory leak prevention)",
+      "Bridges the gap between creative ambition and core web vitals"
+    ],
+    integratorNarrative: "This portfolio site demonstrates performance-budgeting principles. I chose Astro because it allows precise control over when and where to pay the hydration cost.",
+    techStack: ["Astro", "React", "GSAP", "TailwindCSS", "Nanostores"],
+    businessFrameworks: ["Performance Budgeting", "Recruiter Experience (RX) Strategy"],
+    metrics: {
+      performance: "Strong",
+      interactions: "60fps"
+    },
+    links: {
+      github: "https://github.com/chandranshu/portfolio",
+      demo: "https://portfolio-62b.pages.dev"
+    },
+    image: "/images/project-portfolio.png",
+    bridgeMappings: [
+      {
+        tech: "Zero Hydration",
+        business: "Edge Processing Efficiency",
+        iconName: "Cpu",
         color: "text-indigo-500",
         bg: "bg-indigo-500/10"
       }
